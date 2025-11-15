@@ -6,7 +6,7 @@ target_include_directories( test_base
 target_link_libraries( test_base
     INTERFACE
     doctest::doctest
-    example_static
+    handtracking_static
     )
 
 # add tests

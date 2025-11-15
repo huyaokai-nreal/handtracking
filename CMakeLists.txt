@@ -1,13 +1,13 @@
 cmake_minimum_required( VERSION 3.25.3 )
 
-project(example
-        VERSION 1.0.0
-        DESCRIPTION "Example project for nrsdk!"
+project(handtracking
+        VERSION 3.0.0
+        DESCRIPTION "handtracking project for aisdk!"
         LANGUAGES CXX C
         )
 
 # Define relative dir for ${CMAKE_SOURCE_DIR}
-set(PROJECT_SRC_DIR "example")
+set(PROJECT_SRC_DIR "handtracking")
 
 find_package(framework CONFIG REQUIRED)
 find_package(doctest CONFIG REQUIRED)

@@ -4,9 +4,9 @@
 
 #include <framework/util/util.h>
 
-#include <example/source/log.h>
-#include <example/interface/example/nr_plugin_example.h>
-#include <example/env/export.h>
+#include <handtracking/source/log.h>
+#include <handtracking/interface/example/nr_plugin_example.h>
+#include <handtracking/env/export.h>
 
 /// mock NRSDK
 static NRInterfaces s_interfaces;
@@ -15,9 +15,9 @@ static const NRPluginHandle s_handle = 1;
 static NRExampleInterface s_example_interface;
 static NRExampleProvider s_example_provider;
 
-EXAMPLE_EXTERN_C_BEGIN
+HANDTRACKING_EXTERN_C_BEGIN
 extern void NRPluginLoad_Example(NRInterfaces* interfaces);
-EXAMPLE_EXTERN_C_END
+HANDTRACKING_EXTERN_C_END
 
 NRPluginResult RegisterLifecycleProvider(
 		const char *plugin_name, 
@@ -57,7 +57,7 @@ NRInterface *GetInterface(NRInterfaceGUID guid, unsigned long long* out_interfac
     return &s_example_interface;
 }
 
-TEST_CASE("Example Test") {
+TEST_CASE("Handtracking Test") {
     /// mock NRSDK
     s_interfaces.GetInterface = GetInterface;
     s_example_interface.RegisterLifecycleProvider = RegisterLifecycleProvider;

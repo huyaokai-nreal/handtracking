@@ -20,6 +20,6 @@ class Project(ConanFile):
 
 
     def package_info(self):
-        self.cpp_info.set_property("cmake_file_name", "example")
-        self.cpp_info.set_property("cmake_target_name", "example::example")
-        self.cpp_info.libs = ["example_static"]
+        self.cpp_info.set_property("cmake_file_name", "handtracking")
+        self.cpp_info.set_property("cmake_target_name", "handtracking::handtracking")
+        self.cpp_info.libs = ["handtracking_static"]

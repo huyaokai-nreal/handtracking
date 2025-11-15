@@ -1,14 +1,14 @@
-#include <example/env/system_config.h>
-#include <example/env/export.h>
-#include <example/env/version.h>
+#include <handtracking/env/system_config.h>
+#include <handtracking/env/export.h>
+#include <handtracking/env/version.h>
 
 #include <framework/util/android_globals.h>
 #include <framework/util/util.h>
 #include <framework/util/plugin_util.h>
 
-#include <example/interface/common/nr_plugin_generic.h>
-#include <example/interface/example/nr_plugin_example.h>
-#include <example/source/log.h>
+#include <handtracking/interface/common/nr_plugin_generic.h>
+#include <handtracking/interface/example/nr_plugin_example.h>
+#include <handtracking/source/log.h>
 
 using namespace framework::util;
 
@@ -33,7 +33,7 @@ static std::unique_ptr<NRGenericInterface> s_generic_interface = nullptr;
 static std::unique_ptr<NRExampleInterface> s_interface = nullptr;
 static uint32_t s_example_variable;
 
-EXAMPLE_EXTERN_C_BEGIN
+HANDTRACKING_EXTERN_C_BEGIN
 void NRPluginLoad_Example(NRInterfaces* interfaces)
 {
 	s_generic_interface = framework::util::GetInterface<NRGenericInterface>(interfaces);
@@ -51,13 +51,13 @@ void NRPluginLoad_Example(NRInterfaces* interfaces)
         &ExampleUnregister,
     };
 
-    s_interface->RegisterLifecycleProvider("nr_example_id", EXAMPLE_VERSION_STRING, &provider, sizeof(provider));
+    s_interface->RegisterLifecycleProvider("nr_example_id", HANDTRACKING_VERSION_STRING, &provider, sizeof(provider));
 }
 
 void NRPluginUnload_Example()
 {
 }
-EXAMPLE_EXTERN_C_END
+HANDTRACKING_EXTERN_C_END
 
 /*
  * All log function must be execute after this function has been called.
@@ -110,50 +110,50 @@ NRPluginResult ExampleUnregister( NRPluginHandle handle ) {
 
 NRPluginResult ExampleInitialize( NRPluginHandle handle )
 {
-    EXAMPLE_LOG_INFO("Example Initializing.");
+    HANDTRACKING_LOG_INFO("Handtracking Initializing.");
     UNUSED(handle);
 
-    EXAMPLE_LOG_INFO("Example Initialized.");
+    HANDTRACKING_LOG_INFO("Handtracking Initialized.");
 	return NR_PLUGIN_RESULT_SUCCESS;
 }
 
 NRPluginResult ExampleStart( NRPluginHandle handle )
 {
-    EXAMPLE_LOG_INFO("Example Starting.");
+    HANDTRACKING_LOG_INFO("Handtracking Starting.");
     UNUSED(handle);
-    EXAMPLE_LOG_INFO("Example Started.");
+    HANDTRACKING_LOG_INFO("Handtracking Started.");
     return NR_PLUGIN_RESULT_SUCCESS;
 }
 
 NRPluginResult ExamplePause( NRPluginHandle handle )
 {
-    EXAMPLE_LOG_INFO("Example Pausing.");
+    HANDTRACKING_LOG_INFO("Handtracking Pausing.");
     UNUSED(handle);
-    EXAMPLE_LOG_INFO("Example Paused.");
+    HANDTRACKING_LOG_INFO("Handtracking Paused.");
     return NR_PLUGIN_RESULT_SUCCESS;
 }
 
 NRPluginResult ExampleResume( NRPluginHandle handle )
 {
-    EXAMPLE_LOG_INFO("Example Resuming.");
+    HANDTRACKING_LOG_INFO("Handtracking Resuming.");
     UNUSED(handle);
-    EXAMPLE_LOG_INFO("Example Resumed.");
+    HANDTRACKING_LOG_INFO("Handtracking Resumed.");
     return NR_PLUGIN_RESULT_SUCCESS;
 }
 
 NRPluginResult ExampleStop( NRPluginHandle handle )
 {
-    EXAMPLE_LOG_INFO("Example Stopping.");
+    HANDTRACKING_LOG_INFO("Handtracking Stopping.");
     UNUSED(handle);
-    EXAMPLE_LOG_INFO("Example Stopped.");
+    HANDTRACKING_LOG_INFO("Handtracking Stopped.");
     return NR_PLUGIN_RESULT_SUCCESS;
 }
 
 NRPluginResult ExampleRelease( NRPluginHandle handle )
 {
-    EXAMPLE_LOG_INFO("Example Releasing.");
+    HANDTRACKING_LOG_INFO("Handtracking Releasing.");
     UNUSED(handle);
-    EXAMPLE_LOG_INFO("Example Released.")
+    HANDTRACKING_LOG_INFO("Handtracking Released.")
 	ShutdownLog();
     return NR_PLUGIN_RESULT_SUCCESS;
 }
@@ -168,7 +168,7 @@ NRPluginResult UpdateVariable( NRPluginHandle handle, uint32_t in_varible ) {
     if (s_interface && s_interface->SetVariable) {
         s_interface->SetVariable(handle, s_example_variable);
     } else {
-        EXAMPLE_LOG_ERROR("Invalid Interface: The interface does not exist or it does not have a method to set the variable.");
+        HANDTRACKING_LOG_ERROR("Invalid Interface: The interface does not exist or it does not have a method to set the variable.");
         return NR_PLUGIN_RESULT_UNSUPPORTED;
     }
     return NR_PLUGIN_RESULT_SUCCESS;

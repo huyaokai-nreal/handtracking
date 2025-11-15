@@ -5,7 +5,7 @@ target_include_directories( app_base
     )
 target_link_libraries( app_base
     INTERFACE
-    example_static
+    handtracking_static
     )
 
 # add apps
