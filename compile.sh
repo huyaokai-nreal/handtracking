@@ -1,1 +1,0 @@
-external/project/compile.sh
