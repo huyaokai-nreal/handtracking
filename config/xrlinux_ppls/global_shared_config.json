@@ -1,0 +1,20 @@
+{
+    "models_mgr": {
+        "_statement": "the models name is globally unique",
+        "models_name": [
+            "gina_ar9481npu_depth_heavy"
+        ],
+        "gina_ar9481npu_depth_heavy": {
+            "model_config": {
+                "file_name": "models/mono_depth_heavy.npubin",
+                "vendor": "artosyn"
+            },
+            "session_config": {
+                "batch": 1,
+                "precision": "int8",
+                "thread_num": 1,
+                "runtime": "npu"
+            }
+        }
+    }
+}

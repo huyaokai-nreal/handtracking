@@ -1,0 +1,53 @@
+# ===================== 全局配置 =====================
+# 定义整个计算图的元数据配置
+# 配置含义参考 https://github.com/nreal-alg-ai/xgraph/blob/main/mediapipe/framework/calculator.proto
+
+# 输入输出流队列最大长度（防止内存溢出）
+max_queue_size: 10
+
+# 定义输入输出流名称（数据通道）
+input_stream: "IMAGE:image"                   # 输入：图像流，标签"IMAGE"映射内部名"image"
+output_stream: "IMAGE:image_out"              # 输出：图像流，最终输出图片
+
+# 线程池配置（执行器设置）
+executor {
+  name: ""         # 默认执行器
+  options {
+    [mediapipe.ThreadPoolExecutorOptions.ext] {
+      num_threads: 1                                  # 线程池大小（此处单线程，可能为实时性考虑）
+      require_processor_performance: 2                # 要求的处理器性能级别
+      thread_name_prefix: "ai_monodepth"              # 线程名前缀（便于调试）
+    }
+  }
+}
+
+# ===================== 节点配置 =====================
+# 每个 node 对应一个计算单元（Calculator）
+
+# ----- 节点1：深度检测节点 -----
+node {
+  name: "Depth"                                                    # 节点名称
+  calculator: "DepthCalculator"                                    # 使用的calculator名称
+  input_side_packet: "MODE:mode"                                   # 输入：模式（静态数据包）
+  input_stream: "IMAGE:image"                                      # 输入：图像
+  output_stream: "IMAGE:image_out"                                 # 输出：处理后的图像
+
+  # 输入流处理器配置（控制数据流处理策略）
+  input_stream_handler {
+    input_stream_handler: "FixedSizeInputStreamHandler"            # 固定大小输入处理器
+    options {
+      [mediapipe.FixedSizeInputStreamHandlerOptions.ext] {
+        trigger_queue_size: 1                                      # 触发处理的队列大小
+        target_queue_size: 1                                       # 目标保留的队列大小
+        fixed_min_size: false                                      # 不固定最小队列大小
+      }
+    }
+  }
+
+  # calculator专用选项
+  node_options: {
+    [type.googleapis.com/aisdk.DepthCalculatorOptions] {
+      model_name: "flora_dsp_depth"                                 # 使用的检测模型名称
+    }
+  }
+}

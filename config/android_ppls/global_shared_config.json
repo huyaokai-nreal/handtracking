@@ -1,0 +1,20 @@
+{
+    "models_mgr": {
+        "_statement": "the models name is globally unique",
+        "models_name": [
+            "flora_dsp_depth"
+        ],
+        "flora_dsp_depth": {
+            "model_config": {
+                "file_name": "models/regnet_mono_depth_272x480_allPseudoLabel_0915_quantized.dlc",
+                "vendor": "snpe"
+            },
+            "session_config": {
+                "batch": 1,
+                "precision": "int8",
+                "thread_num": 1,
+                "runtime": "dsp"
+            }
+        }
+    }
+}
