@@ -19,7 +19,7 @@ target_link_libraries(test_base
 	INTERFACE
 	doctest::doctest
 	libyuv::libyuv
-	nr_mono_depth_static
+	nr_hand_tracking_static
 	)
 
 # 附加的编译选项（warn 不认定为 error）

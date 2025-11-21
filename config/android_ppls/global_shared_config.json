@@ -2,18 +2,113 @@
     "models_mgr": {
         "_statement": "the models name is globally unique",
         "models_name": [
-            "flora_dsp_depth"
+            "flora_dsp_detect",
+            "flora_dsp_2d_rtmtinyb2",
+            "flora_dsp_2d_rtmtiny_nimble",
+            "flora_dsp_3d_liftnimble",
+            "gina_dsp_detect",
+            "gina_dsp_2d_rtmtiny_nimble"
         ],
-        "flora_dsp_depth": {
+        "flora_dsp_detect": {
             "model_config": {
-                "file_name": "models/regnet_mono_depth_272x480_allPseudoLabel_0915_quantized.dlc",
+                "file_name": "models/det_flora_250317_quantized.dlc",
+                "vendor": "snpe"
+            },
+            "session_config": {
+                "batch": 2,
+                "precision": "int8",
+                "thread_num": 1,
+                "runtime": "dsp",
+                "output_tensors": [
+                    "output_box",
+                    "output_cls"
+                ]
+            }
+        },
+        "flora_dsp_2d_rtmtinyb2": {
+            "model_config": {
+                "file_name": "models/rtmtiny_res26sw_kpt_0721_feat_xyz_raw_feats_held_cls_a1ae45_quantized.dlc",
+                "vendor": "snpe"
+            },
+            "session_config": {
+                "batch": 2,
+                "precision": "int16",
+                "thread_num": 1,
+                "runtime": "dsp",
+                "output_tensors": [
+                    "feat_x",
+                    "feat_y",
+                    "feat_z",
+                    "raw_feats",
+                    "held_cls"
+                ]
+            }
+        },
+        "flora_dsp_2d_rtmtiny_nimble": {
+            "model_config": {
+                "file_name": "models/liftnimble_pcl_mono_ln2bn_seq_250708_0a70a7_quantized.dlc",
+                "vendor": "snpe"
+            },
+            "session_config": {
+                "batch": 1,
+                "precision": "int16",
+                "thread_num": 1,
+                "runtime": "dsp",
+                "output_tensors": [
+                    "angle",
+                    "svd_pt",
+                    "out_mems",
+                    "sigma"
+                ]
+            }
+        },
+        "flora_dsp_3d_liftnimble": {
+            "model_config": {
+                "file_name": "models/liftnimble_res26sw_250603_mpjpa20_b5a9f9.mnn",
+                "vendor": "mnn"
+            },
+            "session_config": {
+                "batch": 1,
+                "precision": "float32",
+                "thread_num": 1,
+                "runtime": "cpu"
+            }
+        },
+        "gina_dsp_detect": {
+            "model_config": {
+                "file_name": "models/gina_hand_det_0611_quantized.dlc",
                 "vendor": "snpe"
             },
             "session_config": {
                 "batch": 1,
                 "precision": "int8",
                 "thread_num": 1,
-                "runtime": "dsp"
+                "runtime": "dsp",
+                "output_tensors": [
+                    "output_box",
+                    "output_cls"
+                ]
+            }
+        },
+        "gina_dsp_2d_rtmtiny_nimble": {
+            "model_config": {
+                "file_name": "models/liftnimble_DLT_seq_test_4b1f7e_quantized.dlc",
+                "vendor": "snpe"
+            },
+            "session_config": {
+                "batch": 1,
+                "precision": "int16",
+                "thread_num": 1,
+                "runtime": "dsp",
+                "output_tensors": [
+                    "feat_x",
+                    "feat_y",
+                    "angle",
+                    "svd_pt",
+                    "score",
+                    "sigma",
+                    "mem_out"
+                ]
             }
         }
     }

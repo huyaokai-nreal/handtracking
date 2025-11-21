@@ -1,0 +1,22 @@
+{
+    "enable_local_records": false,
+    "local_records_config": {
+        "nebula_record_path": "/sdcard/Android/data/com.xreal.evapro.nebula/files/",
+        "glass_record_path": "/usrdata/",
+        "glass_lib_path": "/usrdata/pilot/bin/",
+        "socat_dir_path": "/data/local/tmp/",
+        "record_name": "0726",
+        "record_raw_images": true,
+        "raw_images_interval_time_ms": 70,
+        "images_encoding": "jpg",
+        "record_det_res_data": true,
+        "record_pf_res_data": true,
+        "record_kpt2d_res_data": true,
+        "record_kpt3d_res_data": true,
+        "record_global_kpt3d_res_data": true,
+        "record_predicted_data": true,
+        "record_gesturereg": true,
+        "glass_type": "bino",
+        "system_type": "android"
+    }
+}

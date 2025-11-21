@@ -32,7 +32,7 @@ run.sh
 obfuscate.log
 install/
 tmp
-monodepth/source/common/models.h
+handtracking/source/common/models.h
 
 # Misc
 .idea/

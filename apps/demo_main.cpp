@@ -10,20 +10,18 @@
 #include <chrono>
 #include <cstdint>
 #include <fstream>
+#include <iomanip>
 #include <iostream>
 #include <map>
+#include <memory>
+#include <sstream>
 #include <string>
 #include <thread>
 
-// other libs .h
-#include <framework/util/os_time.h>
-
 // sort from a-z
-#include <aibase/source/base/image_process.h>
-#include "demo_deploy_monodepth.h"
+#include "demo_deploy_handTracking.h"
 #include "json/json.h"
-
-std::vector<uint8_t> yuv_buffer;
+#include "opencv2/opencv.hpp"
 
 /// @brief 读取文件内容到字符串中（二进制读取，适用于文本和二进制文件）
 /// @param file_name 要读取的文件名
@@ -45,99 +43,6 @@ int ReadFromFile(std::string &file_name, std::string &content) {
     }
 
     return -1;
-}
-
-// cv::Mat bgr2yuv420p(const cv::Mat &img_bgr) {
-//     int H = img_bgr.rows;
-//     int W = img_bgr.cols;
-//     cv::Mat yuv444;
-//     cv::cvtColor(img_bgr, yuv444, cv::COLOR_BGR2YUV);
-
-//     std::vector<cv::Mat> ch;
-//     split(yuv444, ch);
-//     cv::Mat &Y = ch[0];
-//     cv::Mat &U = ch[1];
-//     cv::Mat &V = ch[2];
-
-//     cv::Mat U420, V420;
-//     resize(U, U420, cv::Size(W / 2, H / 2), 0, 0, cv::INTER_AREA);
-//     resize(V, V420, cv::Size(W / 2, H / 2), 0, 0, cv::INTER_AREA);
-
-//     cv::Mat yuv420p(H * 3 / 2, W, CV_8UC1);
-//     int H4 = H / 4;
-//     for (int i = 0; i < H; ++i) {
-//         memcpy(yuv420p.ptr<uint8_t>(i), Y.ptr<uint8_t>(i), W);
-//     }
-
-//     for (int i = 0; i < H4; ++i) {
-//         memcpy(yuv420p.ptr<uint8_t>(H + i),
-//                U420.ptr<uint8_t>(i * 2),  // U420 有 H/2 行，这里按两行打包到一行
-//                W / 2);
-//         memcpy(yuv420p.ptr<uint8_t>(H + i) + W / 2, U420.ptr<uint8_t>(i * 2 + 1), W / 2);
-//     }
-
-//     for (int i = 0; i < H4; ++i) {
-//         memcpy(yuv420p.ptr<uint8_t>(H + H4 + i), V420.ptr<uint8_t>(i * 2), W / 2);
-//         memcpy(yuv420p.ptr<uint8_t>(H + H4 + i) + W / 2, V420.ptr<uint8_t>(i * 2 + 1), W / 2);
-//     }
-
-//     return yuv420p;
-// }
-
-void rgb2yuv420p_struct(const cv::Mat &img_rgb, NRYuvCameraFrameData &yuv_data) {
-    int H = img_rgb.rows;
-    int W = img_rgb.cols;
-
-    // --- Step 1: 转 YUV444 ---
-    cv::Mat yuv444;
-    cv::cvtColor(img_rgb, yuv444, cv::COLOR_RGB2YUV);
-
-    // --- Step 2: 拆分通道 ---
-    std::vector<cv::Mat> ch;
-    cv::split(yuv444, ch);
-    cv::Mat &Y = ch[0];
-    cv::Mat &U = ch[1];
-    cv::Mat &V = ch[2];
-
-    // --- Step 3: 下采样得到 U420 / V420 ---
-    cv::Mat U420, V420;
-    cv::resize(U, U420, cv::Size(W / 2, H / 2), 0, 0, cv::INTER_AREA);
-    cv::resize(V, V420, cv::Size(W / 2, H / 2), 0, 0, cv::INTER_AREA);
-
-    // --- Step 4: 为连续内存分配空间 (Y + U + V) ---
-    size_t y_size = W * H;
-    size_t u_size = (W / 2) * (H / 2);
-    size_t v_size = u_size;
-    size_t total_size = y_size + u_size + v_size;
-
-    uint8_t *buffer = new uint8_t[total_size];
-
-    uint8_t *y_ptr = buffer;
-    uint8_t *u_ptr = buffer + y_size;
-    uint8_t *v_ptr = buffer + y_size + u_size;
-
-    // --- Step 5: 拷贝平面数据 ---
-    // Y 平面
-    for (int i = 0; i < H; ++i) memcpy(y_ptr + i * W, Y.ptr<uint8_t>(i), W);
-
-    // U 平面
-    for (int i = 0; i < H / 2; ++i) memcpy(u_ptr + i * (W / 2), U420.ptr<uint8_t>(i), W / 2);
-
-    // V 平面
-    for (int i = 0; i < H / 2; ++i) memcpy(v_ptr + i * (W / 2), V420.ptr<uint8_t>(i), W / 2);
-
-    // --- Step 6: 填充结构体 ---
-    yuv_data.data.src_y = reinterpret_cast<uint64_t>(y_ptr);
-    yuv_data.data.src_u = reinterpret_cast<uint64_t>(u_ptr);
-    yuv_data.data.src_v = reinterpret_cast<uint64_t>(v_ptr);
-
-    yuv_data.strides.stride_y = W;
-    yuv_data.strides.stride_u = W / 2;
-    yuv_data.strides.stride_v = W / 2;
-
-    yuv_data.width = W;
-    yuv_data.height = H;
-    yuv_data.exposure_start_time_system = 0;
 }
 
 /// @brief
@@ -177,42 +82,161 @@ std::map<std::string, std::string> ScanDirAddPicData(std::string &stream_path) {
     return ret;
 }
 
-// 处理数据流
-int process_data(std::map<std::string, std::string> &file_map, int sum, int loopn) {
+//处理双目相机数据流
+int process_bino_camera_data(std::map<std::string, std::string> &l_file_map,
+                             std::map<std::string, std::string> &r_file_map, int sum, int loopn,
+                             const std::string stream_type) {
     int loop = 0;
-    auto liter = file_map.begin();
+    auto liter = l_file_map.begin();
+    auto riter = r_file_map.begin();
+    bool test_case1 = false;
     std::cout << "max_used_frame_num is " << sum << std::endl;
-    std::cout << "file_map size is " << file_map.size() << std::endl;
+    std::cout << "l_file_map size is " << l_file_map.size() << std::endl;
     std::cout << "loopn is: " << loopn << std::endl;
     while (loop < loopn) {
+        std::shared_ptr<StreamData> testdata = std::make_shared<StreamData>();
+        testdata->frame_id = loop;
+        testdata->nano_time = (loop + 1) * 33333332LL;
+
         std::cout << "----------------------------" << loop << std::endl;
         std::cout << "frame_id=" << loop << std::endl;
-        std::cout << "pic=" << liter->second << std::endl;
+        std::cout << "l_pic=" << liter->second << std::endl;
+        std::cout << "r_pic=" << riter->second << std::endl;
 
-#if defined(AISDK_PLATFORM_XRLINUX)
-        // 构造发送的数据结构
-        StreamData testdata;
-        testdata.frame_id = loop;
-        testdata.time_stamp = framework::util::FMonotonicGetNs();
-        memset(&(testdata.yuv_img), 0, sizeof(testdata.yuv_img));
-        aisdk::base::readYuvToFrame(liter->second, 480, 272, yuv_buffer, testdata.yuv_img);
-#else
-        cv::Mat src_img = cv::imread(liter->second.c_str(), cv::IMREAD_COLOR);
-        if (src_img.empty()) {
-            std::cout << "cv::imread l_file error" << std::endl;
-            return -1;
+        if (stream_type == "picture") {
+            cv::Mat src_img1 = cv::imread(liter->second.c_str(), cv::IMREAD_GRAYSCALE);
+            cv::Mat src_img2 = cv::imread(riter->second.c_str(), cv::IMREAD_GRAYSCALE);
+            if (src_img1.empty() || src_img2.empty()) {
+                std::cout << "cv::imread l_file || r_file error" << std::endl;
+                return -1;
+            }
+
+            char *pData1 = (char *)src_img1.data;
+            auto lens1 = src_img1.cols * src_img1.rows;
+
+            char *pData2 = (char *)src_img2.data;
+            auto lens2 = src_img2.cols * src_img2.rows;
+
+            testdata->left_right_frame.resize(lens1 + lens2);
+            memcpy((char *)testdata->left_right_frame.data(), pData1, lens1);
+            memcpy((char *)testdata->left_right_frame.data() + lens1, pData2, lens2);
+        } else if (stream_type == "raw") {
+            std::string l_image;
+            ReadFromFile(liter->second, l_image);
+            auto lens1 = l_image.size();
+
+            std::string r_image;
+            ReadFromFile(riter->second, r_image);
+            auto lens2 = r_image.size();
+
+            testdata->left_right_frame.resize(lens1 + lens2);
+            memcpy((char *)testdata->left_right_frame.data(), l_image.data(), lens1);
+            memcpy((char *)testdata->left_right_frame.data() + lens1, r_image.data(), lens2);
+        } else {
+            std::cout << "stream_type: " << stream_type << " is illegal. should be picture or raw." << std::endl;
         }
 
-        // 构造发送的数据结构
-        StreamData testdata;
-        testdata.frame_id = loop;
-        testdata.time_stamp = framework::util::FMonotonicGetNs();
-        testdata.rgb_img = src_img;
-#endif
+        // 1.送图片流进去
+        if (test_case1) {
+            while (1) {
+                HandTrackingSdk::GetHandTrackingInstance().SendStream(testdata);
+                std::this_thread::sleep_for(std::chrono::milliseconds(33));
+                loop++;
+                testdata->frame_id = loop;
+                testdata->nano_time = (loop + 1) * 33333332LL;
+            }
+        } else {
+            HandTrackingSdk::GetHandTrackingInstance().SendStream(testdata);
+            std::this_thread::sleep_for(std::chrono::milliseconds(33));
+        }
 
-        // 送图片流进去处理
-        MonoDepthSdk::GetMonoDepthInstance().SendStream(testdata);
-        std::this_thread::sleep_for(std::chrono::milliseconds(33));  // 这里模拟30帧，每间隔33ms送一张图
+        // 2.获取处理结果
+        while (1) {
+            std::shared_ptr<StreamResult> result;
+            int ret = HandTrackingSdk::GetHandTrackingInstance().RecvResult(loop, result);
+            if (ret == 0) {
+                break;
+            }
+            std::this_thread::sleep_for(std::chrono::milliseconds(5));
+        }
+
+        loop++;
+        liter++;
+        riter++;
+    }
+
+    return 0;
+}
+
+// 处理单目相机数据流
+int process_mono_camera_data(std::map<std::string, std::string> &l_file_map, int sum, int loopn,
+                             const std::string stream_type) {
+    int loop = 0;
+    auto liter = l_file_map.begin();
+    bool test_case1 = false;
+    std::cout << "max_used_frame_num is " << sum << std::endl;
+    std::cout << "l_file_map size is " << l_file_map.size() << std::endl;
+    std::cout << "loopn is: " << loopn << std::endl;
+    while (loop < loopn) {
+        std::shared_ptr<StreamData> testdata = std::make_shared<StreamData>();
+        testdata->frame_id = loop;
+        testdata->nano_time = (loop + 1) * 33333332LL;
+
+        std::cout << "----------------------------" << loop << std::endl;
+        std::cout << "frame_id=" << loop << std::endl;
+        std::cout << "l_pic=" << liter->second << std::endl;
+
+        if (stream_type == "picture") {
+            cv::Mat src_img1 = cv::imread(liter->second.c_str(), cv::IMREAD_GRAYSCALE);
+            if (src_img1.empty()) {
+                std::cout << "cv::imread l_file error" << std::endl;
+                return -1;
+            }
+
+            char *pData1 = (char *)src_img1.data;
+            auto lens1 = src_img1.cols * src_img1.rows;
+
+            testdata->left_right_frame.resize(lens1);
+            memcpy((char *)testdata->left_right_frame.data(), pData1, lens1);
+        } else if (stream_type == "raw") {
+            std::string l_image;
+            ReadFromFile(liter->second, l_image);
+            auto lens1 = l_image.size();
+
+            testdata->left_right_frame.resize(lens1);
+            memcpy((char *)testdata->left_right_frame.data(), l_image.data(), lens1);
+        } else {
+            std::cout << "stream_type: " << stream_type << " is illegal. should be picture or raw." << std::endl;
+        }
+
+        // 1.送图片流进去
+        if (test_case1) {
+            while (1) {
+                HandTrackingSdk::GetHandTrackingInstance().SendStream(testdata);
+                std::this_thread::sleep_for(std::chrono::milliseconds(33));
+                loop++;
+                testdata->frame_id = loop;
+                testdata->nano_time = (loop + 1) * 33333332LL;
+            }
+        } else {
+            HandTrackingSdk::GetHandTrackingInstance().SendStream(testdata);
+            std::this_thread::sleep_for(std::chrono::milliseconds(33));
+        }
+
+#if !defined(AISDK_PLATFORM_XRLINUX)
+        // 2.获取处理结果(android版本的话，要自己获取结果)
+        while (1) {
+            std::shared_ptr<StreamResult> result;
+            int ret = HandTrackingSdk::GetHandTrackingInstance().RecvResult(loop, result);
+            if (ret == 0) {
+                break;
+            }
+            std::this_thread::sleep_for(std::chrono::milliseconds(5));
+        }
+#else
+        // 2. xrlinux版本，回调函数会把结果返回，这里直接按照30fps进行sleep，不用自己获取结果
+        std::this_thread::sleep_for(std::chrono::milliseconds(33));
+#endif
 
         loop++;
         liter++;
@@ -223,7 +247,7 @@ int process_data(std::map<std::string, std::string> &file_map, int sum, int loop
 
 int main(int argc, char **argv) {
     if (argc != 2) {
-        std::cout << "use example: ./monodepth_demo ./input_config.json" << std::endl;
+        std::cout << "use example:  ./grpc_client_x86 ./input_config.json" << std::endl;
         return -1;
     }
 
@@ -243,35 +267,62 @@ int main(int argc, char **argv) {
     }
 
     //从配置文件中解析内容
-    std::string file_path = input_config_json["camera_datas"]["image_path"].asString();
-    std::map<std::string, std::string> file_map = ScanDirAddPicData(file_path);
-    std::cout << "file_map.size=" << file_map.size() << std::endl;
+    std::string stream_type = input_config_json["camera_datas"]["stream_type"].asString();
+    std::string l_file_path = input_config_json["camera_datas"]["left_camera_stream_path"].asString();
+    std::string r_file_path = input_config_json["camera_datas"]["right_camera_stream_path"].asString();
+    int camera_num = input_config_json["camera_datas"]["camera_num"].asInt();
+    if ((1 != camera_num) && (2 != camera_num)) {
+        std::cout << "camera_num error. should be 1 or 2." << std::endl;
+        return -1;
+    }
+
+    std::map<std::string, std::string> l_file_map = ScanDirAddPicData(l_file_path);
+    std::map<std::string, std::string> r_file_map;
+    if (2 == camera_num) {
+        r_file_map = ScanDirAddPicData(r_file_path);
+        if (l_file_map.size() != r_file_map.size()) {
+            std::cout << "pic num error" << std::endl;
+            return -1;
+        }
+    }
+
+    std::cout << "stream_type=" << stream_type << std::endl;
+    std::cout << "camera_num=" << camera_num << std::endl;
+    std::cout << "l_file_map.size=" << l_file_map.size() << std::endl;
+    std::cout << "r_file_map.size=" << r_file_map.size() << std::endl;
 
     std::string camera_param = input_config_json["camera_datas"]["camera_param"].asString();
+    std::string camera_param_content;
+    ReadFromFile(camera_param, camera_param_content);
+
     std::map<std::string, std::string> config_params;
-    config_params["plugin_so"] = "libnr_mono_depth.so";
-    config_params["camera_param"] = camera_param;
+#if defined(__linux__)
+    config_params["plugin_so"] = "libnr_hand_tracking.so";
+#elif defined(__APPLE__)
+    config_params["plugin_so"] = "libnr_hand_tracking.dylib";
+#endif
+    config_params["camera_param"] = camera_param_content;
 
-    // 这个值。0对应轻度模型；1对应中度模型；2对应重度模型。其他输入值，都默认使用轻度模型
-    std::string mode = input_config_json["camera_datas"]["mode"].asString();
-    config_params["mode"] = mode;
-
-    // 2.启动引擎
-    int ret = MonoDepthSdk::GetMonoDepthInstance().StartSdk(config_params);
+    // 2.启动手势识别引擎
+    int ret = HandTrackingSdk::GetHandTrackingInstance().StartSdk(config_params);
     if (ret) {
         std::cout << "StartSdk error" << std::endl;
         return -1;
     }
 
-    // 3. 读取图片数据信息，并进行处理
+    // 3. 根据单双目选择合适的发送数据和接受数据逻辑
     int sum = input_config_json["camera_datas"]["max_used_frame_num"].asInt();
-    int loopn = (sum > 0) ? std::min((int)sum, (int)file_map.size()) : file_map.size();
-    process_data(file_map, sum, loopn);
+    int loopn = (sum > 0) ? std::min((int)sum, (int)l_file_map.size()) : l_file_map.size();
+    HandTrackingSdk::GetHandTrackingInstance().SetCameraNum(camera_num);
+    if (1 == camera_num) {
+        process_mono_camera_data(l_file_map, sum, loopn, stream_type);
+    } else if (2 == camera_num) {
+        process_bino_camera_data(l_file_map, r_file_map, sum, loopn, stream_type);
+    } else {
+        // do nothing
+    }
 
-    // 这里额外sleep 1s，为了debug. debug可能需要打印多处图像，所以时间比较长
-    std::this_thread::sleep_for(std::chrono::milliseconds(1000));
-
-    // 4.关闭引擎
-    MonoDepthSdk::GetMonoDepthInstance().StopSdk();
+    // 4.关闭手势识别引擎
+    HandTrackingSdk::GetHandTrackingInstance().StopSdk();
     return 0;
 }

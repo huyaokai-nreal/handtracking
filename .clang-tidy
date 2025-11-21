@@ -55,5 +55,5 @@ Checks: '*,
     -bugprone-branch-clone,
 '
 CheckOptions: [{ key: misc-non-private-member-variables-in-classes, value: IgnoreClassesWithAllMemberVariablesBeingPublic }]
-HeaderFilterRegex: '^monodepth/*'
+HeaderFilterRegex: '^handtracking/*'
 FormatStyle: 'file'

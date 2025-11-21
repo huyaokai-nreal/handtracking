@@ -6,17 +6,30 @@
 max_queue_size: 10
 
 # 定义输入输出流名称（数据通道）
-input_stream: "IMAGE:image"                   # 输入：图像流，标签"IMAGE"映射内部名"image"
-output_stream: "IMAGE:image_out"              # 输出：图像流，最终输出图片
+input_stream: "IMAGE:image"                    # 输入：图像流，标签"IMAGE"映射内部名"image"
+input_stream: "HEADPOSE:head_pose"             # 输入：头部姿态数据流
+output_stream: "ALL_RESULTS:hand_result"       # 输出：最终手部跟踪结果
+
+# 性能分析配置
+#profiler_config {
+#    enable_profiler: true                     # 启用性能分析器
+#    enable_stream_latency: true               # 启用流延迟跟踪
+#    trace_log_path: "/sdcard/Android/data/com.xreal.evapro.nebula/files/profile_result_handtracking"
+#    trace_log_interval_usec: 1000             # 日志记录间隔(微秒)
+#    trace_enabled: true                       # 启用跟踪
+#    trace_log_count: 10                       # 最大日志文件数
+#    trace_log_capacity: 100000                # 单个日志容量
+#    trace_log_interval_count: 1000            # 触发日志记录的间隔次数
+#}
 
 # 线程池配置（执行器设置）
 executor {
-  name: ""         # 默认执行器
+  name: ""    # 默认执行器
   options {
     [mediapipe.ThreadPoolExecutorOptions.ext] {
-      num_threads: 1                                  # 线程池大小（此处单线程，可能为实时性考虑）
-      require_processor_performance: 2                # 要求的处理器性能级别
-      thread_name_prefix: "ai_monodepth"              # 线程名前缀（便于调试）
+      num_threads: 1                               # 线程池大小（此处单线程，可能为实时性考虑）
+      require_processor_performance: 2             # 要求的处理器性能级别
+      thread_name_prefix: "xr_aisdk_handtracking"  # 线程名前缀（便于调试）
     }
   }
 }
@@ -24,30 +37,186 @@ executor {
 # ===================== 节点配置 =====================
 # 每个 node 对应一个计算单元（Calculator）
 
-# ----- 节点1：深度检测节点 -----
+# ----- 节点1：手部检测与跟踪 -----
 node {
-  name: "Depth"                                                    # 节点名称
-  calculator: "DepthCalculator"                                    # 使用的calculator名称
-  input_side_packet: "MODE:mode"                                   # 输入：模式（静态数据包）
-  input_stream: "IMAGE:image"                                      # 输入：图像
-  output_stream: "IMAGE:image_out"                                 # 输出：处理后的图像
+  name: "HandDetectionTrack"                            # 节点名称
+  calculator: "HandDetTrackCalculator"                  # 使用的calculator名称
+  input_stream: "IMAGE_INPUT:image"                     # 输入：图像
+  input_side_packet: "CAM_INFO_INPUT:cam_info"          # 输入：相机参数（静态数据包）
+  input_stream: "HEADPOSE:head_pose"                    # 输入：头部姿态
+  output_stream: "DET_BBOX_OUTPUT:detection_output"     # 输出：检测框
+  output_stream: "IMAGE_OUTPUT:image_out"               # 输出：处理后的图像
+  output_stream: "HEADPOSE_OUTPUT:head_pose_out"        # 输出：处理后的头部姿态
 
-  # 输入流处理器配置（控制数据流处理策略）
+   # 输入流处理器配置（控制数据流处理策略）
   input_stream_handler {
-    input_stream_handler: "FixedSizeInputStreamHandler"            # 固定大小输入处理器
+    input_stream_handler: "FixedSizeInputStreamHandler" # 固定大小输入处理器
     options {
       [mediapipe.FixedSizeInputStreamHandlerOptions.ext] {
-        trigger_queue_size: 1                                      # 触发处理的队列大小
-        target_queue_size: 1                                       # 目标保留的队列大小
-        fixed_min_size: false                                      # 不固定最小队列大小
+        trigger_queue_size: 2                           # 触发处理的队列大小
+        target_queue_size: 1                            # 目标保留的队列大小
+        fixed_min_size: false                           # 不固定最小队列大小
       }
     }
   }
 
   # calculator专用选项
   node_options: {
-    [type.googleapis.com/aisdk.DepthCalculatorOptions] {
-      model_name: "flora_dsp_depth"                                 # 使用的检测模型名称
+    [type.googleapis.com/aisdk.HandDetTrackCalculatorOptions] {
+      model_name: "flora_dsp_detect"                    # 使用的检测模型名称
+      enable_track: true                                # 启用跟踪功能
     }
   }
+}
+
+# ----- 节点2：单目/双目模式切换 -----
+node {
+  name: "MonoBinoSwitch"                                # 节点名称
+  calculator: "MonoBinoSwitchCalculator"                # 使用的calculator名称
+  input_stream: "BBOX_IN:detection_output"              # 输入：检测框
+  output_stream: "BBOX_OUT:detection_valid"             # 输出：有效检测框
+
+  # calculator专用选项
+  node_options: {
+    [type.googleapis.com/aisdk.MonoBinoSwitchCalculatorOptions] {
+      mode: "SWITCH"                                    # 切换模式：BINO(双目), MONO(单目), SWITCH(自动切换)
+    }
+  }
+}
+
+# ----- 节点3：检测框平滑处理 -----
+node {
+  name: "DetBoxSmoothing"                                            # 节点名称
+  calculator: "DetectBoxSmoothingCalculator"                         # 使用的calculator名称
+  input_stream: "BBOX_INPUT:detection_valid"                         # 输入：有效检测框
+  output_stream: "BBOX_SMOOTHED_OUTPUT:detection_smoothed_output"    # 输出：平滑后的检测框
+}
+
+# ----- 节点4：2D手部关键点检测 -----
+node {
+  name: "HandLandmark_2D"                                             # 节点名称
+  calculator: "HandLandmarkBatchCalculator"                           # 使用的calculator名称
+  input_stream: "BBOX_SMOOTHED_OUTPUT:detection_smoothed_output"      # 输入：平滑后的检测框
+  input_stream: "IMAGE_INPUT:image_out"                               # 输入：处理后的图像
+  input_side_packet: "CAM_INFO_INPUT:cam_info"                        # 输入：相机参数（静态数据包）
+  output_stream: "LANDMARK_OUTPUT:kpt2d"                              # 输出：2D关键点
+
+  # calculator专用选项
+  node_options: {
+    [type.googleapis.com/aisdk.HandLandmarkCalculatorOptions] {
+      input_height: 128                                                # 模型输入height
+      input_width: 128                                                 # 模型输入width
+      bbox_expand_ratio: 1.5                                           # 检测框扩展比例（扩大感兴趣区域）
+      model_name: "flora_dsp_2d_rtmtinyb2"                             # 2D模型名称
+      pcl_able: false                                                  # 是否支持pcl处理
+    }
+  }
+}
+
+# 关键点滤波器
+#node {
+#  name: "LandmarkFilter"                                              # 节点名称
+#  calculator: "LandmarkFilterCalculator"                              # 使用的calculator名称
+#  input_stream: "LANDMARK_INPUT:kpt2d"                                # 输入：2D关键点
+#  output_stream: "LANDMARK_OUTPUT:kpt2d_filter"                       # 输出：滤波后的2d关键点
+#}
+
+# ----- 节点5：单目3D关键点计算 -----
+node {
+  name: "MonoHand_3D"                                                  # 节点名称
+  calculator: "MonoHandKpt3DNimbleFloraCalculator"                     # 使用的calculator名称
+  input_side_packet: "CAM_INFO_INPUT:cam_info"                         # 输入：相机参数（静态数据包）
+  input_stream: "LANDMARK_INPUT:kpt2d"                                 # 输入：2D关键点
+  input_stream: "HEADPOSE:head_pose_out"                               # 输入：处理后的头部姿态
+  output_stream: "KPT3D_OUTPUT:kpt3d_mono"                             # 输出：单目3D关键点
+  node_options: {
+    [type.googleapis.com/aisdk.MonoHandKpt3DNimbleFloraCalculatorOptions] {
+      input_height: 128
+      input_width: 128
+      bbox_expand_ratio: 1.5
+      model_name: "flora_dsp_2d_rtmtiny_nimble"
+      pcl_able: true
+    }
+  }
+}
+
+# ----- 节点6：双目3D关键点计算 -----
+node {
+  name: "LiftNet_3D"                                                    # 节点名称
+  calculator: "HandLiftCalculator"                                      # 使用的calculator名称
+  input_side_packet: "CAM_INFO_INPUT:cam_info"                          # 输入：相机参数（静态数据包）
+  input_stream: "LANDMARK_INPUT:kpt2d"                                  # 输入：2D关键点
+  input_stream: "HEADPOSE:head_pose_out"                                # 输入：head_pose_out
+  output_stream: "LIFT_OUTPUT:kpt3d_bino"                               # 输出：双目3D关键点
+  
+  # calculator专用选项
+  node_options: {
+    [type.googleapis.com/aisdk.HandLiftCalculatorOptions] {
+      model_name: "flora_dsp_3d_liftnimble"                             # 3D提升模型名称
+    }
+  }
+}
+
+# ----- 节点7：硬规则过滤 -----
+node {
+  name: "BlockHardRules"                                                # 节点名称
+  calculator: "BlockHardRulesCalculator"                                # 使用的calculator名称
+  input_stream: "kpt3d_mono"                                            # 输入：单目3D关键点
+  input_stream: "kpt3d_bino"                                            # 输入：双目3D关键点
+  output_stream: "BLOCK_OUT:kpt3d_blocked"                              # 输出：过滤后3D关键点
+
+  # calculator专用选项
+  node_options: {
+    [type.googleapis.com/aisdk.BlockHardRulesCalculatorOptions] {
+      max_root_depth: 1.0                                               # 最大根部深度阈值
+      # score_th = 0.8 ? model_name == flora_dsp_3d_liftnimble else 0.85
+      score_th: 0.725                                                   # 置信度阈值
+      score_th_width: 0.05                                              # 阈值过渡区间宽度
+      rmse_th: 5                                                        # 均方根误差阈值
+      rmse_th_width: 1                                                  # RMSE过渡区间宽度
+    }
+  }
+}
+
+# ----- 节点8：坐标系转换 -----
+node {
+  name: "ConvertToWorld"                                                # 节点名称
+  calculator: "ConvertToWorldCalculator"                                # 使用的calculator名称
+  input_stream: "INPUT:kpt3d_blocked"                                   # 输入：过滤后的3D关键点
+  input_stream: "HEADPOSE:head_pose_out"                                # 输入：头部姿态数据
+  output_stream: "OUTPUT:kpt3d_world"                                   # 输出：世界坐标系下的3D关键点
+}
+
+# ----- 节点9：手势识别 -----
+node {
+  name: "GestureRecognition"                                            # 节点名称
+  calculator: "GestureRecognitionCalculator"                            # 使用的calculator名称
+  input_stream: "GR_KPT2D_INPUT:kpt2d"                                  # 输入：2D关键点
+  input_stream: "GR_KPT_INPUT:kpt3d_blocked"                            # 输入：3D关键点
+  output_stream: "GR_OUTPUT:gesture"                                    # 输出：识别出的手势类型
+}
+
+# ----- 节点10：最终结果过滤 -----
+node {
+  name: "HandFilter"                                                    # 节点名称
+  calculator: "HandFilterCalculator"                                    # 使用的calculator名称
+  input_stream: "INPUT:kpt3d_world"                                     # 输入：世界坐标系关键点
+  input_stream: "GR_KPT2D_INPUT:kpt2d"                                  # 输入：2D关键点
+  output_stream: "OUTPUT:kpt3d_filtered"                                # 输出：过滤后的最终结果
+
+  # calculator专用选项
+  node_options: {
+    [type.googleapis.com/aisdk.HandFilterCalculatorOptions] {
+      glasses_type: "flora"                                             # 眼镜类型（影响滤波参数）
+    }
+  }
+}
+
+# ----- 节点11：结果标准化 -----
+node {
+  name: "StandardizeKeypoints"                                          # 节点名称
+  calculator: "StandardizeKeypointsCalculator"                          # 使用的calculator名称
+  input_stream: "INPUT_KPT:kpt3d_filtered"                              # 输入：过滤后的3D关键点
+  input_stream: "INPUT_GR:gesture"                                      # 输入：手势识别结果
+  output_stream: "OUTPUT:hand_result"                                   # 输出：标准化后的最终输出
 }

@@ -1,7 +1,0 @@
-syntax = "proto3";
-
-package aisdk;
-
-message DepthCalculatorOptions  {
-  string  model_name = 1;
-}

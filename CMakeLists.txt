@@ -2,8 +2,8 @@
 # 项目元信息配置层
 # ================================================================
 cmake_minimum_required( VERSION 3.25.3 )
-project(monodepth                                     # 项目名
-        VERSION 2.0.0                                 # 版本号
+project(handtracking                                  # 项目名
+        VERSION 3.0.0                                 # 版本号
         LANGUAGES CXX C                               # 语言（C++ 和 C）
         )
 
@@ -22,13 +22,13 @@ list( APPEND CMAKE_MODULE_PATH "${EXTERNAL_PROJECT_DIR}/cmake" )   # 这个是�
 list( APPEND CMAKE_MODULE_PATH "${PROJECT_SOURCE_DIR}/cmake")      # 这个是自己建立的cmake路径，我们的clang这些就放在这里面
 
 # 相关变量设置
-set( PROJECT_NAME_LOWERCASE monodepth)
+set( PROJECT_NAME_LOWERCASE handtracking)
 
 # ================================================================
 # 源代码管理层
 # ================================================================
 # 设置项目源码相对路径
-set(PROJECT_SRC_DIR "monodepth")
+set(PROJECT_SRC_DIR "handtracking")
 
 
 # ================================================================
@@ -69,8 +69,8 @@ endif()
 # 项目功能选项层
 # ================================================================
 ## 辅助功能选项
-option(BUILD_TESTS "Build unit tests." ON)     # 构建tests目录（单元测试）
-option(BUILD_APPS "Build offline demos." ON)   # 构建app目录（离线demo）
+option(BUILD_TESTS "Build unit tests." OFF)     # 构建tests目录（单元测试）
+option(BUILD_APPS "Build offline demos." OFF)   # 构建app目录（离线demo）
 
 ## 推理引擎配置选项
 option(ENABLE_XENGINE_MNN_NN "enable mnn nn."  ON)  # 启动mnn推理引擎
@@ -223,8 +223,8 @@ message(STATUS "Encoded key (XOR): ${PIPELINE_TAR_KEY_ENCODE}")
 
 # 每次编译使用新的DEFAULT_PIPELINE_TAR_PATH和DEFAULT_PIPELINE_TAR_KEY替换models.h.in中的占位符，从而更新内容
 configure_file (
-    "${CMAKE_SOURCE_DIR}/monodepth/source/common/models.h.in"  # 输入模板文件
-    "${CMAKE_SOURCE_DIR}/monodepth/source/common/models.h"     # 输出目标文件
+    "${CMAKE_SOURCE_DIR}/handtracking/source/common/models.h.in"  # 输入模板文件
+    "${CMAKE_SOURCE_DIR}/handtracking/source/common/models.h"     # 输出目标文件
 )
 
 

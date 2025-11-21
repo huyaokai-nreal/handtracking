@@ -2,18 +2,43 @@
     "models_mgr": {
         "_statement": "the models name is globally unique",
         "models_name": [
-            "gina_ar9481npu_depth_heavy"
+            "gina_ar9481npu_detect",
+            "gina_ar9481npu_2d_rtmtiny_nimble_mixed_precision"
         ],
-        "gina_ar9481npu_depth_heavy": {
+        "gina_ar9481npu_detect": {
             "model_config": {
-                "file_name": "models/mono_depth_heavy.npubin",
+                "file_name": "models/det_gina_0930_onnx.npubin",
+                "vendor": "artosyn"
+            },
+            "session_config": {
+                "batch": 2,
+                "precision": "int8",
+                "thread_num": 1,
+                "runtime": "npu",
+                "output_tensors": [
+                    "output_box",
+                    "output_cls"
+                ]
+            }
+        },
+        "gina_ar9481npu_2d_rtmtiny_nimble_mixed_precision": {
+            "model_config": {
+                "file_name": "models/liftnimble_DLT_seq_refine_1028.npubin",
                 "vendor": "artosyn"
             },
             "session_config": {
                 "batch": 1,
-                "precision": "int8",
+                "precision": "int16",
                 "thread_num": 1,
-                "runtime": "npu"
+                "runtime": "npu",
+                "output_tensors": [
+                    "feat_x",
+                    "feat_y",
+                    "angle",
+                    "svd_pt",
+                    "score",
+                    "sigma"
+                ]
             }
         }
     }

@@ -3,7 +3,7 @@ from conan.tools.cmake import CMakeToolchain, CMakeDeps
 import os
 
 # 定义项目配置类，继承自ConanFile
-class MONODEPTH(ConanFile):
+class HANDTRACKING(ConanFile):
 
     # 使用项目基础配置（来自共享的python_requires）
     python_requires = "project_base/1.0"
@@ -116,6 +116,6 @@ class MONODEPTH(ConanFile):
 
     def package_info(self):
         """定义包信息（供依赖者使用）"""
-        self.cpp_info.set_property("cmake_file_name", "nr_mono_depth")
-        self.cpp_info.set_property("cmake_target_name", "nr_mono_depth::nr_mono_depth")
-        self.cpp_info.libs = ["nr_mono_depth"]
+        self.cpp_info.set_property("cmake_file_name", "nr_hand_tracking")
+        self.cpp_info.set_property("cmake_target_name", "nr_hand_tracking::nr_hand_tracking")
+        self.cpp_info.libs = ["nr_hand_tracking"]
