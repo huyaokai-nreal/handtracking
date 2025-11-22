@@ -6,7 +6,7 @@
 // #include <cstdint>
 #include <numeric>
 
-#include "handtracking/source/common/math.h"
+#include "handtracking/source/common/common_math.h"
 // #include "handtracking/source/func/elementwise_mul.h"
 // #include "handtracking/source/func/permute.h"
 // #include "handtracking/source/func/reducesum.h"

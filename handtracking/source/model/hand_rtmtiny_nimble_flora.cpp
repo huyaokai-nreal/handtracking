@@ -7,7 +7,7 @@
 
 #include <numeric>
 
-#include "handtracking/source/common/math.h"
+#include "handtracking/source/common/common_math.h"
 #include "handtracking/source/func/pose_solver.h"
 #include "handtracking/source/func/softmax.h"
 

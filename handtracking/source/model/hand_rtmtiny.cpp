@@ -7,7 +7,7 @@
 
 #include <numeric>
 
-#include "handtracking/source/common/math.h"
+#include "handtracking/source/common/common_math.h"
 #include "handtracking/source/func/softmax.h"
 namespace aisdk::algorithm {
 
