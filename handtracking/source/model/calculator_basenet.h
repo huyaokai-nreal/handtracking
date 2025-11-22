@@ -9,6 +9,10 @@
 #include <aibase/source/xengine/nrhal_net.h>
 #include <aibase/source/xengine/nrnet_define.h>
 
+#include "handtracking/source/common/det_struct_internal.h"
+#include "handtracking/source/common/kpt2d_struct_internal.h"
+#include "handtracking/source/common/kpt3d_struct_internal.h"
+
 namespace aisdk::algorithm {
 inline aisdk::xengine::TensorFormat checkshapeformat(aisdk::xengine::VendorType &vendor, uint32_t m_rank) {
     aisdk::xengine::TensorFormat ret = aisdk::xengine::TensorFormat::UNKNOWN;
@@ -136,4 +140,37 @@ class CalculatorBaseNet {
     aisdk::xengine::IoTensors itensor;               // 输入张量元数据描述（维度/数据类型等）
     aisdk::xengine::IoTensors otensor;               // 输出张量元输出描述
 };
+
+/**
+ * @class DetectBaseNet
+ * @brief 检测模型相关的calculator的抽象基类 - 定义检测任务的标准推理接口
+ * @extends CalculatorBaseNet
+ */
+class DetectBaseNet : public CalculatorBaseNet {
+   public:
+    virtual absl::Status Inference(const std::vector<Image> &baseinput, DetOutputInternal &baseresult) = 0;
+};
+
+/**
+ * @class HandLandmarkBaseNet
+ * @brief 2d模型相关的calculator的抽象基类 - 定义2d关键点检测任务的标准推理接口
+ * @extends CalculatorBaseNet
+ */
+class HandLandmarkBaseNet : public CalculatorBaseNet {
+   public:
+    virtual absl::StatusOr<Kpt2dResult> Inference(const std::vector<Image> &input) = 0;
+};
+
+class LiftBaseNet : public CalculatorBaseNet {
+   public:
+    virtual absl::StatusOr<LiftNetOutputs> Inference(const LiftNetInputs &input) = 0;
+    virtual absl::Status SetCameraInfo(const std::shared_ptr<base::BaseCameraModel> &left_camera,
+                                       const std::shared_ptr<base::BaseCameraModel> &right_camera) = 0;
+};
+
+class MonoNimbleDLTBaseNet : public CalculatorBaseNet {
+   public:
+    virtual absl::StatusOr<MonoHandNimbleOutputs> Inference(const MonoHandNimbleInputs &input) = 0;
+};
+
 }  // namespace aisdk::algorithm
