@@ -15,7 +15,8 @@ namespace aisdk::algorithm {
 /// @param headpose 手部关键点的3D坐标
 /// @param points_lcam_cv
 /// @return
-std::vector<Vec3f_t> transfer_from_cvL_to_world(NRTransform headpose, const std::vector<Vec3f_t>& points_lcam_cv) {
+inline std::vector<Vec3f_t> transfer_from_cvL_to_world(NRTransform headpose,
+                                                       const std::vector<Vec3f_t>& points_lcam_cv) {
     std::vector<Vec3f_t> points_lcam_gl, points_head, points_world;
 
     TransferCVToGL(points_lcam_cv, points_lcam_gl);  //将openCV坐标系（右-下-前）转换为openGL坐标系（右-上-后）
