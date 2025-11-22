@@ -9,15 +9,15 @@
 #include <iostream>
 
 #include "absl/strings/str_split.h"
-#include "aisdk/base/file.h"
-#include "nr_plugin_grayscale_camera_types.h"
-#include "nr_plugin_generic.h"
-#include "nr_plugin_hmd.h"
-#include "nr_plugin_types_ext.inl"
+#include <aibase/source/base/file.h>
+#include <aibase/interface/channel/nr_plugin_grayscale_camera_types.h>
+#include <aibase/interface/common/nr_plugin_generic.h>
+#include <aibase/interface/common/nr_plugin_hmd.h>
+#include <aibase/interface/common/nr_plugin_types_ext.inl>
 #include "nr_perception_hand_tracking.h"
-#include "public/nr_plugin_lifecycle.h"
+#include <aibase/interface/public/nr_plugin_lifecycle.h>
 #include "json/json.h"
-#include "plugin/nr_plugin_tracking_common.h"
+#include "handtracking/interface/nr_plugin_tracking_common.h"
 
 HandTrackingInterface g_nr_handtracking_interface;
 NRGenericInterface g_generic_interface;

@@ -2,8 +2,8 @@
 
 #include <Eigen/src/Geometry/AngleAxis.h>
 
-#include "aisdk/base/log.h"
-#include "aisdk/base/type.h"
+#include <aibase/source/base/log.h>
+#include <aibase/source/base/types.h>
 
 namespace aisdk::algorithm {
 

@@ -8,15 +8,15 @@
 #include <string>
 #include <vector>
 
-#include "aisdk/algorithm/common/NR_GlobalPredictorService.h"
-#include "aisdk/algorithm/common/hand_define.h"
-#include "aisdk/algorithm/common/nrcore_define.h"
-#include "aisdk/algorithm/common/nrnet_define.h"
-#include "aisdk/algorithm/internal_structs/headpose_struct_internal.h"
-#include "aisdk/algorithm/internal_structs/kpt3d_struct_internal.h"
-#include "aisdk/base/log.h"
-#include "aisdk/base/type.h"
-#include "aisdk/xgraph/xgraph.h"
+#include "handtracking/source/common/NR_GlobalPredictorService.h"
+#include "handtracking/source/common/hand_define.h"
+#include "handtracking/source/common/nrcore_define.h"
+#include "handtracking/source/common/nrnet_define.h"
+#include "handtracking/source/common/headpose_struct_internal.h"
+#include "handtracking/source/common/kpt3d_struct_internal.h"
+#include <aibase/source/base/log.h>
+#include <aibase/source/base/types.h>
+#include <aibase/source/xgraph/xgraph.h>
 
 namespace aisdk::task {
 #if defined(ENABLE_OPENXR_HANDJOINT_FORMAT)

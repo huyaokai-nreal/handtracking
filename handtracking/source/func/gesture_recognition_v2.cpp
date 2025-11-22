@@ -3,10 +3,10 @@
 #include <functional>
 #include <map>
 
-#include "aisdk/algorithm/common/hand_define.h"
-#include "aisdk/algorithm/common/nrcore_define.h"
-#include "aisdk/base/log.h"
-#include "aisdk/base/type.h"
+#include "handtracking/source/common/hand_define.h"
+#include "handtracking/source/common/nrcore_define.h"
+#include <aibase/source/base/log.h>
+#include <aibase/source/base/types.h>
 
 namespace aisdk::algorithm {
 std::map<HandGesture, std::function<bool(const HandFeature &, const HandRawFeature &)>> GestureFunctionMap = {

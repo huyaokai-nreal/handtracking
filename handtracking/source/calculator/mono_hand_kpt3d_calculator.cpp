@@ -4,21 +4,21 @@
 #include <opencv2/core/matx.hpp>
 #include <vector>
 
-#include "../internal_structs/kpt2d_struct_internal.h"
-#include "../internal_structs/kpt3d_struct_internal.h"
-#include "aisdk/algorithm/common/NR_GlobalPredictorService.h"
-#include "aisdk/algorithm/common/NR_Transfer.h"
-#include "aisdk/algorithm/common/hand_define.h"
-#include "aisdk/algorithm/common/metrics.h"
-#include "aisdk/algorithm/common/nrcore_define.h"
-#include "aisdk/algorithm/func/keypoint3d_solver.h"
-#include "aisdk/algorithm/func/netalgo_utils.h"
-#include "aisdk/algorithm/internal_structs/headpose_struct_internal.h"
-#include "aisdk/base/camera_model.h"
-#include "aisdk/base/log.h"
-#include "aisdk/base/time.h"
-#include "aisdk/base/type.h"
-#include "aisdk/xgraph/xgraph.h"
+#include "handtracking/source/common/kpt2d_struct_internal.h"
+#include "handtracking/source/common/kpt3d_struct_internal.h"
+#include "handtracking/source/common/NR_GlobalPredictorService.h"
+#include "handtracking/source/common/NR_Transfer.h"
+#include "handtracking/source/common/hand_define.h"
+#include "handtracking/source/common/metrics.h"
+#include "handtracking/source/common/nrcore_define.h"
+#include "handtracking/source/func/keypoint3d_solver.h"
+#include "handtracking/source/func/netalgo_utils.h"
+#include "handtracking/source/common/headpose_struct_internal.h"
+#include <aibase/source/base/camera_model.h>
+#include <aibase/source/base/log.h>
+#include <aibase/source/base/aibase_time.h>
+#include <aibase/source/base/types.h>
+#include <aibase/source/xgraph/xgraph.h>
 namespace aisdk::algorithm {
 class MonoHandKpt3DCalculator : public xgraph::CalculatorBase {
    private:

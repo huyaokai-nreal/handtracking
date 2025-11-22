@@ -3,8 +3,8 @@
 #include <absl/status/status.h>
 #include <absl/status/statusor.h>
 
-#include "aisdk/algorithm/internal_structs/kpt2d_struct_internal.h"
-#include "aisdk/base/log.h"
+#include "handtracking/source/common/kpt2d_struct_internal.h"
+#include <aibase/source/base/log.h>
 namespace aisdk::algorithm {
 absl::Status RSNNano::Init(aisdk::xengine::NetAlgoConfig &algo, aisdk::xengine::ModelConfig &model,
                            aisdk::xengine::SessionConfig &session) {

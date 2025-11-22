@@ -1,7 +1,7 @@
 #pragma once
 
-#include "aisdk/xengine/nr_model_mgr.h"
-#include "aisdk/algorithm/model/calculator_basenet.h"
+#include <aibase/source/xengine/nr_model_mgr.h>
+#include "handtracking/source/model/calculator_basenet.h"
 
 #define FEATURE_NUM 7
 

@@ -8,7 +8,7 @@
 
 #include <cstdlib>
 
-#include "aisdk/base/log.h"
+#include <aibase/source/base/log.h>
 
 namespace aisdk::algorithm {
 absl::StatusOr<Eigen::Matrix<float, 21, 3>> Keypoint3DSolver::SolveKeypoints(

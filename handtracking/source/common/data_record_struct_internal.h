@@ -2,8 +2,8 @@
 
 #include <string>
 #include <vector>
-#include "aisdk/algorithm/common/nrnet_define.h"
-#include "aisdk/algorithm/internal_structs/kpt3d_struct_internal.h"
+#include "handtracking/source/common/nrnet_define.h"
+#include "handtracking/source/common/kpt3d_struct_internal.h"
 #include <json/json.h>
 
 namespace aisdk::algorithm {

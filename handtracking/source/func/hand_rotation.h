@@ -4,7 +4,7 @@
 #include <vector>
 
 #include "Eigen/Dense"
-#include "aisdk/base/type.h"
+#include <aibase/source/base/types.h>
 namespace aisdk::algorithm {
 
 std::vector<Vec3f_t> get_metacarpal_joints_v1(const std::vector<Vec3f_t>& joints);

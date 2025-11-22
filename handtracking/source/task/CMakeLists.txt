@@ -1,71 +1,75 @@
-# 定义一个静态库 target，名称为 handtracking，包含以下源文件
-add_library(handtracking STATIC
-    ${CMAKE_CURRENT_SOURCE_DIR}/handtracking_calculators_register.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/handtracking_xgraph.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/handtracking_prior_glass_xgraph.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/handtracking_next_host_xgraph.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/base_xgraph.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/nrcore_pipeline.cpp
+# ================================================================
+# 目标初始化层
+# ================================================================
+# 初始化 task 模块相关目标变量
+# 会设置：
+#   - TARGET_NAME        : 当前目标名称 (task)
+#   - TARGET_HEADER_FILES: 当前模块头文件列表
+#   - TARGET_SOURCE_FILES: 当前模块源文件列表
+#   - TARGET_INCLUDE_PATH: 当前模块 include 路径
+PROJECT_INIT_TARGET_VARIABLE(task)
+
+
+# ================================================================
+# OBJECT 库构建层
+# ================================================================
+# 创建 OBJECT 类型库
+# OBJECT 库只会编译源文件生成目标对象 (.o)
+# 不会生成可链接的静态库或共享库
+add_library(${TARGET_NAME} OBJECT)
+
+# 添加源文件和头文件（自动收集当前目录下所有头文件和源文件）
+target_sources(${TARGET_NAME}
+    PRIVATE
+    "$<BUILD_INTERFACE:${TARGET_HEADER_FILES}>"
+    "$<BUILD_INTERFACE:${TARGET_SOURCE_FILES}>"
 )
 
-# 根据是否开启不同宏定义，给 handtracking 目标添加编译选项定义宏
-if(ENABLE_ALGORITHM_GRAPH_STREAM_EVAL_TIME)
-    target_compile_options(handtracking PRIVATE -DENABLE_ALGORITHM_GRAPH_STREAM_EVAL_TIME)
-endif()
+# 配置 include 路径
+# PUBLIC 表示依赖这个库的下游目标也会继承这些 include 路径
+target_include_directories(${TARGET_NAME}
+    PUBLIC
+    "$<BUILD_INTERFACE:${TARGET_INCLUDE_PATH}>"
+    "$<BUILD_INTERFACE:${PROJECT_BINARY_DIR}>"
+    "$<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}>"
+)
 
-if(ENABLE_ALGORITHM_DATA_RECORD)
-    target_compile_options(handtracking PRIVATE -DENABLE_ALGORITHM_DATA_RECORD)
-endif()
-
-if(ENABLE_SEGMENT_JOINT_INFERENCE_MODE)
-    target_compile_options(handtracking PRIVATE -DENABLE_SEGMENT_JOINT_INFERENCE_MODE)
-endif()
-
-if(ENABLE_OPENXR_HANDJOINT_FORMAT) 
-    target_compile_options(handtracking PRIVATE -DENABLE_OPENXR_HANDJOINT_FORMAT)
-endif()    
-
-# 指定 handtracking 目标依赖链接的库
-target_link_libraries(handtracking PRIVATE 
-    base 
-    algorithm 
+# 链接依赖库
+# PUBLIC 表示依赖此库的目标也会自动链接这些依赖
+target_link_libraries(${TARGET_NAME}
+    PUBLIC
+    interface
+    Eigen3::Eigen
     opencv::opencv
+    camera_model::camera_model
+    framework::framework
+    absl::time
+    aibase::aibase
+    calculator
 )
 
-# 指定 handtracking 目标的头文件包含路径
-target_include_directories(handtracking PRIVATE 
-    ${CMAKE_SOURCE_DIR}/interface/include
-    ${CMAKE_SOURCE_DIR}/interface/include/channel
-    ${CMAKE_SOURCE_DIR}/interface/include/common
-    ${CMAKE_SOURCE_DIR}/interface/include/perception
-    ${CMAKE_SOURCE_DIR}/interface/include/public
+# 附加的编译选项
+target_compile_options(${TARGET_NAME}
+    PRIVATE
+    -Wno-error
 )
 
-# 安装规则，将 handtracking 目标安装到系统对应的目录
-install(TARGETS handtracking
-            LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}   # 动态库安装目录
-            RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}   # 可执行文件安装目录
-            ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}   # 静态库安装目录
+
+# ================================================================
+# 安装层
+# ================================================================
+# 安装头文件：<install_prefix>/include/handtracking/task/
+install(FILES ${TARGET_HEADER_FILES}
+    DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/${PROJECT_NAME}/${TARGET_NAME}"
 )
 
-# 收集当前目录下所有的头文件（.h）
-FILE(GLOB HEADERS "${CMAKE_CURRENT_SOURCE_DIR}/*.h")
+# 注册 CMake 导出信息
+# 便于其他项目通过 find_package(task) 使用
+PROJECT_INSTALL(${TARGET_NAME} ${TARGETS_EXPORT_NAME})
 
-# 安装头文件到指定的 include 目录
-install(
-    FILES
-    ${HEADERS}
-    DESTINATION
-    ${AISDK_INCLUDE_INSTALL_DIR}/task/handtracking
-)
 
-# 给 handtracking 目标添加额外的编译选项
-# -Wno-error 关闭警告当作错误的处理
-target_compile_options(handtracking 
-    PRIVATE -Wno-error
-    PRIVATE -DNRPLUGIN  # handtracking_sdk需要的宏定义
-)
-
-# 调用自定义函数或宏，为 handtracking 目标生成 clang-format 相关目标
-# 方便代码格式检查或自动格式化
-add_clang_format_target(handtracking)
+# ================================================================
+# 代码格式化层
+# ================================================================
+# 添加代码格式化目标
+add_clang_format_target(${TARGET_NAME})

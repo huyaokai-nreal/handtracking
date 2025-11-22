@@ -2,9 +2,9 @@
 
 #include <vector>
 
-#include "aisdk/algorithm/common/hand_define.h"
-#include "aisdk/base/log.h"
-#include "aisdk/base/type.h"
+#include "handtracking/source/common/hand_define.h"
+#include <aibase/source/base/log.h>
+#include <aibase/source/base/types.h>
 
 namespace aisdk::algorithm {
 

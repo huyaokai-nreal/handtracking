@@ -2,10 +2,10 @@
 #include <memory>
 #include <opencv2/opencv.hpp>
 #include <vector>
-#include "aisdk/algorithm/common/hand_define.h"
+#include "handtracking/source/common/hand_define.h"
 #include "Eigen/Dense"
-#include "aisdk/base/camera_model.h"
-#include "aisdk/base/type.h"
+#include <aibase/source/base/camera_model.h>
+#include <aibase/source/base/types.h>
 
 
 namespace aisdk::algorithm {

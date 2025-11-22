@@ -1,11 +1,11 @@
 #pragma once
 
 #include <cstdint>
-#include "aisdk/algorithm/common/nrnet_define.h"
-#include "aisdk/algorithm/common/data_debug_record.h"
-#include "aisdk/algorithm/func/hand_filters.h"
+#include "handtracking/source/common/nrnet_define.h"
+#include "handtracking/source/common/data_debug_record.h"
+#include "handtracking/source/func/hand_filters.h"
 #include "base_xgraph.h"
-#include "plugin/nr_perception_hand_tracking.h"
+#include "handtracking/interface/nr_perception_hand_tracking.h"
 
 namespace aisdk::task {
 

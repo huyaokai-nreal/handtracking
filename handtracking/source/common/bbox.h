@@ -1,5 +1,5 @@
 #pragma once
-#include "aisdk/base/type.h"
+#include <aibase/source/base/types.h>
 #include <Eigen/Dense>
 
 namespace aisdk::algorithm {

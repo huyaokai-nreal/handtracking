@@ -1,14 +1,70 @@
-# 将以下源文件添加到算法库目标（${ALGORITHM_LIBRARY_NAME}）的构建中
-# PRIVATE 表示这些源文件仅用于构建库本身，不暴露给依赖该库的其他目标
-target_sources(
-    ${ALGORITHM_LIBRARY_NAME} 
+# ================================================================
+# 目标初始化层
+# ================================================================
+# 初始化 common 模块相关目标变量
+# 会设置：
+#   - TARGET_NAME        : 当前目标名称 (common)
+#   - TARGET_HEADER_FILES: 当前模块头文件列表
+#   - TARGET_SOURCE_FILES: 当前模块源文件列表
+#   - TARGET_INCLUDE_PATH: 当前模块 include 路径
+PROJECT_INIT_TARGET_VARIABLE(common)
+
+
+# ================================================================
+# OBJECT 库构建层
+# ================================================================
+# 创建 OBJECT 类型库
+# OBJECT 库只会编译源文件生成目标对象 (.o)
+# 不会生成可链接的静态库或共享库
+add_library(${TARGET_NAME} OBJECT)
+
+# 添加源文件和头文件（自动收集当前目录下所有头文件和源文件）
+target_sources(${TARGET_NAME}
     PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/ofxOneEuroFilter.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/NR_Transfer.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/NR_Predictor.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/NR_Predictor2d.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/metrics.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/math.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/NR_Seq_Manager.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/data_debug_record.cpp
+    "$<BUILD_INTERFACE:${TARGET_HEADER_FILES}>"
+    "$<BUILD_INTERFACE:${TARGET_SOURCE_FILES}>"
 )
+
+# 配置 include 路径
+# PUBLIC 表示依赖这个库的下游目标也会继承这些 include 路径
+target_include_directories(${TARGET_NAME}
+    PUBLIC
+    "$<BUILD_INTERFACE:${TARGET_INCLUDE_PATH}>"
+    "$<BUILD_INTERFACE:${PROJECT_BINARY_DIR}>"
+    "$<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}>"
+)
+
+# 链接依赖库
+# PUBLIC 表示依赖此库的目标也会自动链接这些依赖
+target_link_libraries(${TARGET_NAME}
+    PUBLIC
+    interface
+    framework::framework
+    aibase::aibase
+)
+
+# 附加的编译选项
+target_compile_options(${TARGET_NAME}
+    PRIVATE
+    -Wno-error
+)
+
+
+# ================================================================
+# 安装层
+# ================================================================
+# 安装头文件：<install_prefix>/include/handtracking/common/
+install(FILES ${TARGET_HEADER_FILES}
+    DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/${PROJECT_NAME}/${TARGET_NAME}"
+)
+
+# 注册 CMake 导出信息
+# 便于其他项目通过 find_package(common) 使用
+PROJECT_INSTALL(${TARGET_NAME} ${TARGETS_EXPORT_NAME})
+
+
+# ================================================================
+# 代码格式化层
+# ================================================================
+# 添加代码格式化目标
+add_clang_format_target(${TARGET_NAME})

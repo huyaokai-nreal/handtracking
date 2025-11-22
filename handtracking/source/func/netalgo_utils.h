@@ -2,8 +2,8 @@
 
 #include <vector>
 
-#include "aisdk/algorithm/common/nrnet_define.h"
-#include "aisdk/base/type.h"
+#include "handtracking/source/common/nrnet_define.h"
+#include <aibase/source/base/types.h>
 
 namespace aisdk::algorithm {
 

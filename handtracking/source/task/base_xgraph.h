@@ -1,12 +1,12 @@
 #pragma once
-#include "aisdk/xgraph/xgraph.h"
+#include <aibase/source/xgraph/xgraph.h>
 #include <cstdint>
 #include <mutex>
 #include <string>
 #include <vector>
 
-#include "aisdk/algorithm/common/nrcore_define.h"
-#include "aisdk/base/time.h"
+#include "handtracking/source/common/nrcore_define.h"
+#include <aibase/source/base/aibase_time.h>
 #include "nrcore_pipeline.h"
 
 namespace aisdk::task {

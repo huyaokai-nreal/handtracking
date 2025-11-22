@@ -3,8 +3,8 @@
 #include <vector>
 
 #include "Eigen/Dense"
-#include "aisdk/algorithm/common/nrcore_define.h"
-#include "aisdk/base/type.h"
+#include "handtracking/source/common/nrcore_define.h"
+#include <aibase/source/base/types.h>
 namespace aisdk::algorithm {
 
 // 手部关键点数量

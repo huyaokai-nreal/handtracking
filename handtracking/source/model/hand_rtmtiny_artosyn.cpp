@@ -6,13 +6,13 @@
 // #include <cstdint>
 #include <numeric>
 
-#include "aisdk/algorithm/common/math.h"
-// #include "aisdk/algorithm/func/elementwise_mul.h"
-// #include "aisdk/algorithm/func/permute.h"
-// #include "aisdk/algorithm/func/reducesum.h"
-#include "aisdk/algorithm/func/softmax.h"
-#include "aisdk/base/log.h"
-#include "aisdk/xengine/nrhal_define.h"
+#include "handtracking/source/common/math.h"
+// #include "handtracking/source/func/elementwise_mul.h"
+// #include "handtracking/source/func/permute.h"
+// #include "handtracking/source/func/reducesum.h"
+#include "handtracking/source/func/softmax.h"
+#include <aibase/source/base/log.h>
+#include <aibase/source/xengine/nrhal_define.h>
 namespace aisdk::algorithm {
 
 // 调用获取接口会崩溃，暂时这么写

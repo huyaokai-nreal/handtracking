@@ -3,14 +3,14 @@
 # ================================================================
 # 这里定义了一系列导出配置文件的命名基准。
 # 这些变量会被上层 Project.cmake 使用，用于生成导出/安装配置：
-#   - MONODEPTHConfig.cmake
-#   - MONODEPTHVersion.cmake
-#   - MONODEPTHTargets.cmake
-# 这些文件将允许其他项目通过 find_package(MONODEPTH) 来引用本模块。
-set(EXPORT_BASENAME MONODEPTH)
-set(PLATFORM_CONFIG_BASENAME MONODEPTH)
-set(SYSTEM_CONFIG_BASENAME MONODEPTH)
-set(VERSION_BASENAME MONODEPTH)
+#   - HANDTRACKINGConfig.cmake
+#   - HANDTRACKINGVersion.cmake
+#   - HANDTRACKINGTargets.cmake
+# 这些文件将允许其他项目通过 find_package(HANDTRACKING) 来引用本模块。
+set(EXPORT_BASENAME HANDTRACKING)
+set(PLATFORM_CONFIG_BASENAME HANDTRACKING)
+set(SYSTEM_CONFIG_BASENAME HANDTRACKING)
+set(VERSION_BASENAME HANDTRACKING)
 
 
 # ================================================================

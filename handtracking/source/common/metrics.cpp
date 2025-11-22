@@ -4,8 +4,8 @@
 #include <opencv2/core/matx.hpp>
 #include <vector>
 
-#include "aisdk/base/camera_model.h"
-#include "aisdk/base/type.h"
+#include <aibase/source/base/camera_model.h>
+#include <aibase/source/base/types.h>
 namespace aisdk::algorithm {
 
 /**

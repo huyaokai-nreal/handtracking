@@ -1,11 +1,11 @@
 #include <memory>
 
-#include "../internal_structs/kpt3d_struct_internal.h"
-#include "aisdk/algorithm/common/NR_GlobalPredictorService.h"
-#include "aisdk/base/log.h"
-#include "aisdk/base/time.h"
-#include "aisdk/base/type.h"
-#include "aisdk/xgraph/xgraph.h"
+#include "handtracking/source/common/kpt3d_struct_internal.h"
+#include "handtracking/source/common/NR_GlobalPredictorService.h"
+#include <aibase/source/base/log.h>
+#include <aibase/source/base/aibase_time.h>
+#include <aibase/source/base/type.h>
+#include <aibase/source/xgraph/xgraph.h>
 #include "block_hard_rules_calculator.pb.h"
 
 constexpr int root_index = 0;

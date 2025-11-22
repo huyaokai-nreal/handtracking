@@ -8,23 +8,23 @@
 #include <string>
 #include <vector>
 
-#include "aisdk/algorithm/common/bbox.h"
-#include "aisdk/algorithm/common/nrnet_define.h"
-#include "aisdk/algorithm/func/perspective_crop.h"
-#include "aisdk/algorithm/func/warpaffine.h"
-#include "aisdk/algorithm/internal_structs/det_struct_internal.h"
-#include "aisdk/algorithm/internal_structs/kpt2d_struct_internal.h"
-#include "aisdk/algorithm/model/calculator_basenet.h"
-#include "aisdk/algorithm/model/handtracking/hand_rtmtiny.h"
-#include "aisdk/algorithm/model/handtracking/hand_rtmtiny_artosyn.h"
-#include "aisdk/base/camera_model.h"
-#include "aisdk/base/log.h"
-#include "aisdk/base/time.h"
-#include "aisdk/base/type.h"
-#include "aisdk/xengine/cv/xr_cv.h"
-#include "aisdk/xgraph/xgraph.h"
+#include "handtracking/source/common/bbox.h"
+#include "handtracking/source/common/nrnet_define.h"
+#include "handtracking/source/func/perspective_crop.h"
+#include "handtracking/source/func/warpaffine.h"
+#include "handtracking/source/common/det_struct_internal.h"
+#include "handtracking/source/common/kpt2d_struct_internal.h"
+#include "handtracking/source/model/calculator_basenet.h"
+#include "handtracking/source/model/hand_rtmtiny.h"
+#include "handtracking/source/model/hand_rtmtiny_artosyn.h"
+#include <aibase/source/base/camera_model.h>
+#include <aibase/source/base/log.h>
+#include <aibase/source/base/aibase_time.h>
+#include <aibase/source/base/types.h>
+#include <aibase/source/xengine/cv/xr_cv.h>
+#include <aibase/source/xgraph/xgraph.h>
 #include "hand_landmark_calculator.pb.h"
-#include "xgraph_service_utils.h"
+#include <aibase/source/xengine/xgraph_service_utils.h>
 
 namespace aisdk::algorithm {
 

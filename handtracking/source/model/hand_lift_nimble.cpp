@@ -7,13 +7,13 @@
 #include <cstring>
 #include <vector>
 
-#include "../func/netalgo_utils.h"
-#include "../func/pose_solver.h"
-#include "aisdk/algorithm/common/NR_GlobalPredictorService.h"
-#include "aisdk/algorithm/common/hand_define.h"
-#include "aisdk/algorithm/func/hand_nimble.h"
-#include "aisdk/base/log.h"
-#include "aisdk/base/type.h"
+#include "handtracking/source/func/netalgo_utils.h"
+#include "handtracking/source/func/pose_solver.h"
+#include "handtracking/source/common/NR_GlobalPredictorService.h"
+#include "handtracking/source/common/hand_define.h"
+#include "handtracking/source/func/hand_nimble.h"
+#include <aibase/source/base/log.h>
+#include <aibase/source/base/types.h>
 
 namespace aisdk::algorithm {
 

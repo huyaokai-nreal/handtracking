@@ -2,8 +2,8 @@
 
 #include <Eigen/src/Geometry/Quaternion.h>
 
-#include "aisdk/algorithm/common/hand_define.h"
-#include "aisdk/base/type.h"
+#include "handtracking/source/common/hand_define.h"
+#include <aibase/source/base/types.h>
 #include "thirdparty/MANO_IK-main/mano/AIK.h"
 
 namespace aisdk::algorithm {

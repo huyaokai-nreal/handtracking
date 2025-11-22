@@ -6,20 +6,20 @@
 #include <opencv2/imgcodecs.hpp>
 #include <opencv2/opencv.hpp>
 
-#include "aisdk/algorithm/common/NR_GlobalPredictorService.h"
-#include "aisdk/algorithm/common/NR_Transfer.h"
-#include "aisdk/algorithm/common/hand_define.h"
-#include "aisdk/algorithm/common/metrics.h"
-#include "aisdk/algorithm/internal_structs/det_struct_internal.h"
-#include "aisdk/algorithm/internal_structs/headpose_struct_internal.h"
-#include "aisdk/algorithm/model/handtracking/hand_detect.h"
-#include "aisdk/algorithm/model/handtracking/hand_detect_artosyn.h"
-#include "aisdk/base/camera_model.h"
-#include "aisdk/base/log.h"
-#include "aisdk/base/time.h"
-#include "aisdk/xgraph/xgraph.h"
+#include "handtracking/source/common/NR_GlobalPredictorService.h"
+#include "handtracking/source/common/NR_Transfer.h"
+#include "handtracking/source/common/hand_define.h"
+#include "handtracking/source/common/metrics.h"
+#include "handtracking/source/common/det_struct_internal.h"
+#include "handtracking/source/common/headpose_struct_internal.h"
+#include "handtracking/source/model/hand_detect.h"
+#include "handtracking/source/model/hand_detect_artosyn.h"
+#include <aibase/source/base/camera_model.h>
+#include <aibase/source/base/log.h>
+#include <aibase/source/base/aibase_time.h>
+#include <aibase/source/xgraph/xgraph.h>
 #include "hand_detection_track_calculator.pb.h"
-#include "xgraph_service_utils.h"
+#include <aibase/source/xengine/xgraph_service_utils.h>
 
 // TODO: update codes in batch=1 branch
 namespace aisdk::algorithm {

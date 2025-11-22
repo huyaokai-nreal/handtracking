@@ -3,7 +3,7 @@
 
 #include <stdint.h>
 
-#include "nr_plugin_types.h"
+#include <aibase/interface/public/nr_plugin_types.h>
 
 enum NRSensorParamType : uint16_t {
   NR_SENSOR_PARAM_INVALID = 0,

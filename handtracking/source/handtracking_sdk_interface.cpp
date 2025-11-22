@@ -19,15 +19,15 @@
 #endif
 
 // sort from a-z
-#include "aisdk/algorithm/common/nrnet_define.h"
-#include "aisdk/base/dlutil.h"
-#include "aisdk/base/file.h"
-#include "aisdk/base/log.h"
-#include "aisdk/base/profiling.h"
-#include "aisdk/task/handtracking/handtracking_next_host_xgraph.h"
-#include "aisdk/task/handtracking/handtracking_prior_glass_xgraph.h"
-#include "aisdk/task/handtracking/handtracking_xgraph.h"
-#include "common/nr_plugin_types_ext.inl"
+#include "handtracking/source/common/nrnet_define.h"
+#include <aibase/source/base/dlutil.h>
+#include <aibase/source/base/file.h>
+#include <aibase/source/base/log.h>
+#include <aibase/source/base/profiling.h>
+#include "handtracking/source/task/handtracking_next_host_xgraph.h"
+#include "handtracking/source/task/handtracking_prior_glass_xgraph.h"
+#include "handtracking/source/task/handtracking_xgraph.h"
+#include <aibase/interface/common/nr_plugin_types_ext.inl>
 #include "framework/util/android_globals.h"
 #include "framework/util/fileutil.h"
 #include "framework/util/os_time.h"

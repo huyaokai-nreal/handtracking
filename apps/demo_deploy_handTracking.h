@@ -7,8 +7,8 @@
 #include <framework/util/os_time.h>
 
 // sort from a-z
-#include "public/nr_plugin_interface.h"
-#include "public/nr_plugin_types.h"
+#include <aibase/interface/public/nr_plugin_interface.h>
+#include <aibase/interface/public/nr_plugin_types.h>
 
 #ifdef __cplusplus
 extern "C" {

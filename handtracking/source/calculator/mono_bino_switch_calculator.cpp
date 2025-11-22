@@ -1,11 +1,11 @@
 #include <memory>
 #include <vector>
 
-#include "aisdk/algorithm/common/nrnet_define.h"
-#include "aisdk/algorithm/internal_structs/det_struct_internal.h"
-#include "aisdk/base/log.h"
-#include "aisdk/base/time.h"
-#include "aisdk/xgraph/xgraph.h"
+#include "handtracking/source/common/nrnet_define.h"
+#include "handtracking/source/common/det_struct_internal.h"
+#include <aibase/source/base/log.h>
+#include <aibase/source/base/aibase_time.h>
+#include <aibase/source/xgraph/xgraph.h>
 #include "mono_bino_switch_calculator.pb.h"
 
 namespace aisdk::algorithm {

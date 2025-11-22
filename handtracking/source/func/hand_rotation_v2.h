@@ -4,7 +4,7 @@
 #include <vector>
 
 #include "Eigen/Dense"
-#include "aisdk/base/type.h"
+#include <aibase/source/base/types.h>
 
 namespace aisdk::algorithm {
 

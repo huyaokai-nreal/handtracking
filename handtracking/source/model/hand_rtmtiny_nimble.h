@@ -3,12 +3,12 @@
 #include <absl/status/status.h>
 #include <absl/status/statusor.h>
 #include <vector>
-#include "aisdk/algorithm/internal_structs/kpt2d_struct_internal.h"
-#include "aisdk/algorithm/internal_structs/kpt3d_struct_internal.h"
-#include "aisdk/algorithm/common/nrnet_define.h"
-#include "aisdk/algorithm/common/NR_GlobalPredictorService.h"
-#include "aisdk/algorithm/common/hand_define.h"
-#include "aisdk/algorithm/func/hand_nimble.h"
+#include "handtracking/source/common/kpt2d_struct_internal.h"
+#include "handtracking/source/common/kpt3d_struct_internal.h"
+#include "handtracking/source/common/nrnet_define.h"
+#include "handtracking/source/common/NR_GlobalPredictorService.h"
+#include "handtracking/source/common/hand_define.h"
+#include "handtracking/source/func/hand_nimble.h"
 
 #include "calculator_basenet.h"
 

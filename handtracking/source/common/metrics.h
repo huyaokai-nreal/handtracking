@@ -5,10 +5,10 @@
 #include <vector>
 
 #include "Eigen/Dense"
-#include "aisdk/base/camera_model.h"
-#include "aisdk/base/type.h"
-#include "aisdk/algorithm/common/nrnet_define.h"
-#include "nr_plugin_types.h"
+#include <aibase/source/base/camera_model.h>
+#include <aibase/source/base/types.h>
+#include "handtracking/source/common/nrnet_define.h"
+#include <aibase/interface/public/nr_plugin_types.h>
 
 namespace aisdk::algorithm {
 float compute_mono_rmse_with_reprojection(const std::vector<Vec3f_t>& pred_xyz, const std::vector<Vec2f_t>& uv_ori,

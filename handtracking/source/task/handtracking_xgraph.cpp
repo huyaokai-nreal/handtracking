@@ -13,22 +13,22 @@
 #include <framework/util/os_time.h>
 
 // sort from a-z
-#include "aisdk/algorithm/common/NR_GlobalPredictorService.h"
-#include "aisdk/algorithm/common/hand_define.h"
-#include "aisdk/algorithm/common/nrcore_define.h"
-#include "aisdk/algorithm/common/nrnet_define.h"
-#include "aisdk/algorithm/func/hand_filters.h"
-#include "aisdk/algorithm/func/hand_rotation.h"
-#include "aisdk/algorithm/func/hand_rotation_v2.h"
-#include "aisdk/algorithm/func/netalgo_utils.h"
-#include "aisdk/algorithm/internal_structs/data_record_struct_internal.h"
-#include "aisdk/algorithm/internal_structs/headpose_struct_internal.h"
-#include "aisdk/algorithm/internal_structs/kpt3d_struct_internal.h"
-#include "aisdk/base/log.h"
-#include "aisdk/base/profiling.h"
-#include "aisdk/base/time.h"
-#include "aisdk/base/type.h"
-#include "aisdk/xgraph/xgraph.h"
+#include "handtracking/source/common/NR_GlobalPredictorService.h"
+#include "handtracking/source/common/hand_define.h"
+#include "handtracking/source/common/nrcore_define.h"
+#include "handtracking/source/common/nrnet_define.h"
+#include "handtracking/source/func/hand_filters.h"
+#include "handtracking/source/func/hand_rotation.h"
+#include "handtracking/source/func/hand_rotation_v2.h"
+#include "handtracking/source/func/netalgo_utils.h"
+#include "handtracking/source/common/data_record_struct_internal.h"
+#include "handtracking/source/common/headpose_struct_internal.h"
+#include "handtracking/source/common/kpt3d_struct_internal.h"
+#include <aibase/source/base/log.h>
+#include <aibase/source/base/profiling.h>
+#include <aibase/source/base/aibase_time.h>
+#include <aibase/source/base/types.h>
+#include <aibase/source/xgraph/xgraph.h>
 #include "thirdparty/MANO_IK-main/mano/AIK.h"
 
 namespace aisdk::task {

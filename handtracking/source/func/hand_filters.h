@@ -4,9 +4,9 @@
 #include <vector>
 #include <set>
 
-#include "../common/NR_Seq_Manager.h"
-#include "aisdk/algorithm/common/hand_define.h"
-#include "aisdk/base/type.h"
+#include "handtracking/source/common/NR_Seq_Manager.h"
+#include "handtracking/source/common/hand_define.h"
+#include <aibase/source/base/types.h>
 namespace aisdk::algorithm {
 
 class HandFilters final {

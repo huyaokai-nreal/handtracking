@@ -1,10 +1,10 @@
 #include "hand_detect.h"
 
-#include "aisdk/algorithm/common/nrnet_define.h"
-#include "aisdk/algorithm/func/netalgo_utils.h"
-#include "aisdk/base/profiling.h"
-#include "aisdk/base/time.h"
-#include "aisdk/xengine/cv/xr_cv.h"
+#include "handtracking/source/common/nrnet_define.h"
+#include "handtracking/source/func/netalgo_utils.h"
+#include <aibase/source/base/profiling.h>
+#include <aibase/source/base/aibase_time.h>
+#include <aibase/source/xengine/cv/xr_cv.h>
 
 namespace aisdk::algorithm {
 

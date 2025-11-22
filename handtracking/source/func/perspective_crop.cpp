@@ -4,9 +4,9 @@
 #include <memory>
 #include <vector>
 
-#include "aisdk/algorithm/common/bbox.h"
-#include "aisdk/base/camera_model.h"
-#include "aisdk/base/type.h"
+#include "handtracking/source/common/bbox.h"
+#include <aibase/source/base/camera_model.h>
+#include <aibase/source/base/types.h>
 
 namespace aisdk::algorithm {
 

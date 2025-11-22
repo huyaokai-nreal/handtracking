@@ -5,10 +5,10 @@
 
 #include <numeric>
 
-#include "aisdk/algorithm/common/math.h"
-#include "aisdk/algorithm/func/softmax.h"
-#include "aisdk/base/log.h"
-#include "aisdk/base/time.h"
+#include "handtracking/source/common/math.h"
+#include "handtracking/source/func/softmax.h"
+#include <aibase/source/base/log.h>
+#include <aibase/source/base/aibase_time.h>
 namespace aisdk::algorithm {
 
 /**

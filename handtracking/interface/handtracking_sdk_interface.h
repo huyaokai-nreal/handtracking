@@ -3,16 +3,16 @@
 
 #include <string>
 
-#include "nr_plugin_grayscale_camera_types.h"
-#include "nr_plugin_generic.h"
-#include "nr_plugin_hmd.h"
+#include <aibase/interface/channel/nr_plugin_grayscale_camera_types.h>
+#include <aibase/interface/common/nr_plugin_generic.h>
+#include <aibase/interface/common/nr_plugin_hmd.h>
 #include "nr_perception_hand_tracking.h"
-#include "nr_plugin_lifecycle.h"
-#include "nr_plugin_types.h"
-#include "nr_plugin_message.h"
+#include <aibase/interface/public/nr_plugin_lifecycle.h>
+#include <aibase/interface/public/nr_plugin_types.h>
+#include <aibase/interface/public/nr_plugin_message.h>
 
-#include "aisdk/base/mem_buffer.h"
-#include "aisdk/task/handtracking/nrcore_pipeline.h"
+#include <aibase/source/base/mem_buffer.h>
+#include "handtracking/source/task/nrcore_pipeline.h"
 
 #include <mutex>
 #include <shared_mutex>

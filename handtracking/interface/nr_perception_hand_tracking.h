@@ -1,8 +1,8 @@
 #pragma once
 #include "nr_plugin_tracking_common.h"
-#include "nr_plugin_interface.h"
-#include "nr_plugin_lifecycle.h"
-#include "nr_plugin_types.h"
+#include <aibase/interface/public/nr_plugin_interface.h>
+#include <aibase/interface/public/nr_plugin_lifecycle.h>
+#include <aibase/interface/public/nr_plugin_types.h>
 // clang-format off
 
 /// @brief The type of gesture recognized

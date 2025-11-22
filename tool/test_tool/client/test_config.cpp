@@ -1,6 +1,6 @@
 #include "test_config.h"
 
-#include "aisdk/base/file.h"
+#include <aibase/source/base/file.h>
 
 int TestConfig::LoadConfig(std::string& input_config_path) {
     // 读文件

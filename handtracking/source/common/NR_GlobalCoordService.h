@@ -4,8 +4,8 @@
 #include <opencv2/core/core.hpp>
 #include <vector>
 
-#include "aisdk/base/coord_transform_service.h"
-#include "aisdk/base/type.h"
+#include <aibase/source/base/coord_transform_service.h>
+#include <aibase/source/base/types.h>
 namespace aisdk::algorithm {
 
 /**

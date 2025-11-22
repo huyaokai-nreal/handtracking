@@ -1,7 +1,7 @@
 #pragma once
 #include <mutex>
-#include "../internal_structs/kpt2d_struct_internal.h"
-#include "../internal_structs/kpt3d_struct_internal.h"
+#include "handtracking/source/common/kpt2d_struct_internal.h"
+#include "handtracking/source/common/kpt3d_struct_internal.h"
 #include "NR_Predictor.h"
 #include "NR_Predictor2d.h"
 

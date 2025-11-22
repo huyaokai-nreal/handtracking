@@ -12,8 +12,8 @@
 #include <opencv2/opencv.hpp>
 #include <string>
 #include <utility>
-#include "aisdk/algorithm/common/NR_Seq_Manager.h"
-#include "aisdk/base/type.h"
+#include "handtracking/source/common/NR_Seq_Manager.h"
+#include <aibase/source/base/types.h>
 
 namespace aisdk::algorithm {
 

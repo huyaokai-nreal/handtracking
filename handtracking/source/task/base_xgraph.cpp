@@ -9,12 +9,12 @@
 #include <string>
 #include <vector>
 
-#include "aisdk/algorithm/common/nrcore_define.h"
-#include "aisdk/algorithm/common/nrnet_define.h"
-#include "aisdk/base/camera_model.h"
-#include "aisdk/base/log.h"
-#include "aisdk/base/set_cpu_affinity.h"
-#include "aisdk/xgraph/xgraph.h"
+#include "handtracking/source/common/nrcore_define.h"
+#include "handtracking/source/common/nrnet_define.h"
+#include <aibase/source/base/camera_model.h>
+#include <aibase/source/base/log.h>
+#include <aibase/source/base/set_cpu_affinity.h>
+#include <aibase/source/xgraph/xgraph.h>
 #include "handtracking_calculators_register.h"
 
 #define MP_RETURN_IF_ERROR_WITH_LOG(expr)              \

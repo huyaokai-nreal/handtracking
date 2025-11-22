@@ -2,7 +2,7 @@
 #include <absl/status/statusor.h>
 #include "Eigen/Dense"
 #include <utility>
-#include "aisdk/base/camera_model.h"
+#include <aibase/source/base/camera_model.h>
 namespace aisdk::algorithm {
 class Keypoint3DSolver {
    public:

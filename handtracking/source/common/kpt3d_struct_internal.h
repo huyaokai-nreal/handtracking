@@ -1,11 +1,11 @@
 #pragma once
 #include <opencv2/opencv.hpp>
 #include <vector>
-#include "aisdk/algorithm/common/hand_define.h"
-#include "aisdk/algorithm/common/nrnet_define.h"
+#include "handtracking/source/common/hand_define.h"
+#include "handtracking/source/common/nrnet_define.h"
 #include "Eigen/Dense"
-#include "aisdk/base/type.h"
-#include "aisdk/base/camera_model.h"
+#include <aibase/source/base/types.h>
+#include <aibase/source/base/camera_model.h>
 
 namespace aisdk::algorithm {
 struct HandsData {

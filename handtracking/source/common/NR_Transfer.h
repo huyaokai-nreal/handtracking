@@ -2,10 +2,10 @@
 #include <opencv2/opencv.hpp>
 
 #include "Eigen/Dense"
-#include "aisdk/base/camera_model.h"
-#include "aisdk/base/type.h"
-#include "aisdk/algorithm/common/nrnet_define.h"
-#include "nr_plugin_types.h"
+#include <aibase/source/base/camera_model.h>
+#include <aibase/source/base/types.h>
+#include "handtracking/source/common/nrnet_define.h"
+#include <aibase/interface/public/nr_plugin_types.h>
 
 namespace aisdk::algorithm {
 

@@ -6,10 +6,10 @@
 
 #include <cstring>
 
-#include "../func/netalgo_utils.h"
-#include "aisdk/algorithm/common/hand_define.h"
-#include "aisdk/base/log.h"
-#include "aisdk/base/type.h"
+#include "handtracking/source/func/netalgo_utils.h"
+#include "handtracking/source/common/hand_define.h"
+#include <aibase/source/base/log.h>
+#include <aibase/source/base/types.h>
 
 namespace aisdk::algorithm {
 

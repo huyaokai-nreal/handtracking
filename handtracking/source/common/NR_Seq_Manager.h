@@ -3,9 +3,9 @@
 #include <deque>
 
 #include <opencv2/opencv.hpp>
-#include "aisdk/base/type.h"
+#include <aibase/source/base/types.h>
 #include "ofxOneEuroFilter.h"
-#include "aisdk/algorithm/common/nrnet_define.h"
+#include "handtracking/source/common/nrnet_define.h"
 
 namespace aisdk::algorithm {
 

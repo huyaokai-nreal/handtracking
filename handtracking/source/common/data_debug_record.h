@@ -5,16 +5,16 @@
 #include <mutex>
 #include <string>
 
-#include "aisdk/algorithm/internal_structs/det_struct_internal.h"
-#include "aisdk/algorithm/internal_structs/headpose_struct_internal.h"
-#include "aisdk/algorithm/internal_structs/data_record_struct_internal.h"
-#include "aisdk/algorithm/internal_structs/kpt2d_struct_internal.h"
-#include "aisdk/algorithm/internal_structs/kpt3d_struct_internal.h"
-#include "aisdk/algorithm/internal_structs/hand_gesture_struct_internal.h"
+#include "handtracking/source/common/det_struct_internal.h"
+#include "handtracking/source/common/headpose_struct_internal.h"
+#include "handtracking/source/common/data_record_struct_internal.h"
+#include "handtracking/source/common/kpt2d_struct_internal.h"
+#include "handtracking/source/common/kpt3d_struct_internal.h"
+#include "handtracking/source/common/hand_gesture_struct_internal.h"
 #include "nr_perception_hand_tracking.h"
 #include "json/json.h"
-#include "aisdk/base/profiling.h"
-#include "aisdk/base/file.h"
+#include <aibase/source/base/profiling.h>
+#include <aibase/source/base/file.h>
 
 namespace aisdk::algorithm {
 

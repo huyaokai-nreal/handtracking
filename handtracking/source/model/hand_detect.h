@@ -1,6 +1,6 @@
 #pragma once
 
-#include "aisdk/xengine/nr_model_mgr.h"
+#include <aibase/source/xengine/nr_model_mgr.h>
 #include "calculator_basenet.h"
 
 #define FEATURE_NUM 7

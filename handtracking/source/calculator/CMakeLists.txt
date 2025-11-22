@@ -1,78 +1,93 @@
-# 设置 Protobuf 文件编译开关（可通过外部设置覆盖）
-set(BUILD_PROTO_FILES ON)
-message(STATUS "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx")
+# ================================================================
+# 目标初始化层
+# ================================================================
+# 初始化 calculator 模块相关目标变量
+# 会设置：
+#   - TARGET_NAME         : 当前目标名称 (calculator)
+#   - TARGET_HEADER_FILES : 当前模块头文件列表
+#   - TARGET_SOURCE_FILES : 当前模块源文件列表 (会自动包含 .proto，但需额外处理生成文件)
+#   - TARGET_INCLUDE_PATH : 当前模块 include 路径
+PROJECT_INIT_TARGET_VARIABLE(calculator)
 
-if(NOT PROTOBUF_PROTOC_EXECUTABLE)
-    set(PROTOBUF_PROTOC_EXECUTABLE protoc)
-endif()
 
-# Protobuf 文件处理模块
-if(BUILD_PROTO_FILES)
-    # 获取当前目录下所有 .proto 文件
-    file(GLOB protobuf_files ./*.proto)
+# ================================================================
+# Protobuf 编译层
+# ================================================================
+# 查找 Protobuf 库（通常在根目录已经 find 过了，这里确保变量可用）
+find_package(Protobuf REQUIRED)
 
-    # 设置生成的 .pb 文件输出目录为当前构建目录
-    SET(PROTO_META_BASE_DIR ${CMAKE_CURRENT_BINARY_DIR})
+# 获取当前目录下的 .proto 文件
+file(GLOB PROTO_FILES "${CMAKE_CURRENT_SOURCE_DIR}/*.proto")
 
-    # 添加 Protobuf 编译参数：指定源文件搜索路径
-    LIST(APPEND PROTO_FLAGS -I${CMAKE_CURRENT_SOURCE_DIR})
+# 使用 CMake 标准命令生成 C++ 代码 (.pb.cc 和 .pb.h)
+# 生成的文件默认位于 ${CMAKE_CURRENT_BINARY_DIR}，保持源码目录整洁
+protobuf_generate_cpp(PROTO_SRCS PROTO_HDRS ${PROTO_FILES})
 
-    # 遍历所有找到的 .proto 文件
-    FOREACH(FIL ${protobuf_files})
-        message(STATUS "正在处理Protobuf文件: " ${FIL})
 
-        # 提取文件名（不带扩展名）用于生成输出文件
-        GET_FILENAME_COMPONENT(FIL_WE ${FIL} NAME_WE)
+# ================================================================
+# OBJECT 库构建层
+# ================================================================
+# 创建 OBJECT 类型库
+add_library(${TARGET_NAME} OBJECT)
 
-        # 通过正则表达式提取基础文件名和路径
-        string(REGEX REPLACE ".+/(.+)\\..*" "\\1" FILE_NAME ${FIL})
-        string(REGEX REPLACE "(.+)\\${FILE_NAME}.*" "\\1" FILE_PATH ${FIL})
-
-        # 执行protoc编译器生成 C++ 代码
-        EXECUTE_PROCESS(
-            COMMAND ${PROTOBUF_PROTOC_EXECUTABLE} 
-            ${PROTO_FLAGS} 
-            --cpp_out=${CMAKE_CURRENT_SOURCE_DIR}  # 指定生成文件输出到源码目录
-            ${FIL}
-        )
-
-        # 标记生成的 .pb.cc/.pb.h 为生成文件（避免编译系统找不到文件）
-        set_source_files_properties(${FILE_PATH}${FIL_WE}.pb.cc PROPERTIES GENERATED True)
-        set_source_files_properties(${FILE_PATH}${FIL_WE}.pb.h PROPERTIES GENERATED True)
-    ENDFOREACH()
-endif()
-
-# 添加当前目录为${ALGORITHM_LIBRARY_NAME}的头文件搜索路径
-target_include_directories(${ALGORITHM_LIBRARY_NAME} PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
-
-# 为${ALGORITHM_LIBRARY_NAME}添加源代码文件
-target_sources(${ALGORITHM_LIBRARY_NAME} PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/hand_detection_track_calculator.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/hand_detection_track_calculator.pb.cc
-    ${CMAKE_CURRENT_SOURCE_DIR}/hand_landmark_calculator.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/hand_landmark_calculator.pb.cc
-    ${CMAKE_CURRENT_SOURCE_DIR}/hand_landmark_batch_calculator.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/hand_landmark_batch_25d_calculator.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/block_hard_rules_calculator.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/block_hard_rules_calculator.pb.cc
-    ${CMAKE_CURRENT_SOURCE_DIR}/convert_to_world_calculator.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/detect_box_smoothing_calculator.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/hand_filter_calculator.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/hand_filter_calculator.pb.cc
-    ${CMAKE_CURRENT_SOURCE_DIR}/landmark_filter_calculator.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/standardize_keypoints_calculator.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/mono_bino_switch_calculator.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/mono_bino_switch_calculator.pb.cc
-    ${CMAKE_CURRENT_SOURCE_DIR}/hand_lift_calculator.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/hand_lift_calculator.pb.cc
-    ${CMAKE_CURRENT_SOURCE_DIR}/gesture_recognition_calculator.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/gesture_recognition_calculator.pb.cc
-    ${CMAKE_CURRENT_SOURCE_DIR}/hand_data_record_calculator.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/mono_hand_kpt3d_calculator.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/mono_hand_kpt3d_25d_calculator.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/mono_hand_kpt3d_nimble_DLT_calculator.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/mono_hand_kpt3d_nimble_DLT_calculator.pb.cc
-    ${CMAKE_CURRENT_SOURCE_DIR}/mono_hand_kpt3d_nimble_DLT_flora_calculator.cpp
-    ${CMAKE_CURRENT_SOURCE_DIR}/mono_hand_kpt3d_nimble_DLT_flora_calculator.pb.cc
+# 添加源文件和头文件
+# 注意：需要显式添加 Protobuf 生成的源文件和头文件
+target_sources(${TARGET_NAME}
+    PRIVATE
+    ${PROTO_SRCS}
+    ${PROTO_HDRS}
+    "$<BUILD_INTERFACE:${TARGET_HEADER_FILES}>"
+    "$<BUILD_INTERFACE:${TARGET_SOURCE_FILES}>"
 )
 
+# 配置 include 路径
+target_include_directories(${TARGET_NAME}
+    PUBLIC
+    "$<BUILD_INTERFACE:${TARGET_INCLUDE_PATH}>"
+    "$<BUILD_INTERFACE:${PROJECT_BINARY_DIR}>"       # 确保能找到 config.h 等
+    "$<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}>"       # 确保能找到 handtracking/source/ 下的头文件
+    "$<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}>" # 关键：确保能找到生成的 .pb.h 文件
+)
+
+# 链接依赖库
+# 这里根据 calculator 的常见需求添加了 protobuf 和 xgraph
+target_link_libraries(${TARGET_NAME}
+    PUBLIC
+    interface
+    framework::framework
+    protobuf::libprotobuf   # 链接 Protobuf 运行时库
+    xgraph::xgraph          # 链接 XGraph 图计算框架
+    aibase::aibase
+)
+
+# 附加的编译选项
+target_compile_options(${TARGET_NAME}
+    PRIVATE
+    -Wno-error
+    -Wno-unused-parameter   # Protobuf 生成的代码通过会有这类警告，建议忽略
+)
+
+
+# ================================================================
+# 安装层
+# ================================================================
+# 安装普通头文件
+install(FILES ${TARGET_HEADER_FILES}
+    DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/${PROJECT_NAME}/${TARGET_NAME}"
+)
+
+# 安装生成的 Protobuf 头文件 (.pb.h)
+# 因为它们在 build 目录，所以需要单独指定
+install(FILES ${PROTO_HDRS}
+    DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/${PROJECT_NAME}/${TARGET_NAME}"
+)
+
+# 注册 CMake 导出信息
+PROJECT_INSTALL(${TARGET_NAME} ${TARGETS_EXPORT_NAME})
+
+
+# ================================================================
+# 代码格式化层
+# ================================================================
+# 添加代码格式化目标
+add_clang_format_target(${TARGET_NAME})

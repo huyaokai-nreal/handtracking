@@ -1,8 +1,8 @@
 #include "landmark_filter.h"
 
-#include "aisdk/algorithm/func/netalgo_utils.h"
-#include "aisdk/base/profiling.h"
-#include "aisdk/base/type.h"
+#include "handtracking/source/func/netalgo_utils.h"
+#include <aibase/source/base/profiling.h>
+#include <aibase/source/base/types.h>
 
 namespace aisdk::algorithm {
 

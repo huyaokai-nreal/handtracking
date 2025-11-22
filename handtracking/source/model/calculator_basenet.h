@@ -136,25 +136,4 @@ class CalculatorBaseNet {
     aisdk::xengine::IoTensors itensor;               // 输入张量元数据描述（维度/数据类型等）
     aisdk::xengine::IoTensors otensor;               // 输出张量元输出描述
 };
-
-/**
- * @class DepthRgbBaseNet
- * @brief 深度模型相关的calculator的抽象基类 - 定义检测任务的标准推理接口
- * @extends CalculatorBaseNet
- */
-class DepthRgbBaseNet : public CalculatorBaseNet {
-   public:
-    virtual absl::Status Inference(const std::vector<Image> &baseinput, unsigned long &baseresult) = 0;
-};
-
-/**
- * @class DepthYuvBaseNet
- * @brief 深度模型相关的calculator的抽象基类 - 定义检测任务的标准推理接口
- * @extends CalculatorBaseNet
- */
-class DepthYuvBaseNet : public CalculatorBaseNet {
-   public:
-    virtual absl::Status Inference(const NRYuvCameraFrameData &baseinput, unsigned long &baseresult) = 0;
-};
-
 }  // namespace aisdk::algorithm

@@ -2,7 +2,7 @@
 
 #include <vector>
 
-#include "nr_plugin_types.h"
+#include <aibase/interface/public/nr_plugin_types.h>
 
 namespace aisdk::algorithm {
 

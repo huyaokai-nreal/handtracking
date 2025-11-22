@@ -1,12 +1,12 @@
 #include <memory>
 
-#include "../common/NR_Seq_Manager.h"
-#include "../internal_structs/kpt2d_struct_internal.h"
-#include "aisdk/algorithm/model/handtracking/landmark_filter.h"
-#include "aisdk/base/log.h"
-#include "aisdk/base/time.h"
-#include "aisdk/xgraph/xgraph.h"
-#include "xgraph_service_utils.h"
+#include "handtracking/source/common/NR_Seq_Manager.h"
+#include "handtracking/source/common/kpt2d_struct_internal.h"
+#include "handtracking/source/model/landmark_filter.h"
+#include <aibase/source/base/log.h>
+#include <aibase/source/base/aibase_time.h>
+#include <aibase/source/xgraph/xgraph.h>
+#include <aibase/source/xengine/xgraph_service_utils.h>
 
 namespace aisdk::algorithm {
 

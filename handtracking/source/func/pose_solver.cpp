@@ -1,6 +1,6 @@
-#include "aisdk/algorithm/func/pose_solver.h"
+#include "handtracking/source/func/pose_solver.h"
 
-#include "aisdk/base/type.h"
+#include <aibase/source/base/types.h>
 
 namespace aisdk::algorithm {
 Eigen::Isometry3f get_transform_with_svd(const Eigen::Matrix<float, 7, 3>& src_pts,

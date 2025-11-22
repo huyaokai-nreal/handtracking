@@ -3,8 +3,8 @@
 #include <absl/status/status.h>
 #include <absl/status/statusor.h>
 #include <vector>
-#include "aisdk/algorithm/internal_structs/kpt2d_struct_internal.h"
-#include "aisdk/algorithm/common/nrnet_define.h"
+#include "handtracking/source/common/kpt2d_struct_internal.h"
+#include "handtracking/source/common/nrnet_define.h"
 #include "calculator_basenet.h"
 
 namespace aisdk::algorithm {

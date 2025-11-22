@@ -2,7 +2,7 @@
 
 #include <opencv2/core/matx.hpp>
 
-#include "aisdk/base/type.h"
+#include <aibase/source/base/types.h>
 #include "calculator_basenet.h"
 
 namespace aisdk::algorithm {

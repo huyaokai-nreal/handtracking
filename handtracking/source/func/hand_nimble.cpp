@@ -7,7 +7,7 @@
 #include <map>
 #include <vector>
 
-#include "aisdk/base/type.h"
+#include <aibase/source/base/types.h>
 
 namespace aisdk::algorithm {
 

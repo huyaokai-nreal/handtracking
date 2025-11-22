@@ -3,9 +3,9 @@
 #include <nr_plugin_hmd.h>
 #include <nr_plugin_hmd.h>
 #include <nr_plugin_types.h>
-#include "nr_plugin_interface.h"
-#include "nr_plugin_grayscale_camera_types.h"
-#include "nr_plugin_imu_types.h"
+#include <aibase/interface/public/nr_plugin_interface.h>
+#include <aibase/interface/channel/nr_plugin_grayscale_camera_types.h>
+#include <aibase/interface/channel/nr_plugin_imu_types.h>
 #include "nr_perception_sensor_param.h"
 
 NR_PLUGIN_ENUM(PluginDefinition){

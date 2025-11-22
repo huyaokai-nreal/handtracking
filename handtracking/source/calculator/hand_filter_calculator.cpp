@@ -1,10 +1,10 @@
-#include "../common/NR_GlobalPredictorService.h"
-#include "aisdk/algorithm/common/hand_define.h"
-#include "aisdk/algorithm/func/netalgo_utils.h"
-#include "aisdk/algorithm/internal_structs/kpt3d_struct_internal.h"
-#include "aisdk/base/log.h"
-#include "aisdk/base/time.h"
-#include "aisdk/xgraph/xgraph.h"
+#include "handtracking/source/common/NR_GlobalPredictorService.h"
+#include "handtracking/source/common/hand_define.h"
+#include "handtracking/source/func/netalgo_utils.h"
+#include "handtracking/source/common/kpt3d_struct_internal.h"
+#include <aibase/source/base/log.h>
+#include <aibase/source/base/aibase_time.h>
+#include <aibase/source/xgraph/xgraph.h>
 #include "hand_filter_calculator.pb.h"
 #include "thirdparty/MANO_IK-main/mano/AIK.h"
 

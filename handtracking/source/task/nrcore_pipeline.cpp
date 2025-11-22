@@ -1,7 +1,7 @@
 #include "nrcore_pipeline.h"
 
 #include "aisdk/algorithm/calculator/xgraph_service_utils.h"
-#include "aisdk/algorithm/common/NR_GlobalCoordService.h"
+#include "handtracking/source/common/NR_GlobalCoordService.h"
 
 namespace aisdk::task {
 using algorithm::GlobalCoordService;

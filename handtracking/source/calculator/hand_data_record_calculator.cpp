@@ -2,17 +2,17 @@
 #include <utility>
 #include <vector>
 
-#include "aisdk/algorithm/common/data_debug_record.h"
-#include "aisdk/algorithm/internal_structs/data_record_struct_internal.h"
-#include "aisdk/algorithm/internal_structs/det_struct_internal.h"
-#include "aisdk/algorithm/internal_structs/hand_gesture_struct_internal.h"
-#include "aisdk/algorithm/internal_structs/headpose_struct_internal.h"
-#include "aisdk/algorithm/internal_structs/kpt2d_struct_internal.h"
-#include "aisdk/algorithm/internal_structs/kpt3d_struct_internal.h"
-#include "aisdk/base/camera_model.h"
-#include "aisdk/base/log.h"
-#include "aisdk/base/time.h"
-#include "aisdk/xgraph/xgraph.h"
+#include "handtracking/source/common/data_debug_record.h"
+#include "handtracking/source/common/data_record_struct_internal.h"
+#include "handtracking/source/common/det_struct_internal.h"
+#include "handtracking/source/common/hand_gesture_struct_internal.h"
+#include "handtracking/source/common/headpose_struct_internal.h"
+#include "handtracking/source/common/kpt2d_struct_internal.h"
+#include "handtracking/source/common/kpt3d_struct_internal.h"
+#include <aibase/source/base/camera_model.h>
+#include <aibase/source/base/log.h>
+#include <aibase/source/base/aibase_time.h>
+#include <aibase/source/xgraph/xgraph.h>
 
 namespace aisdk::algorithm {
 

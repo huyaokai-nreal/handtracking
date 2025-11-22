@@ -1,4 +1,4 @@
-#include "aisdk/algorithm/common/data_debug_record.h"
+#include "handtracking/source/common/data_debug_record.h"
 
 #include <absl/time/clock.h>
 #include <absl/time/time.h>
@@ -8,9 +8,9 @@
 #include <memory>
 #include <string>
 
-#include "aisdk/algorithm/common/hand_define.h"
-#include "aisdk/base/file.h"
-#include "aisdk/base/log.h"
+#include "handtracking/source/common/hand_define.h"
+#include <aibase/source/base/file.h>
+#include <aibase/source/base/log.h>
 
 namespace aisdk::algorithm {
 

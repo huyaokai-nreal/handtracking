@@ -2,7 +2,7 @@
 
 #include <vector>
 
-#include "aisdk/algorithm/common/nrnet_define.h"
+#include "handtracking/source/common/nrnet_define.h"
 
 namespace aisdk::algorithm {
 
