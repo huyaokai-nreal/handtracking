@@ -1,4 +1,4 @@
-#include "handtracking_next_host_xgraph.h"
+#include "next_host_xgraph.h"
 
 #include <Eigen/src/Core/Matrix.h>
 #include <aibase/source/base/log.h>

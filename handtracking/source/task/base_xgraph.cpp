@@ -15,7 +15,7 @@
 #include <string>
 #include <vector>
 
-#include "handtracking_calculators_register.h"
+#include "calculators_register.h"
 
 #define MP_RETURN_IF_ERROR_WITH_LOG(expr)              \
     do {                                               \

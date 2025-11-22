@@ -1,4 +1,4 @@
-#include "handtracking_xgraph.h"
+#include "xgraph.h"
 
 // c++ .h
 #include <cstdint>

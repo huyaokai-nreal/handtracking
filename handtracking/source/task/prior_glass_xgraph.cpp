@@ -1,4 +1,4 @@
-#include "handtracking_prior_glass_xgraph.h"
+#include "prior_glass_xgraph.h"
 
 #include <Eigen/src/Core/Matrix.h>
 #include <aibase/source/base/log.h>

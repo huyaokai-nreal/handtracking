@@ -1,4 +1,4 @@
-#include "handtracking_calculators_register.h"
+#include "calculators_register.h"
 
 #include <mediapipe/framework/calculator_registry.h>
 

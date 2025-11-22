@@ -164,10 +164,10 @@ install(
 ## 模型打包配置
 if(Xrlinux)       # xrlinux环境下的配置选择
     set(tar_ppls "xrlinux_ppls")
-    set(tar_model "mono_depth_xrlinux")
+    set(tar_model "hand_tracking_xrlinux")
 else()            # android环境下的配置选择
     set(tar_ppls "android_ppls")
-    set(tar_model "mono_depth_android")
+    set(tar_model "hand_tracking_android")
 endif()
 
 execute_process(
