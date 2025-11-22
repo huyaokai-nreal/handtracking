@@ -1,8 +1,8 @@
 #pragma once
 
-#include <vector>
+#include <aibase/source/xengine/nrnet_define.h>
 
-#include "handtracking/source/common/nrnet_define.h"
+#include <vector>
 
 namespace aisdk::algorithm {
 

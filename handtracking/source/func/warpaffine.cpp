@@ -1,6 +1,6 @@
 #include "warpaffine.h"
 
-#include <aibase/source/base/types.h>
+#include <aibase/source/base/type.h>
 
 #include "handtracking/source/common/bbox.h"
 namespace aisdk::algorithm {

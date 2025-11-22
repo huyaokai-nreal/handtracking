@@ -5,8 +5,8 @@
 #include <aibase/source/xengine/cv/xr_cv.h>
 #include <aibase/source/xengine/nrhal_common.h>
 #include <aibase/source/xengine/nrhal_define.h>
+#include <aibase/source/xengine/nrnet_define.h>
 
-#include "handtracking/source/common/nrnet_define.h"
 #include "handtracking/source/func/netalgo_utils.h"
 
 namespace aisdk::algorithm {

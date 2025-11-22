@@ -1,8 +1,9 @@
 #pragma once
 
+#include <aibase/source/xengine/nrnet_define.h>
+
 #include "base_xgraph.h"
 #include "handtracking/interface/nr_perception_hand_tracking.h"
-#include "handtracking/source/common/nrnet_define.h"
 #include "handtracking/source/func/hand_filters.h"
 
 namespace aisdk::task {

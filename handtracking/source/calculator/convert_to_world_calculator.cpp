@@ -1,6 +1,6 @@
 #include <aibase/source/base/aibase_time.h>
 #include <aibase/source/base/log.h>
-#include <aibase/source/base/types.h>
+#include <aibase/source/base/type.h>
 #include <aibase/source/xgraph/xgraph.h>
 
 #include <memory>

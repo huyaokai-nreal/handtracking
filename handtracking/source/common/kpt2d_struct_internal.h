@@ -1,6 +1,6 @@
 #pragma once
 #include <aibase/source/base/camera_model.h>
-#include <aibase/source/base/types.h>
+#include <aibase/source/base/type.h>
 
 #include <memory>
 #include <opencv2/opencv.hpp>

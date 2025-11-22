@@ -1,12 +1,12 @@
 #pragma once
 
+#include <aibase/source/xengine/nrnet_define.h>
 #include <json/json.h>
 
 #include <string>
 #include <vector>
 
 #include "handtracking/source/common/kpt3d_struct_internal.h"
-#include "handtracking/source/common/nrnet_define.h"
 
 namespace aisdk::algorithm {
 

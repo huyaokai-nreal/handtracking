@@ -2,6 +2,7 @@
 
 #include <absl/status/status.h>
 #include <absl/status/statusor.h>
+#include <aibase/source/xengine/nrnet_define.h>
 
 #include <vector>
 
@@ -10,7 +11,6 @@
 #include "handtracking/source/common/hand_define.h"
 #include "handtracking/source/common/kpt2d_struct_internal.h"
 #include "handtracking/source/common/kpt3d_struct_internal.h"
-#include "handtracking/source/common/nrnet_define.h"
 #include "handtracking/source/func/hand_nimble.h"
 
 namespace aisdk::algorithm {

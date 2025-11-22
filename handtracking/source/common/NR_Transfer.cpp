@@ -1,11 +1,11 @@
 #include "NR_Transfer.h"
 
 #include <Eigen/src/Geometry/Transform.h>
+#include <aibase/source/xengine/nrnet_define.h>
 
 #include <algorithm>
 
 #include "NR_GlobalCoordService.h"
-#include "handtracking/source/common/nrnet_define.h"
 
 namespace aisdk::algorithm {
 

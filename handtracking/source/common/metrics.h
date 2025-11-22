@@ -2,14 +2,14 @@
 
 #include <aibase/interface/public/nr_plugin_types.h>
 #include <aibase/source/base/camera_model.h>
-#include <aibase/source/base/types.h>
+#include <aibase/source/base/type.h>
+#include <aibase/source/xengine/nrnet_define.h>
 
 #include <memory>
 #include <opencv2/opencv.hpp>
 #include <vector>
 
 #include "Eigen/Dense"
-#include "handtracking/source/common/nrnet_define.h"
 
 namespace aisdk::algorithm {
 float compute_mono_rmse_with_reprojection(const std::vector<Vec3f_t>& pred_xyz, const std::vector<Vec2f_t>& uv_ori,

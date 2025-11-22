@@ -1,8 +1,7 @@
 #pragma once
 
-#include <nr_plugin_hmd.h>
-#include <nr_plugin_hmd.h>
-#include <nr_plugin_types.h>
+#include <aibase/interface/common/nr_plugin_hmd.h>
+#include <aibase/interface/public/nr_plugin_types.h>
 #include <aibase/interface/public/nr_plugin_interface.h>
 #include <aibase/interface/channel/nr_plugin_grayscale_camera_types.h>
 #include <aibase/interface/channel/nr_plugin_imu_types.h>

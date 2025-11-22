@@ -1,7 +1,7 @@
 #include "metrics.h"
 
 #include <aibase/source/base/camera_model.h>
-#include <aibase/source/base/types.h>
+#include <aibase/source/base/type.h>
 
 #include <algorithm>
 #include <opencv2/core/matx.hpp>

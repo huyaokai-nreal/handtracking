@@ -2,8 +2,9 @@
 #include <aibase/source/base/aibase_time.h>
 #include <aibase/source/base/camera_model.h>
 #include <aibase/source/base/log.h>
-#include <aibase/source/base/types.h>
+#include <aibase/source/base/type.h>
 #include <aibase/source/xengine/cv/xr_cv.h>
+#include <aibase/source/xengine/nrnet_define.h>
 #include <aibase/source/xengine/xgraph_service_utils.h>
 #include <aibase/source/xgraph/xgraph.h>
 #include <opencv2/core/hal/interface.h>
@@ -19,7 +20,6 @@
 #include "handtracking/source/common/bbox.h"
 #include "handtracking/source/common/det_struct_internal.h"
 #include "handtracking/source/common/kpt2d_struct_internal.h"
-#include "handtracking/source/common/nrnet_define.h"
 #include "handtracking/source/func/perspective_crop.h"
 #include "handtracking/source/func/warpaffine.h"
 #include "handtracking/source/model/calculator_basenet.h"

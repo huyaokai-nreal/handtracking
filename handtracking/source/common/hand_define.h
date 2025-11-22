@@ -1,11 +1,11 @@
 #pragma once
-#include <aibase/source/base/types.h>
+#include <aibase/source/base/type.h>
+#include <aibase/source/xengine/nrcore_define.h>
 
 #include <opencv2/opencv.hpp>
 #include <vector>
 
 #include "Eigen/Dense"
-#include "handtracking/source/common/nrcore_define.h"
 namespace aisdk::algorithm {
 
 // 手部关键点数量

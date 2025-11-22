@@ -2,12 +2,12 @@
 #include <absl/status/statusor.h>
 #include <aibase/source/base/camera_model.h>
 #include <aibase/source/xengine/nrhal_define.h>
+#include <aibase/source/xengine/nrnet_define.h>
 
 #include <memory>
 
 #include "calculator_basenet.h"
 #include "handtracking/source/common/kpt3d_struct_internal.h"
-#include "handtracking/source/common/nrnet_define.h"
 
 namespace aisdk::algorithm {
 using aisdk::base::BaseCameraModel;

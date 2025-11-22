@@ -1,7 +1,7 @@
 #include "hand_rotation.h"
 
 #include <aibase/source/base/log.h>
-#include <aibase/source/base/types.h>
+#include <aibase/source/base/type.h>
 
 namespace aisdk::algorithm {
 

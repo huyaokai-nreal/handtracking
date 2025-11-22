@@ -1,7 +1,7 @@
 #include "netalgo_utils.h"
 
 #include <Eigen/src/Geometry/Quaternion.h>
-#include <aibase/source/base/types.h>
+#include <aibase/source/base/type.h>
 
 #include "handtracking/source/common/hand_define.h"
 #include "thirdparty/MANO_IK-main/mano/AIK.h"

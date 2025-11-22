@@ -1,5 +1,6 @@
 #pragma once
 #include <aibase/source/base/aibase_time.h>
+#include <aibase/source/xengine/nrcore_define.h>
 #include <aibase/source/xgraph/xgraph.h>
 
 #include <cstdint>
@@ -7,7 +8,6 @@
 #include <string>
 #include <vector>
 
-#include "handtracking/source/common/nrcore_define.h"
 #include "nrcore_pipeline.h"
 
 namespace aisdk::task {

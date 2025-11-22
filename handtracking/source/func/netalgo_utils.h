@@ -1,10 +1,9 @@
 #pragma once
 
-#include <aibase/source/base/types.h>
+#include <aibase/source/base/type.h>
+#include <aibase/source/xengine/nrnet_define.h>
 
 #include <vector>
-
-#include "handtracking/source/common/nrnet_define.h"
 
 namespace aisdk::algorithm {
 

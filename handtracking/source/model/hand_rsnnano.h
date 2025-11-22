@@ -2,12 +2,12 @@
 
 #include <absl/status/status.h>
 #include <absl/status/statusor.h>
+#include <aibase/source/xengine/nrnet_define.h>
 
 #include <vector>
 
 #include "calculator_basenet.h"
 #include "handtracking/source/common/kpt2d_struct_internal.h"
-#include "handtracking/source/common/nrnet_define.h"
 
 namespace aisdk::algorithm {
 

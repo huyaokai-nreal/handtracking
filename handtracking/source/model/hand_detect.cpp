@@ -3,8 +3,8 @@
 #include <aibase/source/base/aibase_time.h>
 #include <aibase/source/base/profiling.h>
 #include <aibase/source/xengine/cv/xr_cv.h>
+#include <aibase/source/xengine/nrnet_define.h>
 
-#include "handtracking/source/common/nrnet_define.h"
 #include "handtracking/source/func/netalgo_utils.h"
 
 namespace aisdk::algorithm {

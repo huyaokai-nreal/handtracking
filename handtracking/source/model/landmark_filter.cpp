@@ -1,7 +1,7 @@
 #include "landmark_filter.h"
 
 #include <aibase/source/base/profiling.h>
-#include <aibase/source/base/types.h>
+#include <aibase/source/base/type.h>
 
 #include "handtracking/source/func/netalgo_utils.h"
 

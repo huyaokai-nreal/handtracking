@@ -2,8 +2,9 @@
 #include <aibase/source/base/aibase_time.h>
 #include <aibase/source/base/camera_model.h>
 #include <aibase/source/base/log.h>
-#include <aibase/source/base/types.h>
+#include <aibase/source/base/type.h>
 #include <aibase/source/xengine/cv/xr_cv.h>
+#include <aibase/source/xengine/nrcore_define.h>
 #include <aibase/source/xengine/xgraph_service_utils.h>
 #include <aibase/source/xgraph/xgraph.h>
 
@@ -20,7 +21,6 @@
 #include "handtracking/source/common/kpt2d_struct_internal.h"
 #include "handtracking/source/common/kpt3d_struct_internal.h"
 #include "handtracking/source/common/metrics.h"
-#include "handtracking/source/common/nrcore_define.h"
 #include "handtracking/source/func/keypoint3d_solver.h"
 #include "handtracking/source/func/netalgo_utils.h"
 #include "handtracking/source/func/perspective_crop.h"

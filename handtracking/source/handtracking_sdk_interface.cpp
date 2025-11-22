@@ -23,13 +23,13 @@
 #include <aibase/source/base/file.h>
 #include <aibase/source/base/log.h>
 #include <aibase/source/base/profiling.h>
+#include <aibase/source/xengine/nrnet_define.h>
 
 #include <aibase/interface/common/nr_plugin_types_ext.inl>
 
 #include "framework/util/android_globals.h"
 #include "framework/util/fileutil.h"
 #include "framework/util/os_time.h"
-#include "handtracking/source/common/nrnet_define.h"
 #include "handtracking/source/task/handtracking_next_host_xgraph.h"
 #include "handtracking/source/task/handtracking_prior_glass_xgraph.h"
 #include "handtracking/source/task/handtracking_xgraph.h"

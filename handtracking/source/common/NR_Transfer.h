@@ -1,12 +1,12 @@
 #pragma once
 #include <aibase/interface/public/nr_plugin_types.h>
 #include <aibase/source/base/camera_model.h>
-#include <aibase/source/base/types.h>
+#include <aibase/source/base/type.h>
+#include <aibase/source/xengine/nrnet_define.h>
 
 #include <opencv2/opencv.hpp>
 
 #include "Eigen/Dense"
-#include "handtracking/source/common/nrnet_define.h"
 
 namespace aisdk::algorithm {
 

@@ -2,11 +2,10 @@
 
 #include <aibase/source/base/log.h>
 #include <aibase/source/xengine/nr_model_mgr.h>
+#include <aibase/source/xengine/nrcore_define.h>
 #include <aibase/source/xengine/nrhal_capi_symbol.h>
 
 #include <memory>
-
-#include "handtracking/source/common/nrcore_define.h"
 
 namespace aisdk::task {
 using CameraParams = algorithm::CameraParams;

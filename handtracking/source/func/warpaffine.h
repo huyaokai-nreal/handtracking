@@ -1,5 +1,5 @@
 #pragma once
-#include <aibase/source/base/types.h>
+#include <aibase/source/base/type.h>
 
 #include <opencv2/opencv.hpp>
 namespace aisdk::algorithm {

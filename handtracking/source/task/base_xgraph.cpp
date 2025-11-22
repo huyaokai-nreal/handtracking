@@ -5,6 +5,8 @@
 #include <aibase/source/base/camera_model.h>
 #include <aibase/source/base/log.h>
 #include <aibase/source/base/set_cpu_affinity.h>
+#include <aibase/source/xengine/nrcore_define.h>
+#include <aibase/source/xengine/nrnet_define.h>
 #include <aibase/source/xgraph/xgraph.h>
 
 #include <cstddef>
@@ -13,8 +15,6 @@
 #include <string>
 #include <vector>
 
-#include "handtracking/source/common/nrcore_define.h"
-#include "handtracking/source/common/nrnet_define.h"
 #include "handtracking_calculators_register.h"
 
 #define MP_RETURN_IF_ERROR_WITH_LOG(expr)              \

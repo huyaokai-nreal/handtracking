@@ -1,7 +1,7 @@
 #pragma once
 
 #include <aibase/source/base/coord_transform_service.h>
-#include <aibase/source/base/types.h>
+#include <aibase/source/base/type.h>
 
 #include <Eigen/Dense>
 #include <opencv2/core/core.hpp>

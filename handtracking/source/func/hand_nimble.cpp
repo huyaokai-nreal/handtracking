@@ -1,6 +1,6 @@
 #include "hand_nimble.h"
 
-#include <aibase/source/base/types.h>
+#include <aibase/source/base/type.h>
 
 #include <algorithm>
 #include <array>

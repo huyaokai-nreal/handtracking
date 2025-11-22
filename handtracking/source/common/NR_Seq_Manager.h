@@ -1,11 +1,11 @@
 #pragma once
 
-#include <aibase/source/base/types.h>
+#include <aibase/source/base/type.h>
+#include <aibase/source/xengine/nrnet_define.h>
 
 #include <deque>
 #include <opencv2/opencv.hpp>
 
-#include "handtracking/source/common/nrnet_define.h"
 #include "ofxOneEuroFilter.h"
 
 namespace aisdk::algorithm {
