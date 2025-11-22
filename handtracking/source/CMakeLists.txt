@@ -40,9 +40,11 @@ target_link_libraries(${TARGET_NAME}
 	PUBLIC
 	interface
 	framework::framework
-	calculator
-	model
-	task
+#	calculator
+	common
+#	model
+#	func
+#	task
 	)
 
 # 附加的编译选项
@@ -70,10 +72,11 @@ PROJECT_INSTALL(${TARGET_NAME} ${TARGETS_EXPORT_NAME})
 # ================================================================
 # 子模块构建层
 # ================================================================
-add_subdirectory(calculator)
+#add_subdirectory(calculator)
 add_subdirectory(common)
-add_subdirectory(model)
-add_subdirectory(task)
+#add_subdirectory(model)
+#add_subdirectory(func)
+#add_subdirectory(task)
 
 
 # ================================================================

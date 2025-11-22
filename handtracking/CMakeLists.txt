@@ -29,7 +29,7 @@ add_compile_definitions(NRPLUGIN)
 set( TARGET_BASE_NAME nr_hand_tracking )
 
 # 生成静态库和动态库
-ADD_PLUGIN_LIBRARIES(${TARGET_BASE_NAME} shared_library static_library source calculator common model task)
+ADD_PLUGIN_LIBRARIES(${TARGET_BASE_NAME} shared_library static_library source)
 
 # ================================================================
 # 平台环境配置层
