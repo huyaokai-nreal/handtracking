@@ -69,8 +69,8 @@ endif()
 # 项目功能选项层
 # ================================================================
 ## 辅助功能选项
-option(BUILD_TESTS "Build unit tests." OFF)     # 构建tests目录（单元测试）
-option(BUILD_APPS "Build offline demos." OFF)   # 构建app目录（离线demo）
+option(BUILD_TESTS "Build unit tests." ON)     # 构建tests目录（单元测试）
+option(BUILD_APPS "Build offline demos." ON)   # 构建app目录（离线demo）
 
 ## 推理引擎配置选项
 option(ENABLE_XENGINE_MNN_NN "enable mnn nn."  ON)  # 启动mnn推理引擎
