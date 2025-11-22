@@ -1697,10 +1697,10 @@ NRPluginResult Plugin::Unregister(NRPluginHandle handle) {
 #ifdef HANDTRACKING_SHARED_LIBS
 extern "C" void NR_INTERFACE_EXPORT NR_INTERFACE_API NRPluginCreate(NRPluginHandle handle, NRInterfaces* interfaces) {
 #else
-extern "C" void NRPluginCreate_HANDTRACKING(NRPluginHandle handle, NRInterfaces* interfaces) {
+extern "C" void NRPluginCreate(NRPluginHandle handle, NRInterfaces* interfaces) {
 #endif
     AISDK_LOG_WARN("HandTracking: NRPluginCreate");
-    const std::string git_version = AISDK_GIT_VERSION;
+    const std::string git_version = GIT_VERSION;
     AISDK_LOG_WARN("HandTracking: git_version={:s}", git_version.c_str());
 
 #if !defined(_WIN32)
@@ -1717,7 +1717,7 @@ extern "C" void NRPluginCreate_HANDTRACKING(NRPluginHandle handle, NRInterfaces*
 #ifdef HANDTRACKING_SHARED_LIBS
 extern "C" void NR_INTERFACE_EXPORT NR_INTERFACE_API NRPluginDestroy() {
 #else
-extern "C" void NRPluginDestroy_HANDTRACKING() {
+extern "C" void NRPluginDestroy() {
 #endif
     AISDK_LOG_WARN("HandTracking: NRPluginDestroy");
     aisdk::interface::Plugin::DestoryInstance();

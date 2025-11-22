@@ -58,7 +58,7 @@ target_link_libraries(${TARGET_NAME}
     protobuf::libprotobuf   # 链接 Protobuf 运行时库
     xgraph::xgraph          # 链接 XGraph 图计算框架
     aibase::aibase
-    common
+    model
 )
 
 # 附加的编译选项

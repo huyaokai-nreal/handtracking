@@ -45,6 +45,7 @@ target_link_libraries(${TARGET_NAME}
     framework::framework
     absl::time
     aibase::aibase
+    func
 )
 
 # 附加的编译选项
