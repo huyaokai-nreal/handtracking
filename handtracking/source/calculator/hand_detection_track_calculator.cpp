@@ -1,3 +1,8 @@
+#include <aibase/source/base/aibase_time.h>
+#include <aibase/source/base/camera_model.h>
+#include <aibase/source/base/log.h>
+#include <aibase/source/xengine/xgraph_service_utils.h>
+#include <aibase/source/xgraph/xgraph.h>
 #include <fmt/format.h>
 
 #include <cstdint>
@@ -6,20 +11,15 @@
 #include <opencv2/imgcodecs.hpp>
 #include <opencv2/opencv.hpp>
 
+#include "hand_detection_track_calculator.pb.h"
 #include "handtracking/source/common/NR_GlobalPredictorService.h"
 #include "handtracking/source/common/NR_Transfer.h"
-#include "handtracking/source/common/hand_define.h"
-#include "handtracking/source/common/metrics.h"
 #include "handtracking/source/common/det_struct_internal.h"
+#include "handtracking/source/common/hand_define.h"
 #include "handtracking/source/common/headpose_struct_internal.h"
+#include "handtracking/source/common/metrics.h"
 #include "handtracking/source/model/hand_detect.h"
 #include "handtracking/source/model/hand_detect_artosyn.h"
-#include <aibase/source/base/camera_model.h>
-#include <aibase/source/base/log.h>
-#include <aibase/source/base/aibase_time.h>
-#include <aibase/source/xgraph/xgraph.h>
-#include "hand_detection_track_calculator.pb.h"
-#include <aibase/source/xengine/xgraph_service_utils.h>
 
 // TODO: update codes in batch=1 branch
 namespace aisdk::algorithm {

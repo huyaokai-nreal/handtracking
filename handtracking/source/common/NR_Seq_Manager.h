@@ -1,11 +1,12 @@
 #pragma once
 
-#include <deque>
-
-#include <opencv2/opencv.hpp>
 #include <aibase/source/base/types.h>
-#include "ofxOneEuroFilter.h"
+
+#include <deque>
+#include <opencv2/opencv.hpp>
+
 #include "handtracking/source/common/nrnet_define.h"
+#include "ofxOneEuroFilter.h"
 
 namespace aisdk::algorithm {
 
@@ -139,7 +140,7 @@ struct OneEuroParams {
 };
 
 class SeqManager3D final {
-public:
+   public:
     // 构造析构函数
     SeqManager3D(int sample_num, const OneEuroParams& params);
     ~SeqManager3D(){};
@@ -147,7 +148,7 @@ public:
     bool getFilterHandData(std::vector<Vec3f_t>& kpt_3d);
     bool reset();
 
-private:
+   private:
     int mSampleNum;
     std::vector<std::unique_ptr<OneEuroFilter>> mOneEuroFilterList;
 };
@@ -164,4 +165,4 @@ class SeqManagerVec final {
     std::vector<std::unique_ptr<OneEuroFilter>> mOneEuroFilterList;
 };
 
-}  // namespace XrealAI
+}  // namespace aisdk::algorithm

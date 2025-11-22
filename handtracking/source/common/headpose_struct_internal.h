@@ -1,8 +1,8 @@
 #pragma once
 
-#include <vector>
-
 #include <aibase/interface/public/nr_plugin_types.h>
+
+#include <vector>
 
 namespace aisdk::algorithm {
 

@@ -10,9 +10,10 @@
 // #include "handtracking/source/func/elementwise_mul.h"
 // #include "handtracking/source/func/permute.h"
 // #include "handtracking/source/func/reducesum.h"
-#include "handtracking/source/func/softmax.h"
 #include <aibase/source/base/log.h>
 #include <aibase/source/xengine/nrhal_define.h>
+
+#include "handtracking/source/func/softmax.h"
 namespace aisdk::algorithm {
 
 // 调用获取接口会崩溃，暂时这么写

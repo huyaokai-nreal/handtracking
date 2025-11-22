@@ -1,12 +1,13 @@
 #pragma once
-#include <memory>
-#include <opencv2/opencv.hpp>
-#include <vector>
-#include "handtracking/source/common/hand_define.h"
-#include "Eigen/Dense"
 #include <aibase/source/base/camera_model.h>
 #include <aibase/source/base/types.h>
 
+#include <memory>
+#include <opencv2/opencv.hpp>
+#include <vector>
+
+#include "Eigen/Dense"
+#include "handtracking/source/common/hand_define.h"
 
 namespace aisdk::algorithm {
 struct Kpt2dResult {
@@ -46,10 +47,10 @@ struct Kpt2dInternal {
     bool lhand_rcam_valid = false;  //右相机是否检测到左手
     bool rhand_lcam_valid = false;  //左相机是否检测到右手
     bool rhand_rcam_valid = false;  //右相机是否检测到右手
-    
+
     bool lhand_hold_label = false;
     bool rhand_hold_label = false;
-    
+
     // 单目backbone输出所需
     std::vector<float> lhand_lcam_raw_feats;
     std::vector<float> lhand_lcam_pred_x;
@@ -57,7 +58,7 @@ struct Kpt2dInternal {
     std::vector<float> rhand_rcam_raw_feats;
     std::vector<float> rhand_rcam_pred_x;
     std::vector<float> rhand_rcam_pred_y;
-    
+
     void clear() {
         lhand_lcam_kpt.clear();
         lhand_rcam_kpt.clear();

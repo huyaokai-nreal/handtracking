@@ -1,16 +1,18 @@
 #pragma once
 
-#include <Eigen/Dense>
-#include <array>
-#include <memory>
-#include <vector>
-#include <opencv2/core.hpp>
-#include "handtracking/source/common/hand_define.h"
 #include <aibase/source/base/log.h>
 #include <aibase/source/base/types.h>
 
+#include <Eigen/Dense>
+#include <array>
+#include <memory>
+#include <opencv2/core.hpp>
+#include <vector>
+
+#include "handtracking/source/common/hand_define.h"
+
 namespace aisdk::algorithm {
-    enum class FingureState { UNKNOWN = 0, OPEN, NEUTRAL, CLOSED };
+enum class FingureState { UNKNOWN = 0, OPEN, NEUTRAL, CLOSED };
 
 enum class HandOrientation { UNKNOWN = 0, HORIZONTAL, VERTICAL, OTHER };
 
@@ -151,24 +153,25 @@ class HandFeatureUpdator {
     float abduction_other_open_th = 13;
     float abduction_other_closed_th = 10;
     std::unique_ptr<HandFeature> cur_hand_feature;
-  public:
-     // in 1 cm, out 2 cm for lift3d
-    float opposition_closed_th = 0.017; 
-    float opposition_open_th = 0.1;      
-    float opposition_th_width = 0.006;    
-     // in 2 cm, out 3 cm for liftnimble
-    //float opposition_closed_th = 0.025; 
-    //float opposition_open_th = 0.1;     
-    //float opposition_th_width = 0.01;    
-    // pinch relax th, in 1.5cm, out 3 cm
-    float opposition_relax_closed_th = 0.026;  
-    float opposition_relax_th_width = 0.01;     
+
+   public:
+    // in 1 cm, out 2 cm for lift3d
+    float opposition_closed_th = 0.017;
+    float opposition_open_th = 0.1;
+    float opposition_th_width = 0.006;
+    // in 2 cm, out 3 cm for liftnimble
+    // float opposition_closed_th = 0.025;
+    // float opposition_open_th = 0.1;
+    // float opposition_th_width = 0.01;
+    //  pinch relax th, in 1.5cm, out 3 cm
+    float opposition_relax_closed_th = 0.026;
+    float opposition_relax_th_width = 0.01;
     // moving pinch th, in 1 cm, out 3 cm
-    float opposition_move_closed_th = 0.023; 
-    float opposition_move_th_width = 0.016; 
+    float opposition_move_closed_th = 0.023;
+    float opposition_move_th_width = 0.016;
 };
 
-constexpr float pinch_v_th = -0.015; //m/s
+constexpr float pinch_v_th = -0.015;  // m/s
 constexpr float pinch_min_th = 0.010;
 class GestureMatchRule {
    private:
@@ -180,14 +183,16 @@ class GestureMatchRule {
         auto [thumb_abduction, _p, __p, ___p, ____p] = hand_feature.abduction_features();
         return index_curl == FingureState::OPEN && middle_curl == FingureState::CLOSED &&
                ring_curl == FingureState::CLOSED && pinky_curl == FingureState::CLOSED &&
-               index_opposition != FingureState::CLOSED && (thumb_curl != FingureState::OPEN ||
-               (thumb_abduction != FingureState::CLOSED && raw_feature.is_thumb_closed < 0.05));
+               index_opposition != FingureState::CLOSED &&
+               (thumb_curl != FingureState::OPEN ||
+                (thumb_abduction != FingureState::CLOSED && raw_feature.is_thumb_closed < 0.05));
     }
 
     static bool Grab(const HandFeature &hand_feature, const HandRawFeature &raw_feature) {
         auto [thumb_curl, index_curl, middle_curl, ring_curl, pinky_curl] = hand_feature.curl_features();
         return index_curl == FingureState::CLOSED && middle_curl == FingureState::CLOSED &&
-                ring_curl == FingureState::CLOSED && pinky_curl == FingureState::CLOSED  && (!raw_feature.is_thumb_up || (raw_feature.mean_dist > 0.01) || (raw_feature.distant_4_6 < 0.03));
+               ring_curl == FingureState::CLOSED && pinky_curl == FingureState::CLOSED &&
+               (!raw_feature.is_thumb_up || (raw_feature.mean_dist > 0.01) || (raw_feature.distant_4_6 < 0.03));
     }
 
     static bool OpenHand(const HandFeature &hand_feature, const HandRawFeature &raw_feature) {
@@ -204,10 +209,10 @@ class GestureMatchRule {
     static bool Pinch(const HandFeature &hand_feature, const HandRawFeature &raw_feature) {
         auto [_, index_opposition, __, ___, ____] = hand_feature.opposition_features();
         bool pinch_flag = (index_opposition == FingureState::CLOSED) && (raw_feature.distant_4_6 > 0.025);
-        auto  pinch_v_strength = raw_feature.pinch_velocity;
-        if(raw_feature.last_gesture !=HandGesture::Pinch){
+        auto pinch_v_strength = raw_feature.pinch_velocity;
+        if (raw_feature.last_gesture != HandGesture::Pinch) {
             pinch_flag = (pinch_flag && (pinch_v_strength < pinch_v_th)) || raw_feature.pinch_distance < pinch_min_th;
-            if(pinch_flag){
+            if (pinch_flag) {
                 AISDK_LOG_TRACE("pinch velocity is {}, {}", pinch_v_strength, raw_feature.pinch_distance);
                 AISDK_LOG_TRACE("pinch state flag is {}", pinch_flag);
             }
@@ -248,29 +253,25 @@ class GestureMatchRule {
         auto [thumb_flexion, _, __, ___, ____] = hand_feature.flexion_features();
         auto [thumb_abduction, _p, __p, ___p, ____p] = hand_feature.abduction_features();
         return index_curl == FingureState::CLOSED && middle_curl == FingureState::CLOSED &&
-               ring_curl == FingureState::CLOSED && pinky_curl == FingureState::CLOSED && thumb_abduction!=FingureState::CLOSED && (raw_feature.is_thumb_up);
+               ring_curl == FingureState::CLOSED && pinky_curl == FingureState::CLOSED &&
+               thumb_abduction != FingureState::CLOSED && (raw_feature.is_thumb_up);
     }
 };
 
 class GestureRecognitionV2 {
    public:
-    GestureRecognitionV2()
-        : feature_updator(std::make_unique<HandFeatureUpdator>()){}
-    std::pair<HandGesture, HandRawFeature> predict_with_keypoints3d(const SingleHandData& hand_data,
+    GestureRecognitionV2() : feature_updator(std::make_unique<HandFeatureUpdator>()) {}
+    std::pair<HandGesture, HandRawFeature> predict_with_keypoints3d(const SingleHandData &hand_data,
                                                                     const std::vector<Vec2f_t> &keypoints2d,
                                                                     bool is_left_hand, bool is_tracked, float hand_v);
-    inline void set_pinch_close_th(float val) noexcept{
-        feature_updator->opposition_closed_th = val;
-    }
-    inline void set_pinch_close_th_width(float val) noexcept{
-        feature_updator->opposition_th_width = val;
-    }
+    inline void set_pinch_close_th(float val) noexcept { feature_updator->opposition_closed_th = val; }
+    inline void set_pinch_close_th_width(float val) noexcept { feature_updator->opposition_th_width = val; }
 
    private:
     bool is_face_to_head(const std::vector<std::vector<Eigen::Vector3f>> &keypoints3d, bool is_left_hand);
     bool is_ok_pinch(const std::vector<std::vector<Eigen::Vector3f>> &keypoints3d);
     bool is_pinch_masked(const std::vector<Vec2f_t> &keypoints2d, bool is_face_to_head);
-    float get_pinch_velocity(const std::vector<std::vector<Eigen::Vector3f>>& kpt3d);
+    float get_pinch_velocity(const std::vector<std::vector<Eigen::Vector3f>> &kpt3d);
     void reset_feature() {
         feature_updator->reset_feature();
         last_gesture_ = HandGesture::Invalid;
@@ -285,6 +286,6 @@ class GestureRecognitionV2 {
     HandGesture last_gesture_ = HandGesture::Invalid;
     std::vector<std::vector<Eigen::Vector3f>> last_kpt3d_;
     float bottom_image_ratio_ = 0.7;
-    float move_flag_th_ = 0.1; 
+    float move_flag_th_ = 0.1;
 };
 }  // namespace aisdk::algorithm

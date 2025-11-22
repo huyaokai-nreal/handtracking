@@ -7,13 +7,15 @@
 
 #pragma once
 
+#include <aibase/source/base/types.h>
+
 #include <memory>
 #include <mutex>
 #include <opencv2/opencv.hpp>
 #include <string>
 #include <utility>
+
 #include "handtracking/source/common/NR_Seq_Manager.h"
-#include <aibase/source/base/types.h>
 namespace aisdk::algorithm {
 
 // state variable indices
@@ -58,8 +60,8 @@ struct PredictorState {
  * 核心算法：卡尔曼滤波器 + 一阶平滑器
  */
 class KFPredictor {
-public:
-    KFPredictor(){}
+   public:
+    KFPredictor() {}
     int init();
     int start_tracking(double target_ts, PredictorState meas);
     void stop_tracking();
@@ -68,17 +70,15 @@ public:
     Vec3f_t track_with_correct(double target_ts, PredictorState meas);
 
     bool get_tracking_status() const;
-    void set_glasses_type(std::string glass_type){
+    void set_glasses_type(std::string glass_type) {
         glasses_type_ = std::move(glass_type);
         reset_predict_smoother();
     }
-    void set_smooth_filter(const OneEuroParams& param){
-        predict_smoother_ = std::make_unique<SeqManager3D>(1, param);
-    }
+    void set_smooth_filter(const OneEuroParams& param) { predict_smoother_ = std::make_unique<SeqManager3D>(1, param); }
 
-private:
+   private:
     PredictorState predict();
-    PredictorState correct( PredictorState meas);
+    PredictorState correct(PredictorState meas);
     void update_transition_matrix(double target_ts);
     void reset_predict_smoother();
     void reset_kalman_fileter();
@@ -91,14 +91,14 @@ private:
     double last_correct_time_ = 0;                // 上次矫正时间戳
     unsigned int m_type = CV_32F;                 // 数据类型
     std::unique_ptr<cv::KalmanFilter> m_kf_impl;  //卡尔曼滤波器对象
-    
-    bool is_tracked = false;  //是否被跟踪，true表示被追踪，false表示不被追踪
+
+    bool is_tracked = false;    //是否被跟踪，true表示被追踪，false表示不被追踪
     PredictorState m_momentum;  //测量值信心
     mutable std::mutex m_mutex;
-    double last_measure_time_ = 0;  //上次的测量时间戳
-    float predict_length_ratio_ = 1.0;  //预测比例
-    std::string glasses_type_ = "flora"; // flora or ella
+    double last_measure_time_ = 0;        //上次的测量时间戳
+    float predict_length_ratio_ = 1.0;    //预测比例
+    std::string glasses_type_ = "flora";  // flora or ella
     std::unique_ptr<SeqManager3D> predict_smoother_;
 };
 
-}
+}  // namespace aisdk::algorithm

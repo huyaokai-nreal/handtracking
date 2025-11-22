@@ -1,12 +1,13 @@
 #pragma once
 #include <absl/status/statusor.h>
-#include <memory>
 #include <aibase/source/base/camera_model.h>
-#include "calculator_basenet.h"
 #include <aibase/source/xengine/nrhal_define.h>
-#include "handtracking/source/common/nrnet_define.h"
-#include "handtracking/source/common/kpt3d_struct_internal.h"
 
+#include <memory>
+
+#include "calculator_basenet.h"
+#include "handtracking/source/common/kpt3d_struct_internal.h"
+#include "handtracking/source/common/nrnet_define.h"
 
 namespace aisdk::algorithm {
 using aisdk::base::BaseCameraModel;
@@ -21,8 +22,10 @@ struct LiftNimbleNetOutputs {
 // GMLP V1 for light only
 class GMLPLiftNet : public LiftBaseNet {
    public:
-    absl::Status Init(aisdk::xengine::NetAlgoConfig &algo, aisdk::xengine::ModelConfig &model, aisdk::xengine::SessionConfig &session);
-    absl::Status SetCameraInfo(const std::shared_ptr<BaseCameraModel>& left_camera, const std::shared_ptr<BaseCameraModel>& right_camera) override;
+    absl::Status Init(aisdk::xengine::NetAlgoConfig &algo, aisdk::xengine::ModelConfig &model,
+                      aisdk::xengine::SessionConfig &session);
+    absl::Status SetCameraInfo(const std::shared_ptr<BaseCameraModel> &left_camera,
+                               const std::shared_ptr<BaseCameraModel> &right_camera) override;
     void PreProcess(const LiftNetInputs &inputs);
     void PostProcess(LiftNetOutputs &outputso);
     absl::StatusOr<LiftNetOutputs> Inference(const LiftNetInputs &inputs) override;
@@ -36,14 +39,16 @@ class GMLPLiftNet : public LiftBaseNet {
 };
 
 // GMLP V3
-class GMLPLiftNet3:public LiftBaseNet {
+class GMLPLiftNet3 : public LiftBaseNet {
    public:
-    absl::Status Init(aisdk::xengine::NetAlgoConfig &algo, aisdk::xengine::ModelConfig &model, aisdk::xengine::SessionConfig &session);
+    absl::Status Init(aisdk::xengine::NetAlgoConfig &algo, aisdk::xengine::ModelConfig &model,
+                      aisdk::xengine::SessionConfig &session);
     void PreProcess(const LiftNetInputs &inputs);
     void PostProcess(const LiftNetInputs &inputs, LiftNetOutputs &outputs);
     absl::StatusOr<LiftNetOutputs> Inference(const LiftNetInputs &inputs) override;
 
-    absl::Status SetCameraInfo(const std::shared_ptr<BaseCameraModel>& left_camera, const std::shared_ptr<BaseCameraModel>& right_camera) override;
+    absl::Status SetCameraInfo(const std::shared_ptr<BaseCameraModel> &left_camera,
+                               const std::shared_ptr<BaseCameraModel> &right_camera) override;
 
    private:
     void transfer_to_standard_stereo_input();
@@ -65,7 +70,5 @@ class GMLPLiftNet3:public LiftBaseNet {
 
     float baseline_ = 0;
 };
-
-
 
 }  // namespace aisdk::algorithm

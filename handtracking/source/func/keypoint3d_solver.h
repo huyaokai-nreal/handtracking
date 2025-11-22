@@ -1,27 +1,32 @@
 #pragma once
 #include <absl/status/statusor.h>
-#include "Eigen/Dense"
-#include <utility>
 #include <aibase/source/base/camera_model.h>
+
+#include <utility>
+
+#include "Eigen/Dense"
 namespace aisdk::algorithm {
 class Keypoint3DSolver {
    public:
     Keypoint3DSolver() {
-        template_bones_ << 0.03324628, 0.04288861, 0.02933636, 0.0189692,
-            0.08489925 ,0.03961091 ,0.02224475 ,0.01538656,
-            0.08044697 ,0.04323351 ,0.02637224 ,0.01726901,
-            0.07485605 ,0.04020233 ,0.02505282 ,0.01739206,
-            0.07221888 ,0.03225046 ,0.01788924 ,0.01490044;
+        template_bones_ << 0.03324628, 0.04288861, 0.02933636, 0.0189692, 0.08489925, 0.03961091, 0.02224475,
+            0.01538656, 0.08044697, 0.04323351, 0.02637224, 0.01726901, 0.07485605, 0.04020233, 0.02505282, 0.01739206,
+            0.07221888, 0.03225046, 0.01788924, 0.01490044;
     }
-    [[nodiscard]] absl::StatusOr<Eigen::Matrix<float, 21, 3>> SolveKeypoints(const Eigen::Matrix<float, 21, 3>& kpt25d,
-                                                              float hand_scale, const Eigen::Matrix<float, 21, 3>& last_kpt3d, float last_kpt3d_weight, const base::CameraIntrinsics& camera_k,
-                                                              bool flip_x_axis, bool source_change=false) const;
+    [[nodiscard]] absl::StatusOr<Eigen::Matrix<float, 21, 3>> SolveKeypoints(
+        const Eigen::Matrix<float, 21, 3>& kpt25d, float hand_scale, const Eigen::Matrix<float, 21, 3>& last_kpt3d,
+        float last_kpt3d_weight, const base::CameraIntrinsics& camera_k, bool flip_x_axis,
+        bool source_change = false) const;
 
    private:
     struct CostFunctor {
-        CostFunctor(Eigen::Matrix<float, 25, 3>  norm_kpt3d, Eigen::Matrix<float, 25, 1>  rel_depth,
-                    Eigen::Matrix<float, 20, 1>  bones, Eigen::Matrix<float, 25, 3> last_kpt3d, float last_kpt3d_weight)
-            : norm_kpt3d_(std::move(norm_kpt3d)), rel_depth_(std::move(rel_depth)), bones_(std::move(bones)), last_kpt3d_(std::move(last_kpt3d)), last_kpt3d_weight_(last_kpt3d_weight) {}
+        CostFunctor(Eigen::Matrix<float, 25, 3> norm_kpt3d, Eigen::Matrix<float, 25, 1> rel_depth,
+                    Eigen::Matrix<float, 20, 1> bones, Eigen::Matrix<float, 25, 3> last_kpt3d, float last_kpt3d_weight)
+            : norm_kpt3d_(std::move(norm_kpt3d)),
+              rel_depth_(std::move(rel_depth)),
+              bones_(std::move(bones)),
+              last_kpt3d_(std::move(last_kpt3d)),
+              last_kpt3d_weight_(last_kpt3d_weight) {}
 
         template <typename T>
         bool operator()(const T* const _root_depth, T* residual) const {
@@ -34,7 +39,7 @@ class Keypoint3DSolver {
             kpt3d = norm_kpt3d.array().colwise() * (root_depth + rel_depth.array().col(0));
             Eigen::Matrix<T, 20, 1> e_bones = Eigen::Matrix<T, 20, 1>::Ones();
             Eigen::Map<Eigen::Matrix<T, 20, 1>> result_bones(residual);
-            Eigen::Map<Eigen::Matrix<T, 1, 3>> result_kpt(residual+20);
+            Eigen::Map<Eigen::Matrix<T, 1, 3>> result_kpt(residual + 20);
             e_bones.template block<4, 1>(0, 0) =
                 (kpt3d.template block<4, 3>(1, 0) - kpt3d.template block<4, 3>(0, 0)).rowwise().norm();
             e_bones.template block<4, 1>(4, 0) =

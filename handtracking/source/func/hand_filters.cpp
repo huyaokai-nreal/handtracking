@@ -1,10 +1,11 @@
 #include "hand_filters.h"
 
+#include <aibase/source/base/log.h>
+#include <aibase/source/base/types.h>
+
 #include <vector>
 
 #include "handtracking/source/common/hand_define.h"
-#include <aibase/source/base/log.h>
-#include <aibase/source/base/types.h>
 
 namespace aisdk::algorithm {
 

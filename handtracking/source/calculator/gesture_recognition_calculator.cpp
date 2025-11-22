@@ -1,15 +1,16 @@
+#include <aibase/source/base/aibase_time.h>
+#include <aibase/source/base/log.h>
+#include <aibase/source/xgraph/xgraph.h>
+
 #include <memory>
 
-#include "handtracking/source/func/gesture_recognition_v2.h"
+#include "gesture_recognition_calculator.pb.h"
 #include "handtracking/source/common/NR_GlobalPredictorService.h"
 #include "handtracking/source/common/hand_define.h"
 #include "handtracking/source/common/hand_gesture_struct_internal.h"
 #include "handtracking/source/common/kpt2d_struct_internal.h"
 #include "handtracking/source/common/kpt3d_struct_internal.h"
-#include <aibase/source/base/log.h>
-#include <aibase/source/base/aibase_time.h>
-#include <aibase/source/xgraph/xgraph.h>
-#include "gesture_recognition_calculator.pb.h"
+#include "handtracking/source/func/gesture_recognition_v2.h"
 
 namespace aisdk::algorithm {
 

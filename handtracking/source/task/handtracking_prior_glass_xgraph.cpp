@@ -1,6 +1,9 @@
 #include "handtracking_prior_glass_xgraph.h"
 
 #include <Eigen/src/Core/Matrix.h>
+#include <aibase/source/base/log.h>
+#include <aibase/source/base/types.h>
+#include <aibase/source/xgraph/xgraph.h>
 #include <fmt/core.h>
 
 #include <cstdint>
@@ -10,13 +13,10 @@
 
 #include "handtracking/source/common/NR_GlobalPredictorService.h"
 #include "handtracking/source/common/hand_define.h"
-#include "handtracking/source/common/nrcore_define.h"
-#include "handtracking/source/common/nrnet_define.h"
 #include "handtracking/source/common/headpose_struct_internal.h"
 #include "handtracking/source/common/kpt3d_struct_internal.h"
-#include <aibase/source/base/log.h>
-#include <aibase/source/base/types.h>
-#include <aibase/source/xgraph/xgraph.h>
+#include "handtracking/source/common/nrcore_define.h"
+#include "handtracking/source/common/nrnet_define.h"
 
 namespace aisdk::task {
 // #define JOINTS_COUNT 25

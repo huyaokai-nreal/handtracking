@@ -1,11 +1,12 @@
 #pragma once
 
+#include <aibase/source/base/log.h>
+#include <aibase/source/xengine/nr_model_mgr.h>
+#include <aibase/source/xengine/nrhal_capi_symbol.h>
+
 #include <memory>
 
 #include "handtracking/source/common/nrcore_define.h"
-#include <aibase/source/xengine/nr_model_mgr.h>
-#include <aibase/source/xengine/nrhal_capi_symbol.h>
-#include <aibase/source/base/log.h>
 
 namespace aisdk::task {
 using CameraParams = algorithm::CameraParams;
@@ -43,7 +44,8 @@ class Pipeline {
             return aisdk::algorithm::Status::SUCCESS;
         }
 
-        AISDK_LOG_ERROR("pipeline init failed, config.frameword_type is not XGRAPH, config.framwork_type:{}", static_cast<int>(config.framework_type));
+        AISDK_LOG_ERROR("pipeline init failed, config.frameword_type is not XGRAPH, config.framwork_type:{}",
+                        static_cast<int>(config.framework_type));
         return aisdk::algorithm::Status::PIPELINE_INIT_FAILURE;
     }
 

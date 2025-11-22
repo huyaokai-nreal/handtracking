@@ -1,9 +1,9 @@
 #include "netalgo_utils.h"
 
 #include <Eigen/src/Geometry/Quaternion.h>
+#include <aibase/source/base/types.h>
 
 #include "handtracking/source/common/hand_define.h"
-#include <aibase/source/base/types.h>
 #include "thirdparty/MANO_IK-main/mano/AIK.h"
 
 namespace aisdk::algorithm {

@@ -1,12 +1,13 @@
 #include "gesture_recognition_v2.h"
 
+#include <aibase/source/base/log.h>
+#include <aibase/source/base/types.h>
+
 #include <functional>
 #include <map>
 
 #include "handtracking/source/common/hand_define.h"
 #include "handtracking/source/common/nrcore_define.h"
-#include <aibase/source/base/log.h>
-#include <aibase/source/base/types.h>
 
 namespace aisdk::algorithm {
 std::map<HandGesture, std::function<bool(const HandFeature &, const HandRawFeature &)>> GestureFunctionMap = {

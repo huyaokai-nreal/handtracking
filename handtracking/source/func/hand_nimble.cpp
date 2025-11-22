@@ -1,13 +1,13 @@
 #include "hand_nimble.h"
 
+#include <aibase/source/base/types.h>
+
 #include <algorithm>
 #include <array>
 #include <cstddef>
 #include <iostream>
 #include <map>
 #include <vector>
-
-#include <aibase/source/base/types.h>
 
 namespace aisdk::algorithm {
 

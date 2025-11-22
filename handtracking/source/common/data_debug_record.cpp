@@ -2,6 +2,8 @@
 
 #include <absl/time/clock.h>
 #include <absl/time/time.h>
+#include <aibase/source/base/file.h>
+#include <aibase/source/base/log.h>
 #include <sys/time.h>
 
 #include <cstdint>
@@ -9,8 +11,6 @@
 #include <string>
 
 #include "handtracking/source/common/hand_define.h"
-#include <aibase/source/base/file.h>
-#include <aibase/source/base/log.h>
 
 namespace aisdk::algorithm {
 

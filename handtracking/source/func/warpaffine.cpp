@@ -1,7 +1,8 @@
 #include "warpaffine.h"
 
-#include "handtracking/source/common/bbox.h"
 #include <aibase/source/base/types.h>
+
+#include "handtracking/source/common/bbox.h"
 namespace aisdk::algorithm {
 
 void get_dir(const float* const src_point, const float rot_rad, float* src_res) {

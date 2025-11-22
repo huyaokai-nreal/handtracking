@@ -2,23 +2,24 @@
 
 #include <absl/status/status.h>
 #include <absl/status/statusor.h>
+
 #include <vector>
+
+#include "calculator_basenet.h"
+#include "handtracking/source/common/NR_GlobalPredictorService.h"
+#include "handtracking/source/common/hand_define.h"
 #include "handtracking/source/common/kpt2d_struct_internal.h"
 #include "handtracking/source/common/kpt3d_struct_internal.h"
 #include "handtracking/source/common/nrnet_define.h"
-#include "handtracking/source/common/NR_GlobalPredictorService.h"
-#include "handtracking/source/common/hand_define.h"
 #include "handtracking/source/func/hand_nimble.h"
-
-#include "calculator_basenet.h"
 
 namespace aisdk::algorithm {
 
 class RTMTinyNimbleDLTFlora : public MonoNimbleDLTBaseNet {
    public:
-   RTMTinyNimbleDLTFlora()=default;
+    RTMTinyNimbleDLTFlora() = default;
     absl::Status Init(aisdk::xengine::NetAlgoConfig &algo, aisdk::xengine::ModelConfig &model,
-                                aisdk::xengine::SessionConfig &session);
+                      aisdk::xengine::SessionConfig &session);
     void PreProcess(const MonoHandNimbleInputs &baseinput);
     void PostProcess(MonoHandNimbleOutputs &result);
     absl::StatusOr<MonoHandNimbleOutputs> Inference(const MonoHandNimbleInputs &baseinput) override;
@@ -34,13 +35,13 @@ class RTMTinyNimbleDLTFlora : public MonoNimbleDLTBaseNet {
     float standard_fscale_ = 200;
     std::vector<float> mem_left_hand;
     std::vector<float> mem_right_hand;
-    
+
     double reset_mem_time = 0.05;  // s
     double last_left_time = 0;
     double last_right_time = 0;
-    
+
     bool is_left_ = false;
-    std::shared_ptr<base::PerspectiveCameraModel> virtual_camera_ = nullptr; 
+    std::shared_ptr<base::PerspectiveCameraModel> virtual_camera_ = nullptr;
     double input_timestamp_;
 
     int m_itensor_index_feat;

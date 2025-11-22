@@ -2,13 +2,12 @@
 
 // #include <Eigen/src/Core/Matrix.h>
 #include <absl/status/status.h>
+#include <aibase/source/base/log.h>
 #include <ceres/tiny_solver.h>
 #include <ceres/tiny_solver_autodiff_function.h>
 #include <fmt/format.h>
 
 #include <cstdlib>
-
-#include <aibase/source/base/log.h>
 
 namespace aisdk::algorithm {
 absl::StatusOr<Eigen::Matrix<float, 21, 3>> Keypoint3DSolver::SolveKeypoints(

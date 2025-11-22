@@ -2,13 +2,13 @@
 
 #include <absl/status/status.h>
 #include <absl/status/statusor.h>
+#include <aibase/source/base/log.h>
 
 #include "handtracking/source/common/math.h"
 #include "handtracking/source/func/elementwise_mul.h"
 #include "handtracking/source/func/permute.h"
 #include "handtracking/source/func/reducesum.h"
 #include "handtracking/source/func/softmax.h"
-#include <aibase/source/base/log.h>
 namespace aisdk::algorithm {
 
 /**

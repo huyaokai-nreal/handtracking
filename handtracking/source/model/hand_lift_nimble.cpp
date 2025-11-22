@@ -2,18 +2,18 @@
 
 #include <absl/status/status.h>
 #include <absl/status/statusor.h>
+#include <aibase/source/base/log.h>
+#include <aibase/source/base/types.h>
 #include <fmt/format.h>
 
 #include <cstring>
 #include <vector>
 
-#include "handtracking/source/func/netalgo_utils.h"
-#include "handtracking/source/func/pose_solver.h"
 #include "handtracking/source/common/NR_GlobalPredictorService.h"
 #include "handtracking/source/common/hand_define.h"
 #include "handtracking/source/func/hand_nimble.h"
-#include <aibase/source/base/log.h>
-#include <aibase/source/base/types.h>
+#include "handtracking/source/func/netalgo_utils.h"
+#include "handtracking/source/func/pose_solver.h"
 
 namespace aisdk::algorithm {
 

@@ -1,11 +1,11 @@
 #pragma once
 
+#include <aibase/source/base/coord_transform_service.h>
+#include <aibase/source/base/types.h>
+
 #include <Eigen/Dense>
 #include <opencv2/core/core.hpp>
 #include <vector>
-
-#include <aibase/source/base/coord_transform_service.h>
-#include <aibase/source/base/types.h>
 namespace aisdk::algorithm {
 
 /**
@@ -17,13 +17,13 @@ namespace aisdk::algorithm {
  *
  * 设计说明：使用强类型枚举(class)防止隐式类型转换，提高代码安全性和可读性。
  */
-enum class XrealCoordSystem { 
-    CV_LEFT_CAM, 
-    GL_LEFT_CAM, 
-    GL_HEAD, 
-    GL_RIGHT_CAM, 
-    CV_RIGHT_CAM, 
-    COORD_MAX_COUNT = 5   // enum大小限制，没有实际意义
+enum class XrealCoordSystem {
+    CV_LEFT_CAM,
+    GL_LEFT_CAM,
+    GL_HEAD,
+    GL_RIGHT_CAM,
+    CV_RIGHT_CAM,
+    COORD_MAX_COUNT = 5  // enum大小限制，没有实际意义
 };
 
 // 坐标系枚举类型
@@ -41,7 +41,7 @@ using TransformDataType = float;
  * 采用单例模式确保全局唯一实例，通过统一的接口管理多种类型的坐标系转换关系。
  */
 class GlobalCoordService {
-public:
+   public:
     // 禁止拷贝构造和赋值操作
     GlobalCoordService(const GlobalCoordService&) = delete;
     GlobalCoordService& operator=(const GlobalCoordService&) = delete;
@@ -62,7 +62,7 @@ public:
 
     /**
      * @brief 设置坐标系转换关系（使用旋转矩阵）
-     * 
+     *
      * @param from 源坐标系枚举值
      * @param to   目标坐标系枚举值
      * @param rotation 3x3旋转矩阵（变换关系的旋转分量）
@@ -76,7 +76,7 @@ public:
 
     /**
      * @brief 设置坐标系转换关系（使用四元数）
-     * 
+     *
      * @param from 源坐标系枚举值
      * @param to   目标坐标系枚举值
      * @param rotation 四元数表示的旋转（比矩阵更紧凑）
@@ -90,19 +90,19 @@ public:
 
     /**
      * @brief 转换单个点坐标
-     * 
+     *
      * @param from 源坐标系
      * @param to   目标坐标系
      * @param point_cv 输入点坐标（Vec3f_t类型）
      * @return Vec3f_t 转换后的点坐标
      */
     Vec3f_t transform(const CoordinateSystemEnum& from, const CoordinateSystemEnum& to, const Vec3f_t& point_cv) {
-        return  service.transform(from, to, point_cv);
+        return service.transform(from, to, point_cv);
     }
 
     /**
      * @brief 批量转换点集坐标
-     * 
+     *
      * @param from 源坐标系
      * @param to   目标坐标系
      * @param point_cv 输入点坐标集合
@@ -117,7 +117,7 @@ public:
         return res;
     }
 
-private:
+   private:
     /**
      * @brief 私有构造函数（单例模式要求）
      */

@@ -6,13 +6,14 @@
  */
 #include "NR_Predictor2d.h"
 
+#include <aibase/source/base/log.h>
+#include <aibase/source/base/types.h>
+
 #include <memory>
 #include <utility>
 #include <vector>
 
 #include "handtracking/source/common/NR_Seq_Manager.h"
-#include <aibase/source/base/log.h>
-#include <aibase/source/base/types.h>
 
 namespace aisdk::algorithm {
 

@@ -1,12 +1,13 @@
+#include <aibase/source/base/aibase_time.h>
+#include <aibase/source/base/log.h>
+#include <aibase/source/xengine/xgraph_service_utils.h>
+#include <aibase/source/xgraph/xgraph.h>
+
 #include <memory>
 
 #include "handtracking/source/common/NR_Seq_Manager.h"
 #include "handtracking/source/common/kpt2d_struct_internal.h"
 #include "handtracking/source/model/landmark_filter.h"
-#include <aibase/source/base/log.h>
-#include <aibase/source/base/aibase_time.h>
-#include <aibase/source/xgraph/xgraph.h>
-#include <aibase/source/xengine/xgraph_service_utils.h>
 
 namespace aisdk::algorithm {
 

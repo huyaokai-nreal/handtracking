@@ -1,10 +1,10 @@
 #include "NR_Seq_Manager.h"
 
-#include <memory>
-#include <numeric>
-
 #include <aibase/source/base/log.h>
 #include <aibase/source/base/types.h>
+
+#include <memory>
+#include <numeric>
 
 namespace aisdk::algorithm {
 

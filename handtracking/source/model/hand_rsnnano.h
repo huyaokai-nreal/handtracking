@@ -2,19 +2,20 @@
 
 #include <absl/status/status.h>
 #include <absl/status/statusor.h>
+
 #include <vector>
+
+#include "calculator_basenet.h"
 #include "handtracking/source/common/kpt2d_struct_internal.h"
 #include "handtracking/source/common/nrnet_define.h"
-#include "calculator_basenet.h"
 
 namespace aisdk::algorithm {
 
-
 class RSNNano : public HandLandmarkBaseNet {
    public:
-    RSNNano()=default;
+    RSNNano() = default;
     absl::Status Init(aisdk::xengine::NetAlgoConfig &algo, aisdk::xengine::ModelConfig &model,
-                                aisdk::xengine::SessionConfig &session);
+                      aisdk::xengine::SessionConfig &session);
     void PreProcess(const std::vector<Image> &net_input);
     void PostProcess(Kpt2dResult &result);
     absl::StatusOr<Kpt2dResult> Inference(const std::vector<Image> &input) override;

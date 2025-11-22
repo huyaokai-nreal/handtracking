@@ -1,20 +1,21 @@
 #ifndef _DATA_DEBUG_RECORD_H_
 #define _DATA_DEBUG_RECORD_H_
 
+#include <aibase/source/base/file.h>
+#include <aibase/source/base/profiling.h>
+
 #include <cstdint>
 #include <mutex>
 #include <string>
 
-#include "handtracking/source/common/det_struct_internal.h"
-#include "handtracking/source/common/headpose_struct_internal.h"
 #include "handtracking/source/common/data_record_struct_internal.h"
+#include "handtracking/source/common/det_struct_internal.h"
+#include "handtracking/source/common/hand_gesture_struct_internal.h"
+#include "handtracking/source/common/headpose_struct_internal.h"
 #include "handtracking/source/common/kpt2d_struct_internal.h"
 #include "handtracking/source/common/kpt3d_struct_internal.h"
-#include "handtracking/source/common/hand_gesture_struct_internal.h"
-#include "nr_perception_hand_tracking.h"
 #include "json/json.h"
-#include <aibase/source/base/profiling.h>
-#include <aibase/source/base/file.h>
+#include "nr_perception_hand_tracking.h"
 
 namespace aisdk::algorithm {
 
@@ -37,10 +38,12 @@ class DataDebugRecord {
     void DebugGlobalFilter(Recordcache* record, const aisdk::algorithm::HandsData& kpt3d_result, uint32_t step);
     void DebugGestureReg(Recordcache* record, const aisdk::algorithm::HandGestureInternal& gesture);
     void DebugWholeInference(Recordcache* record, RecordExport* record_export);
-    void DebugPredicted(const HandData& hands, uint64_t current_time_nanos, uint64_t xgraph_frame_timestamp, uint64_t predicted_time_nanos, uint64_t target_timestamp,
+    void DebugPredicted(const HandData& hands, uint64_t current_time_nanos, uint64_t xgraph_frame_timestamp,
+                        uint64_t predicted_time_nanos, uint64_t target_timestamp,
                         std::vector<Vec3f_t>& predicted_hand_points, uint32_t step, Json::Value& export_root,
                         uint64_t cur_equence_id, uint64_t predicted_equence_id);
     void MakeBusyPipelineNodeInfoToJsonString(std::string& json_string);
+
    private:
     // 动态录制判断：检查是否unity界面按钮的状态变化
     int CheckRealTimeDebugUnityButton(uint64_t timestamp);
@@ -58,7 +61,8 @@ class DataDebugRecord {
     void RsnOpToJsonString(Recordcache* record, const aisdk::algorithm::Kpt2dInternal& kpt2d_result);
     // void FilterToJsonString(NrNet::NetOpIoData& iodata, NrCore::PipelineNodeInfo& nodeinfo);
     void GestureRegToJsonString(Recordcache* record, const aisdk::algorithm::HandGestureInternal& gesture);
-    void PredictToJsonString(const HandData& hands, uint64_t current_time_nanos, uint64_t xgraph_frame_timestamp, uint64_t predicted_time_nanos, uint64_t target_timestamp,
+    void PredictToJsonString(const HandData& hands, uint64_t current_time_nanos, uint64_t xgraph_frame_timestamp,
+                             uint64_t predicted_time_nanos, uint64_t target_timestamp,
                              std::vector<Vec3f_t>& predicted_hand_points, uint32_t step, Json::Value& export_root,
                              uint64_t cur_equence_id, uint64_t predicted_equence_id);
     void liftToJsonString(Recordcache* record, const aisdk::algorithm::HandsData& kpt3d_result);

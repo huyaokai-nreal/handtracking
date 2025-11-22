@@ -1,7 +1,6 @@
 #include "hand_rotation_v2.h"
 
 #include <Eigen/src/Geometry/AngleAxis.h>
-
 #include <aibase/source/base/log.h>
 #include <aibase/source/base/types.h>
 

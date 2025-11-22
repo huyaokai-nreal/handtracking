@@ -1,11 +1,12 @@
 #pragma once
 
 #include <cstdint>
-#include "handtracking/source/common/nrnet_define.h"
-#include "handtracking/source/common/data_debug_record.h"
-#include "handtracking/source/func/hand_filters.h"
+
 #include "base_xgraph.h"
 #include "handtracking/interface/nr_perception_hand_tracking.h"
+#include "handtracking/source/common/data_debug_record.h"
+#include "handtracking/source/common/nrnet_define.h"
+#include "handtracking/source/func/hand_filters.h"
 
 namespace aisdk::task {
 
@@ -33,13 +34,14 @@ class HandTrackingXGraph : public BaseXGraph {
     virtual void GetResultAndCallback(std::shared_ptr<StreamCache> stream) override;
 
     // 根据时间戳，获取手势结果信息
-    aisdk::algorithm::Status GetResultByTimeStamp(std::shared_ptr<StreamCache> stream, uint64_t hmd_time_nano, HandData* out_hand_array, uint32_t* hand_num);
+    aisdk::algorithm::Status GetResultByTimeStamp(std::shared_ptr<StreamCache> stream, uint64_t hmd_time_nano,
+                                                  HandData* out_hand_array, uint32_t* hand_num);
 
-public:
+   public:
     HandTrackingXGraph();
 
     aisdk::algorithm::Status Init(aisdk::xengine::DlSymFuncs& funcs, aisdk::xengine::PipelineConfig& config,
-                                          CameraParams& camera) override;
+                                  CameraParams& camera) override;
     // 接口参数自定义
     algorithm::Status PushData(uint64_t timestamp, std::vector<algorithm::Image>& in_image, NRTransform headpose);
     algorithm::Status PopResult(uint64_t hmd_time_nanos, uint32_t* hand_num, HandData* out_hand_array);
@@ -47,7 +49,8 @@ public:
     void SetTrackFrameState(uint64_t timestamp, FrameState state);
 
     // 回调函数，返回结果
-    int (*ResultCallback)(uint64_t hmd_time_nano, std::shared_ptr<std::vector<HandData>> out_hand_array, uint32_t hand_num);
+    int (*ResultCallback)(uint64_t hmd_time_nano, std::shared_ptr<std::vector<HandData>> out_hand_array,
+                          uint32_t hand_num);
 };
 
 }  // namespace aisdk::task

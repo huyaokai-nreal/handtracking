@@ -8,8 +8,8 @@ namespace aisdk::algorithm {
 
 struct DetOutputInternal {
     // 内部使用, 长度为2包长度为1的DetectRect
-    std::vector<std::vector<DetectRect>> images_lhand_rects;            // 左手 左目，右目
-    std::vector<std::vector<DetectRect>> images_rhand_rects;            // 右手 左目，右目
+    std::vector<std::vector<DetectRect>> images_lhand_rects;  // 左手 左目，右目
+    std::vector<std::vector<DetectRect>> images_rhand_rects;  // 右手 左目，右目
 
     // 外部使用, 左右手x左右目 全部是单独的DetectRect
     DetectRect lhand_lcam_rect;

@@ -1,13 +1,13 @@
 #include <absl/status/status.h>
 #include <absl/status/statusor.h>
+#include <aibase/source/base/aibase_time.h>
+#include <aibase/source/base/log.h>
 
 #include <numeric>
 
+#include "hand_rtmtiny.h"
 #include "handtracking/source/common/math.h"
 #include "handtracking/source/func/softmax.h"
-#include <aibase/source/base/log.h>
-#include <aibase/source/base/aibase_time.h>
-#include "hand_rtmtiny.h"
 namespace aisdk::algorithm {
 
 /**

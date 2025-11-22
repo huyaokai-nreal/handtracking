@@ -1,12 +1,13 @@
 #include "perspective_crop.h"
 
+#include <aibase/source/base/camera_model.h>
+#include <aibase/source/base/types.h>
+
 #include <cmath>
 #include <memory>
 #include <vector>
 
 #include "handtracking/source/common/bbox.h"
-#include <aibase/source/base/camera_model.h>
-#include <aibase/source/base/types.h>
 
 namespace aisdk::algorithm {
 

@@ -6,13 +6,12 @@
  */
 #include "softmax.h"
 
+#include <aibase/source/base/log.h>
+#include <aibase/source/xengine/cv/xr_cv.h>
 #include <float.h>
 #include <math.h>
 
 #include <array>
-
-#include <aibase/source/base/log.h>
-#include <aibase/source/xengine/cv/xr_cv.h>
 
 void softmax_single_lane_inplace(float* input, float* output, int size) {
     float max = -FLT_MAX;

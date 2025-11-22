@@ -2,6 +2,10 @@
 
 #include <absl/strings/str_split.h>
 #include <absl/strings/string_view.h>
+#include <aibase/source/base/camera_model.h>
+#include <aibase/source/base/log.h>
+#include <aibase/source/base/set_cpu_affinity.h>
+#include <aibase/source/xgraph/xgraph.h>
 
 #include <cstddef>
 #include <cstdint>
@@ -11,10 +15,6 @@
 
 #include "handtracking/source/common/nrcore_define.h"
 #include "handtracking/source/common/nrnet_define.h"
-#include <aibase/source/base/camera_model.h>
-#include <aibase/source/base/log.h>
-#include <aibase/source/base/set_cpu_affinity.h>
-#include <aibase/source/xgraph/xgraph.h>
 #include "handtracking_calculators_register.h"
 
 #define MP_RETURN_IF_ERROR_WITH_LOG(expr)              \
