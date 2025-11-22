@@ -44,7 +44,7 @@ target_link_libraries(${TARGET_NAME}
 	common
 	model
 	func
-#	task
+	task
 	)
 
 # 附加的编译选项
@@ -76,7 +76,7 @@ add_subdirectory(calculator)
 add_subdirectory(common)
 add_subdirectory(model)
 add_subdirectory(func)
-#add_subdirectory(task)
+add_subdirectory(task)
 
 
 # ================================================================
