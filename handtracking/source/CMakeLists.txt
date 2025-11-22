@@ -43,7 +43,7 @@ target_link_libraries(${TARGET_NAME}
 #	calculator
 	common
 #	model
-#	func
+	func
 #	task
 	)
 
@@ -75,7 +75,7 @@ PROJECT_INSTALL(${TARGET_NAME} ${TARGETS_EXPORT_NAME})
 #add_subdirectory(calculator)
 add_subdirectory(common)
 #add_subdirectory(model)
-#add_subdirectory(func)
+add_subdirectory(func)
 #add_subdirectory(task)
 
 

@@ -1,6 +1,7 @@
 #include "nrcore_pipeline.h"
 
-#include "aisdk/algorithm/calculator/xgraph_service_utils.h"
+#include <aibase/source/xengine/xgraph_service_utils.h>
+
 #include "handtracking/source/common/NR_GlobalCoordService.h"
 
 namespace aisdk::task {
