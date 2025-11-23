@@ -28,14 +28,21 @@ target_compile_options(test_base
 	-Wno-error
 )
 
+# 添加预处理器宏定义 TEST_DATA_ROOT，指向 test_data 目录的绝对路径
+# ${CMAKE_CURRENT_SOURCE_DIR} 代表当前 CMakeLists.txt 所在目录
+add_definitions(-DTEST_DATA_ROOT="${CMAKE_CURRENT_SOURCE_DIR}/test_data/")
+
 # ================================================================
 # 测试用例构建层
 # ================================================================
-TEST_TARGET(test_example test_example.cc test_base)
+TEST_TARGET(test_example test_example.cpp test_base)
 
 
 # ================================================================
 # 子模块测试入口
 # ================================================================
-#add_subdirectory(base)
-#add_subdirectory(xengine)
+add_subdirectory(common)
+add_subdirectory(func)
+add_subdirectory(model)
+add_subdirectory(calculator)
+
