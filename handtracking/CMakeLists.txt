@@ -31,6 +31,9 @@ set( TARGET_BASE_NAME nr_hand_tracking )
 # 生成静态库和动态库
 ADD_PLUGIN_LIBRARIES(${TARGET_BASE_NAME} shared_library static_library common func model calculator task source)
 
+# 限制输出的手势库满足google 16kb对齐的要求
+target_link_options(${TARGET_BASE_NAME} PRIVATE "LINKER:-z,max-page-size=0x4000")
+
 # ================================================================
 # 平台环境配置层
 # ================================================================

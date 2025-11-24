@@ -14,6 +14,9 @@ project(handtracking                                  # 项目名
 set(CMAKE_CXX_STANDARD 17)                              # 强制C++17
 set(CMAKE_CXX_STANDARD_REQUIRED ON)                     # 编译器不支持C++17，cmake会终止并报错
 
+## 基础构建选项
+set(CMAKE_EXPORT_COMPILE_COMMANDS True)                 # 生成compile_command.json，供代码分析工具使用
+
 ## 全局路径配置
 set(EXTERNAL_PROJECT_DIR ${PROJECT_SOURCE_DIR}/external/project)
 
@@ -68,6 +71,51 @@ endif()
 # ================================================================
 # 项目功能选项层
 # ================================================================
+## 手势SDK构建模式选项
+# 构建标准业务的SDK
+option(BUILD_HANDTRACKING_STD_SDK "build lib for hand_tracking std sdk" ON)
+# 开启"Gina眼镜+手机的分段联合模式"，默认模式是全部业务都在手机上，注意这个和BUILD_HANDTRACKING_STD_SDK都要开启才有效
+option(ENABLE_SEGMENT_JOINT_INFERENCE_MODE "enable prior inference 'detect and key2d model' in glass" OFF)
+# 构建fptool工具业务的SDK，暂时未实现
+option(BUILD_HANDTRACKING_FPTOOL_SDK "build lib for detect fp_tool sdk" OFF)
+# 开启以OpenXR定义手势关键点的实现
+option(ENABLE_OPENXR_HANDJOINT_FORMAT "enable hand key_points in OpenXR format" ON)
+
+## 算法调试设置
+option(ENABLE_XGRAPH_PROFILER "enable mediapipe graph framework profiler."  OFF)
+# 开启单帧在图的推理下耗时统计
+option(ENABLE_ALGORITHM_GRAPH_STREAM_EVAL_TIME "enable algorithm mediapipe graph stream eval time."  OFF)
+# 开启单帧在单模型的推理下耗时统计
+option(ENABLE_ALGORITHM_CALCULATOR_PROCESS_EVAL_TIME "enable algorithm mediapipe calculator process eval time."  OFF)
+# 开启数据录制功能
+option(ENABLE_ALGORITHM_DATA_RECORD "enable algorithm data record/debug"  OFF)
+# 导出中间数据
+option(ENABLE_EXPORT_DATA_RECORD "enable export algorithm data record as json file"  OFF)
+# 开启M2P延时测试
+option(ENBALE_M2P_DELAYED_TIME_PROFILER "enable gesture M2P delayed time profiler" OFF)
+# 切换到离线测试模式下
+option(ENABLE_OFFLINE_TEST "enable offline test" OFF)
+
+## 算法调试选项
+if(ENABLE_ALGORITHM_DATA_RECORD)
+    # 启动数据录制的方式
+    # add_definitions(-DDATA_RECORD_METHOD="Gesture")
+    # add_definitions(-DDATA_RECORD_METHOD="UnityButton")
+    add_definitions(-DDATA_RECORD_METHOD="DebugConfig")
+endif()
+if(ENABLE_EXPORT_DATA_RECORD)
+    add_definitions(-DENABLE_EXPORT_DATA_RECORD)
+endif()
+if(ENBALE_M2P_DELAYED_TIME_PROFILER)
+    add_definitions(-DENBALE_M2P_DELAYED_TIME_PROFILER)
+endif()
+if(ENABLE_ALGORITHM_CALCULATOR_PROCESS_EVAL_TIME)
+    add_definitions(-DENABLE_ALGORITHM_CALCULATOR_PROCESS_EVAL_TIME)
+endif()
+if(ENABLE_XGRAPH_PROFILER)
+    add_definitions(-DENABLE_XGRAPH_PROFILER)
+endif()
+
 ## 辅助功能选项
 option(BUILD_TESTS "Build unit tests." ON)     # 构建tests目录（单元测试）
 option(BUILD_APPS "Build offline demos." ON)   # 构建app目录（离线demo）
