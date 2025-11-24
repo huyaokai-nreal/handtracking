@@ -56,6 +56,28 @@ add_subdirectory(source)
 
 
 # ================================================================
+# Artosyn 依赖最终链接层
+# ================================================================
+if(Xrlinux)
+    # 设置运行时库搜索路径（优先级：应用目录 > /lib > /usr/lib > 系统路径）
+    # RPATH 设置在这里，作用于最终的 nr_hand_tracking 目标
+    set(CMAKE_INSTALL_RPATH "$ORIGIN:$ORIGIN/../lib:/lib:/usr/lib")
+    set(CMAKE_BUILD_WITH_INSTALL_RPATH TRUE)
+    set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -Wl,--disable-new-dtags")
+    set(CMAKE_SKIP_RPATH FALSE)
+    set(CMAKE_SKIP_INSTALL_RPATH FALSE)
+    
+    # 从 library 子目录获取 Artosyn 依赖列表（该变量已在 library/CMakeLists.txt 中定义）
+    if(TARGET ${TARGET_BASE_NAME} AND DEFINED MONODEPTH_ARTOSYN_DEPENDENCIES)
+        message(STATUS "Linking explicit Artosyn dependencies to final target: ${TARGET_BASE_NAME}")
+        
+        # 将 Artosyn 库的完整路径显式链接到最终动态库目标
+        target_link_libraries(${TARGET_BASE_NAME} PUBLIC ${MONODEPTH_ARTOSYN_DEPENDENCIES})
+    endif()
+endif()
+
+
+# ================================================================
 # 结束指令执行层
 # ================================================================
 if(DEFINED DEFAULT_PIPELINE_TAR_PATH AND DEFINED DEFAULT_PIPELINE_TAR_KEY_PATH)

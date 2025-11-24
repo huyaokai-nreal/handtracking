@@ -28,7 +28,6 @@ target_link_libraries(${HANDTRACKING_SDK_DEMO_NAME} PUBLIC
     Eigen3::Eigen
     opencv::opencv
     aibase::aibase
-    nr_hand_tracking_static
 )
 
 
