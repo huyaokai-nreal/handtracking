@@ -33,6 +33,7 @@ obfuscate.log
 install/
 tmp
 handtracking/source/common/models.h
+thirdparty/MANO_IK-main/mano/models.h
 
 # Misc
 .idea/

@@ -50,6 +50,7 @@ target_link_libraries(${TARGET_NAME}
 # 附加的编译选项
 target_compile_options(${TARGET_NAME}
     PRIVATE
+    -DHANDTRACKING_SHARED_LIBS
 	-DGIT_VERSION="${GIT_CURRENT_BRANCH}:${GIT_LAST_COMMIT}"
     -Wno-error
 )

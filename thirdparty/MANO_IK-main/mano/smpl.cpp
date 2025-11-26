@@ -8,7 +8,7 @@
 // https://software.intel.com/sites/landingpage/IntrinsicsGuide/#techs=SSE2
 // #include <omp.h>
 #include "models.h"
-#include <aibase/source/xengine/util/incbin.h>
+#include <aibase/source/xengine/incbin.h>
 #include <aibase/source/xengine/util/aes.h>
 
 #if defined(__ANDROID__)

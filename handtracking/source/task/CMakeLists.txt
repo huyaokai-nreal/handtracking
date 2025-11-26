@@ -61,6 +61,7 @@ target_link_libraries(${TARGET_NAME}
     absl::time
     aibase::aibase
     calculator
+    mano
     xgraph_stream_handler_whole_archive
 )
 
