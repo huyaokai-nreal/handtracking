@@ -7,7 +7,6 @@
 #include <aibase/source/base/set_cpu_affinity.h>
 #include <aibase/source/xengine/nrcore_define.h>
 #include <aibase/source/xengine/nrnet_define.h>
-#include <aibase/source/xgraph/xgraph.h>
 
 #include <cstddef>
 #include <cstdint>
@@ -16,6 +15,7 @@
 #include <vector>
 
 #include "calculators_register.h"
+#include "handtracking/source/task/xgraph.h"
 
 #define MP_RETURN_IF_ERROR_WITH_LOG(expr)              \
     do {                                               \

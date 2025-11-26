@@ -1,3 +1,18 @@
+# ==================== 强制全链接接口库定义 ==================== 
+# 定义全链接模式接口库（解决符号未包含问题）
+add_library(xgraph_stream_handler_whole_archive INTERFACE)
+
+# 使用链接器参数强制包含整个库
+target_link_libraries(
+    xgraph_stream_handler_whole_archive
+    INTERFACE 
+    -Wl,--whole-archive     # 强制包含所有符号
+    xgraph::stream_handler 
+    -Wl,--no-whole-archive  # 恢复默认链接行为
+)
+# ================================================================
+
+
 # ================================================================
 # 目标初始化层
 # ================================================================
@@ -46,6 +61,7 @@ target_link_libraries(${TARGET_NAME}
     absl::time
     aibase::aibase
     calculator
+    xgraph_stream_handler_whole_archive
 )
 
 # 附加的编译选项

@@ -6,7 +6,6 @@
 #include <aibase/source/xengine/cv/xr_cv.h>
 #include <aibase/source/xengine/nrnet_define.h>
 #include <aibase/source/xengine/xgraph_service_utils.h>
-#include <aibase/source/xgraph/xgraph.h>
 #include <opencv2/core/hal/interface.h>
 
 #include <Eigen/Dense>
@@ -25,6 +24,7 @@
 #include "handtracking/source/model/calculator_basenet.h"
 #include "handtracking/source/model/hand_rtmtiny.h"
 #include "handtracking/source/model/hand_rtmtiny_artosyn.h"
+#include "handtracking/source/task/xgraph.h"
 
 namespace aisdk::algorithm {
 

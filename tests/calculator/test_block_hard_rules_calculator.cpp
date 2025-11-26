@@ -2,7 +2,7 @@
 #include <absl/status/status.h>
 #include "handtracking/source/common/kpt3d_struct_internal.h"
 #include <aibase/source/xengine/xgraph_service_utils.h>
-#include <aibase/source/xgraph/xgraph.h>
+#include "handtracking/source/task/xgraph.h"
 #include <mediapipe/framework/packet.h>
 #include <mediapipe/framework/timestamp.h>
 #include <map>

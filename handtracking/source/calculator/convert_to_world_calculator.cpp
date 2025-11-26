@@ -1,13 +1,13 @@
 #include <aibase/source/base/aibase_time.h>
 #include <aibase/source/base/log.h>
 #include <aibase/source/base/type.h>
-#include <aibase/source/xgraph/xgraph.h>
 
 #include <memory>
 
 #include "handtracking/source/common/NR_Transfer.h"
 #include "handtracking/source/common/headpose_struct_internal.h"
 #include "handtracking/source/common/kpt3d_struct_internal.h"
+#include "handtracking/source/task/xgraph.h"
 
 namespace aisdk::algorithm {
 

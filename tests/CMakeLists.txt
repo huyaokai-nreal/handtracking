@@ -19,6 +19,7 @@ target_link_libraries(test_base
 	INTERFACE
 	doctest::doctest
 	libyuv::libyuv
+    xgraph::xgraph
 	nr_hand_tracking_static
 	)
 

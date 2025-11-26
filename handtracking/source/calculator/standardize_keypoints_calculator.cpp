@@ -1,7 +1,6 @@
 #include <aibase/source/base/aibase_time.h>
 #include <aibase/source/base/log.h>
 #include <aibase/source/xengine/nrcore_define.h>
-#include <aibase/source/xgraph/xgraph.h>
 
 #include "handtracking/source/common/NR_GlobalPredictorService.h"
 #include "handtracking/source/common/hand_gesture_struct_internal.h"
@@ -9,6 +8,7 @@
 #include "handtracking/source/func/hand_rotation.h"
 #include "handtracking/source/func/hand_rotation_v2.h"
 #include "handtracking/source/func/netalgo_utils.h"
+#include "handtracking/source/task/xgraph.h"
 #include "thirdparty/MANO_IK-main/mano/AIK.h"
 
 namespace aisdk::algorithm {

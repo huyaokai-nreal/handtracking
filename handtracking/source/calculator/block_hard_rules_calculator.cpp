@@ -1,13 +1,13 @@
 #include <aibase/source/base/aibase_time.h>
 #include <aibase/source/base/log.h>
 #include <aibase/source/base/type.h>
-#include <aibase/source/xgraph/xgraph.h>
 
 #include <memory>
 
 #include "block_hard_rules_calculator.pb.h"
 #include "handtracking/source/common/NR_GlobalPredictorService.h"
 #include "handtracking/source/common/kpt3d_struct_internal.h"
+#include "handtracking/source/task/xgraph.h"
 
 constexpr int root_index = 0;
 

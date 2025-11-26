@@ -2,7 +2,6 @@
 #include <aibase/source/base/camera_model.h>
 #include <aibase/source/base/log.h>
 #include <aibase/source/xengine/xgraph_service_utils.h>
-#include <aibase/source/xgraph/xgraph.h>
 #include <fmt/format.h>
 
 #include <cstdint>
@@ -20,6 +19,7 @@
 #include "handtracking/source/common/metrics.h"
 #include "handtracking/source/model/hand_detect.h"
 #include "handtracking/source/model/hand_detect_artosyn.h"
+#include "handtracking/source/task/xgraph.h"
 
 // TODO: update codes in batch=1 branch
 namespace aisdk::algorithm {

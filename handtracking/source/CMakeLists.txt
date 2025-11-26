@@ -118,6 +118,7 @@ PROJECT_INSTALL(${TARGET_NAME} ${TARGETS_EXPORT_NAME})
 add_subdirectory(common)
 add_subdirectory(func)
 add_subdirectory(model)
+add_subdirectory(xgraph)
 add_subdirectory(calculator)
 add_subdirectory(task)
 

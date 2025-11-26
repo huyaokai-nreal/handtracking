@@ -55,8 +55,7 @@ target_link_libraries(${TARGET_NAME}
     PUBLIC
     interface
     framework::framework
-    protobuf::libprotobuf   # 链接 Protobuf 运行时库
-    xgraph::xgraph          # 链接 XGraph 图计算框架
+    protobuf::libprotobuf
     aibase::aibase
     model
 )

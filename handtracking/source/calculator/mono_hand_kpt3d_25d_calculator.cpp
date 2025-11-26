@@ -4,7 +4,6 @@
 #include <aibase/source/base/log.h>
 #include <aibase/source/base/type.h>
 #include <aibase/source/xengine/nrcore_define.h>
-#include <aibase/source/xgraph/xgraph.h>
 
 #include <memory>
 #include <opencv2/core/matx.hpp>
@@ -19,6 +18,7 @@
 #include "handtracking/source/common/metrics.h"
 #include "handtracking/source/func/keypoint3d_solver.h"
 #include "handtracking/source/func/netalgo_utils.h"
+#include "handtracking/source/task/xgraph.h"
 namespace aisdk::algorithm {
 class MonoHandKpt3D25DCalculator : public xgraph::CalculatorBase {
    private:

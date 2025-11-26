@@ -5,7 +5,6 @@
 #include <aibase/source/base/type.h>
 #include <aibase/source/xengine/nrcore_define.h>
 #include <aibase/source/xengine/nrnet_define.h>
-#include <aibase/source/xgraph/xgraph.h>
 #include <fmt/core.h>
 
 #include <cstdint>
@@ -17,6 +16,7 @@
 #include "handtracking/source/common/hand_define.h"
 #include "handtracking/source/common/headpose_struct_internal.h"
 #include "handtracking/source/common/kpt3d_struct_internal.h"
+#include "handtracking/source/task/xgraph.h"
 
 namespace aisdk::task {
 // #define JOINTS_COUNT 25

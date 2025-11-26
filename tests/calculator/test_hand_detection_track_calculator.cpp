@@ -6,7 +6,7 @@
 #include <aibase/source/xengine/xgraph_service_utils.h>
 #include <aibase/source/xengine//nrnet_define.h>
 #include "handtracking/source/task/base_xgraph.h"
-#include <aibase/source/xgraph/xgraph.h>
+#include "handtracking/source/task/xgraph.h"
 #include <aibase/source/base/camera_model.h>
 #include <mediapipe/framework/packet.h>
 #include <mediapipe/framework/timestamp.h>
