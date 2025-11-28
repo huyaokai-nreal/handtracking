@@ -2,5 +2,5 @@
 # 子模块构建层
 # ================================================================
 if(CMAKE_SYSTEM_NAME MATCHES "Linux")
-    add_subdirectory(reporter)
+    add_subdirectory(xgraph_reporter)
 endif()
