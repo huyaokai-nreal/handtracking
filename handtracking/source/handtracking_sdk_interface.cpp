@@ -19,6 +19,7 @@
 #endif
 
 // sort from a-z
+#include <aibase/source/base/aibase_git_common.h>
 #include <aibase/source/base/dlutil.h>
 #include <aibase/source/base/file.h>
 #include <aibase/source/base/log.h>
@@ -1701,7 +1702,9 @@ extern "C" void NRPluginCreate(NRPluginHandle handle, NRInterfaces* interfaces) 
 #endif
     AISDK_LOG_WARN("HandTracking: NRPluginCreate");
     const std::string git_version = GIT_VERSION;
+    const std::string aibase_git_version = aisdk::base::GetAibaseGitVersion();
     AISDK_LOG_WARN("HandTracking: git_version={:s}", git_version.c_str());
+    AISDK_LOG_WARN("MonoDepth: git_version_aibase=={:s}", aibase_git_version.c_str())
 
 #if !defined(_WIN32)
     Dl_info dl_info;

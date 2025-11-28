@@ -24,8 +24,6 @@ set(EXTERNAL_PROJECT_DIR ${PROJECT_SOURCE_DIR}/external/project)
 list( APPEND CMAKE_MODULE_PATH "${EXTERNAL_PROJECT_DIR}/cmake" )   # 这个是继承的项目的cmake路径
 list( APPEND CMAKE_MODULE_PATH "${PROJECT_SOURCE_DIR}/cmake")      # 这个是自己建立的cmake路径，我们的clang这些就放在这里面
 
-# 相关变量设置
-set( PROJECT_NAME_LOWERCASE handtracking)
 
 # ================================================================
 # 源代码管理层
@@ -198,17 +196,48 @@ set_property(TARGET framework::framework
 ## 版本文件生成
 configure_file(
   ${CMAKE_SOURCE_DIR}/cmake/version.h.in
-  ${PROJECT_NAME_LOWERCASE}/interface/version.h
+  ${PROJECT_NAME}/interface/version.h
   @ONLY
 )
 
 ## 安装生成的版本文件到${CMAKE_INSTALL_INCLUDEDIR}
 install(
   FILES
-  ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME_LOWERCASE}/interface/version.h
+  ${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}/interface/version.h
   DESTINATION
   ${CMAKE_INSTALL_INCLUDEDIR}
 )
+
+## 查询当前分支 和 commit ID
+# 获取 git 分支名
+execute_process(
+    COMMAND git rev-parse --abbrev-ref HEAD 
+    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+    OUTPUT_VARIABLE GIT_CURRENT_BRANCH 
+    OUTPUT_STRIP_TRAILING_WHITESPACE
+    ERROR_QUIET
+)
+
+# 获取 git 最后一次提交的 hash（完整版本）
+execute_process(
+    COMMAND git log -1 --format=%H 
+    WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
+    OUTPUT_VARIABLE GIT_LAST_COMMIT 
+    OUTPUT_STRIP_TRAILING_WHITESPACE
+    ERROR_QUIET
+)
+
+# 如果获取失败，设置默认值
+if(NOT GIT_CURRENT_BRANCH)
+    set(GIT_CURRENT_BRANCH "unknown")
+endif()
+
+if(NOT GIT_LAST_COMMIT)
+    set(GIT_LAST_COMMIT "unknown")
+endif()
+
+message("Current Branch: ${GIT_CURRENT_BRANCH}")
+message("Last Commit: ${GIT_LAST_COMMIT}")
 
 ## 模型打包配置
 if(Xrlinux)       # xrlinux环境下的配置选择

@@ -48,6 +48,7 @@ target_link_libraries(${TARGET_NAME}
 	)
 
 # 附加的编译选项
+# GIT_CURRENT_BRANCH 和 GIT_LAST_COMMIT 由主 CMakeLists.txt 定义
 target_compile_options(${TARGET_NAME}
     PRIVATE
     -DHANDTRACKING_SHARED_LIBS
