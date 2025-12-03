@@ -109,7 +109,7 @@ private:
     void *m_plugin_fd = nullptr;
     _NRPluginCreate m_plugin_create = nullptr;
     _NRPluginUnload m_plugin_unload = nullptr;
-    _NRPluginSetProfilingOption m_plugin_setprofiling = nullptr;
-    _NRPluginGetProfilingInfo m_plugin_getprofiling = nullptr;
+    //_NRPluginSetProfilingOption m_plugin_setprofiling = nullptr;
+    //_NRPluginGetProfilingInfo m_plugin_getprofiling = nullptr;
     bool m_sdk_started = false;
 };

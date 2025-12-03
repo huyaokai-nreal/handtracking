@@ -775,17 +775,17 @@ int HandTrackingSdk::StartSdk(std::map<std::string, std::string> &config_params)
         return -1;
     }
 
-    m_plugin_setprofiling = (_NRPluginSetProfilingOption)dlsym(m_plugin_fd, "NRPluginSetProfilingOption");
-    if (m_plugin_setprofiling == nullptr) {
-        std::cout << "dlsym NRPluginSetProfilingOption " << std::string(dlerror()) << std::endl;
-        return -1;
-    }
+    // m_plugin_setprofiling = (_NRPluginSetProfilingOption)dlsym(m_plugin_fd, "NRPluginSetProfilingOption");
+    // if (m_plugin_setprofiling == nullptr) {
+    //     std::cout << "dlsym NRPluginSetProfilingOption " << std::string(dlerror()) << std::endl;
+    //     return -1;
+    // }
 
-    m_plugin_getprofiling = (_NRPluginGetProfilingInfo)dlsym(m_plugin_fd, "NRPluginGetProfilingInfo");
-    if (m_plugin_getprofiling == nullptr) {
-        std::cout << "dlsym NRPluginGetProfilingInfo " << std::string(dlerror()) << std::endl;
-        return -1;
-    }
+    // m_plugin_getprofiling = (_NRPluginGetProfilingInfo)dlsym(m_plugin_fd, "NRPluginGetProfilingInfo");
+    // if (m_plugin_getprofiling == nullptr) {
+    //     std::cout << "dlsym NRPluginGetProfilingInfo " << std::string(dlerror()) << std::endl;
+    //     return -1;
+    // }
 
     // memset(&m_profiling_option, 0, sizeof(ProfilingOption));
     m_profiling_option.struct_bytes = 0;
@@ -806,9 +806,9 @@ int HandTrackingSdk::StartSdk(std::map<std::string, std::string> &config_params)
     std::cout << "create handle" << std::endl;
     NRPluginHandle handle = 256;
     m_plugin_create(handle, &g_user_interface);
-    if (m_plugin_setprofiling) {
-        m_plugin_setprofiling(PROFILING_FLAG, &m_profiling_option);
-    }
+    // if (m_plugin_setprofiling) {
+    //     m_plugin_setprofiling(PROFILING_FLAG, &m_profiling_option);
+    // }
 
     std::cout << "init handle" << std::endl;
     NRPluginResult ret = g_lifecycle_provider.Initialize(handle);
