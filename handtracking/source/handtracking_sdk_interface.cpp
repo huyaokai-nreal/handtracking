@@ -24,6 +24,7 @@
 #include <aibase/source/base/file.h>
 #include <aibase/source/base/log.h>
 #include <aibase/source/base/profiling.h>
+#include <aibase/source/xengine/models_load.h>
 #include <aibase/source/xengine/nrnet_define.h>
 
 #include <aibase/interface/common/nr_plugin_types_ext.inl>
@@ -31,6 +32,7 @@
 #include "framework/util/android_globals.h"
 #include "framework/util/fileutil.h"
 #include "framework/util/os_time.h"
+#include "handtracking/source/common/model_resource.h"
 #include "handtracking/source/task/hand_tracking_xgraph.h"
 #include "handtracking/source/task/next_host_xgraph.h"
 #include "handtracking/source/task/prior_glass_xgraph.h"
@@ -1166,6 +1168,9 @@ bool Plugin::Init(NRPluginHandle handle, NRInterfaces* interfaces) {
         return false;
     }
 
+    // 注册获取incbin回调函数
+    registerGetIncbinCallback(get_incbin);
+
     unsigned long long hmd_interface_size = sizeof(NRHMDInterface);
     unsigned long long generic_interface_size = sizeof(NRGenericInterface);
     m_hmd.m_interface = interfaces->Get<NRHMDInterface>(&hmd_interface_size);
@@ -1700,6 +1705,7 @@ extern "C" void NR_INTERFACE_EXPORT NR_INTERFACE_API NRPluginCreate(NRPluginHand
 #else
 extern "C" void NRPluginCreate(NRPluginHandle handle, NRInterfaces* interfaces) {
 #endif
+    aisdk::base::Logger::GetInstance()->SetSection("HANDTRACKING");
     AISDK_LOG_WARN("HandTracking: NRPluginCreate");
     const std::string git_version = GIT_VERSION;
     const std::string aibase_git_version = aisdk::base::GetAibaseGitVersion();
