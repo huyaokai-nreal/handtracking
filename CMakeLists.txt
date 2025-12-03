@@ -94,26 +94,6 @@ option(ENBALE_M2P_DELAYED_TIME_PROFILER "enable gesture M2P delayed time profile
 # 切换到离线测试模式下
 option(ENABLE_OFFLINE_TEST "enable offline test" OFF)
 
-## 算法调试选项
-if(ENABLE_ALGORITHM_DATA_RECORD)
-    # 启动数据录制的方式
-    # add_definitions(-DDATA_RECORD_METHOD="Gesture")
-    # add_definitions(-DDATA_RECORD_METHOD="UnityButton")
-    add_definitions(-DDATA_RECORD_METHOD="DebugConfig")
-endif()
-if(ENABLE_EXPORT_DATA_RECORD)
-    add_definitions(-DENABLE_EXPORT_DATA_RECORD)
-endif()
-if(ENBALE_M2P_DELAYED_TIME_PROFILER)
-    add_definitions(-DENBALE_M2P_DELAYED_TIME_PROFILER)
-endif()
-if(ENABLE_ALGORITHM_CALCULATOR_PROCESS_EVAL_TIME)
-    add_definitions(-DENABLE_ALGORITHM_CALCULATOR_PROCESS_EVAL_TIME)
-endif()
-if(ENABLE_XGRAPH_PROFILER)
-    add_definitions(-DENABLE_XGRAPH_PROFILER)
-endif()
-
 ## 辅助功能选项
 option(BUILD_TESTS "Build unit tests." ON)     # 构建tests目录（单元测试）
 option(BUILD_APPS "Build offline demos." ON)   # 构建app目录（离线demo）
@@ -141,6 +121,73 @@ elseif(Xrlinux)
 elseif(CMAKE_SYSTEM_NAME STREQUAL "Windows")
     # window平台选项；启动tensorrt推理引擎
     option(ENABLE_XENGINE_TENSORRT_NN "enable tensorrt nn."  ON)
+endif()
+
+## 算法调试选项
+if(ENABLE_ALGORITHM_DATA_RECORD)
+    # 启动数据录制的方式
+    # add_definitions(-DDATA_RECORD_METHOD="Gesture")
+    # add_definitions(-DDATA_RECORD_METHOD="UnityButton")
+    add_definitions(-DDATA_RECORD_METHOD="DebugConfig")
+endif()
+
+if(ENABLE_EXPORT_DATA_RECORD)
+    add_definitions(-DENABLE_EXPORT_DATA_RECORD)
+endif()
+
+if(ENBALE_M2P_DELAYED_TIME_PROFILER)
+    add_definitions(-DENBALE_M2P_DELAYED_TIME_PROFILER)
+endif()
+
+if(ENABLE_ALGORITHM_CALCULATOR_PROCESS_EVAL_TIME)
+    add_definitions(-DENABLE_ALGORITHM_CALCULATOR_PROCESS_EVAL_TIME)
+endif()
+
+if(ENABLE_XGRAPH_PROFILER)
+    add_definitions(-DENABLE_XGRAPH_PROFILER)
+endif()
+
+if(ENABLE_XENGINE_SNPE_NN)
+    add_definitions(-DHAVE_HAL_SNPE)
+
+    if(SNPE_VERSION STREQUAL "snpe-1.55.0")
+        add_definitions(-DSNPE_VERSION=1550)
+    endif()
+    if(SNPE_VERSION STREQUAL "snpe-1.61.0")
+        add_definitions(-DSNPE_VERSION=1610)
+    endif()
+    if(SNPE_VERSION STREQUAL "snpe-1.66.0")
+        add_definitions(-DSNPE_VERSION=1660)
+    endif()
+    if(SNPE_VERSION STREQUAL "snpe-2.17.0")
+        add_definitions(-DSNPE_VERSION=2170)
+    endif()
+    if(SNPE_VERSION STREQUAL "snpe-2.36.0")
+        add_definitions(-DSNPE_VERSION=2360)
+    endif()
+endif()
+
+if(ENABLE_XENGINE_SHARED_LIB)
+    add_definitions(-DXENGINE_SHARED_LIB)
+    add_definitions(-DXENGINE_LIB_NAME="nr_hand_algo")
+else()
+    add_definitions(-DXENGINE_STATIC_LIB)
+endif()
+
+if(ENABLE_ALGORITHM_DATA_RECORD)
+    add_definitions(-DENABLE_ALGORITHM_DATA_RECORD)
+endif()
+
+if(Xrlinux AND ENABLE_SEGMENT_JOINT_INFERENCE_MODE)
+    add_definitions(-DENABLE_SEGMENT_JOINT_INFERENCE_MODE)
+    add_definitions(-DPRIOR_GLASS_INFERENCE)
+elseif(ENABLE_SEGMENT_JOINT_INFERENCE_MODE)
+    add_definitions(-DENABLE_SEGMENT_JOINT_INFERENCE_MODE)
+    add_definitions(-DNEXT_HOST_INFERENCE)
+endif()
+
+if(ENABLE_OPENXR_HANDJOINT_FORMAT) 
+    add_definitions(-DENABLE_OPENXR_HANDJOINT_FORMAT)
 endif()
 
 

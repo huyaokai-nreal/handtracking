@@ -56,49 +56,6 @@ target_compile_options(${TARGET_NAME}
     -Wno-error
 )
 
-# 条件编译逻辑
-if(ENABLE_XENGINE_SNPE_NN)
-    target_compile_options(${TARGET_NAME} PRIVATE -DHAVE_HAL_SNPE)
-
-    if(SNPE_VERSION STREQUAL "snpe-1.55.0")
-        target_compile_options(${TARGET_NAME} PRIVATE -DSNPE_VERSION=1550)
-    endif()
-    if(SNPE_VERSION STREQUAL "snpe-1.61.0")
-        target_compile_options(${TARGET_NAME} PRIVATE -DSNPE_VERSION=1610)
-    endif()
-    if(SNPE_VERSION STREQUAL "snpe-1.66.0")
-        target_compile_options(${TARGET_NAME} PRIVATE -DSNPE_VERSION=1660)
-    endif()
-    if(SNPE_VERSION STREQUAL "snpe-2.17.0")
-        target_compile_options(${TARGET_NAME} PRIVATE -DSNPE_VERSION=2170)
-    endif()
-    if(SNPE_VERSION STREQUAL "snpe-2.36.0")
-        target_compile_options(${TARGET_NAME} PRIVATE -DSNPE_VERSION=2360)
-    endif()
-endif()
-
-if(ENABLE_XENGINE_SHARED_LIB)
-    target_compile_options(${TARGET_NAME} PRIVATE -DXENGINE_SHARED_LIB -DXENGINE_LIB_NAME="nr_hand_algo")
-else()
-    target_compile_options(${TARGET_NAME} PRIVATE -DXENGINE_STATIC_LIB)
-endif()
-
-if(ENABLE_ALGORITHM_DATA_RECORD)
-    target_compile_options(${TARGET_NAME} PRIVATE -DENABLE_ALGORITHM_DATA_RECORD)
-endif()
-
-if(Xrlinux AND ENABLE_SEGMENT_JOINT_INFERENCE_MODE)
-    target_compile_options(${TARGET_NAME} PRIVATE -DENABLE_SEGMENT_JOINT_INFERENCE_MODE)
-    target_compile_options(${TARGET_NAME} PRIVATE -DPRIOR_GLASS_INFERENCE)
-elseif(ENABLE_SEGMENT_JOINT_INFERENCE_MODE)
-    target_compile_options(${TARGET_NAME} PRIVATE -DENABLE_SEGMENT_JOINT_INFERENCE_MODE)
-    target_compile_options(${TARGET_NAME} PRIVATE -DNEXT_HOST_INFERENCE)
-endif()
-
-if(ENABLE_OPENXR_HANDJOINT_FORMAT) 
-    target_compile_options(${TARGET_NAME} PRIVATE -DENABLE_OPENXR_HANDJOINT_FORMAT)
-endif()
-
 
 # ================================================================
 # 安装层
