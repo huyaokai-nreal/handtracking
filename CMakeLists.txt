@@ -64,8 +64,6 @@ endif()
 option(BUILD_HANDTRACKING_STD_SDK "build lib for hand_tracking std sdk" ON)
 # 开启"Gina眼镜+手机的分段联合模式"，默认模式是全部业务都在手机上，注意这个和BUILD_HANDTRACKING_STD_SDK都要开启才有效
 option(ENABLE_SEGMENT_JOINT_INFERENCE_MODE "enable prior inference 'detect and key2d model' in glass" OFF)
-# 构建fptool工具业务的SDK，暂时未实现
-option(BUILD_HANDTRACKING_FPTOOL_SDK "build lib for detect fp_tool sdk" OFF)
 # 开启以OpenXR定义手势关键点的实现
 option(ENABLE_OPENXR_HANDJOINT_FORMAT "enable hand key_points in OpenXR format" ON)
 
