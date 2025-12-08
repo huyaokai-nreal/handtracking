@@ -157,13 +157,6 @@ if(ENABLE_XENGINE_SNPE_NN)
     endif()
 endif()
 
-if(ENABLE_XENGINE_SHARED_LIB)
-    add_definitions(-DXENGINE_SHARED_LIB)
-    add_definitions(-DXENGINE_LIB_NAME="nr_hand_algo")
-else()
-    add_definitions(-DXENGINE_STATIC_LIB)
-endif()
-
 if(ENABLE_ALGORITHM_DATA_RECORD)
     add_definitions(-DENABLE_ALGORITHM_DATA_RECORD)
 endif()

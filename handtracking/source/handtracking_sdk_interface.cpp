@@ -35,11 +35,6 @@
 #include "handtracking/source/common/model_resource.h"
 #include "handtracking/source/task/hand_tracking_xgraph.h"
 
-#if defined(XENGINE_SHARED_LIB) && defined(FORCE_USE_PUSH)
-// 生产so库，手动强制推so库
-#define USE_EXTRA_PUSH_LIB
-#endif
-
 // trace log打印，增加记录aisdk模块向外部输出的手势数据（和外部对接排查问题经常使用）。一般状态下置为0。
 #define ENABLE_LOG_RECORD_OUTPUT_HAND_INFO 0
 
@@ -62,10 +57,6 @@ std::string apk_copydir = "./handTracking/";
 std::string dlopen_with_classloader_dir = "";
 const std::string default_libdir = "./handTracking/";
 const std::string xrlinux_record_dir = "/usrdata/";
-
-#if defined(XENGINE_SHARED_LIB)
-const std::string netalgo_so_name = XENGINE_LIB_NAME;
-#endif
 
 std::shared_mutex m_mutex_processdata;  //控制处理图片逻辑和Plugin::Stop逻辑整体的调用时序
 
@@ -612,28 +603,6 @@ bool HandTracking::GetApkStorePath() {
         }
         mSharedLibCopyDir = jni_env->GetStringUTFChars(jstring(j_path), 0);
 
-#if defined(USE_EXTRA_PUSH_LIB)
-        AISDK_LOG_TRACE("HandTracking: netalgo_so_name={:s}", netalgo_so_name.c_str());
-        // 推库调试模式下，需要移动库
-        if (never_dlopen_so) {
-            // 2023.02.22 notes:
-            // 问题现象：在apk中，先stop/后start handTracking接口（其实是Plugin::Initialize/Plugin::Release），会崩溃。
-            // 崩溃在第2次dlopen "libnreal_hand_test.so" 后 GetPlatformStatus 接口异常，不能调用
-            // 找到的原因：第2次copyFile动作引起，怀疑破坏了系统什么东西，或者so中的静态全局符号的初始化等。
-            // 规避办法：libnreal_hand_test.so 在dlopen正常后，不要再次执行copyFile动作。
-            // copyFile只能在apk首次启动中，从来没有dlopen 算法库的情况下执行
-
-            std::string old_so = mSharedLibCopyDir + "/" + netalgo_so_name;
-            if (aisdk::base::IsFileExist(old_so.c_str())) {
-                int bbb = unlink(old_so.c_str());
-                AISDK_LOG_TRACE("GetApkStorePath unlink_old_so=%s bbb=%d", old_so.c_str(), bbb);
-            }
-
-            aisdk::base::copyFile(apk_copydir + netalgo_so_name, mSharedLibCopyDir + "/" + netalgo_so_name);
-            never_dlopen_so = false;
-        }
-#endif
-
         // 指定获取相机参数的方式类型，其他分支由debug接口设置
         Plugin::GetInstance().m_hmd.m_generate_method = 1;
 
@@ -691,45 +660,12 @@ bool HandTracking::GetApkStorePath() {
     AISDK_LOG_WARN("HandTracking: GetApkStorePath apk_copydir={:s}", apk_copydir.c_str());
     SetAdspLibraryPath(mNativeLibDir, dlopen_with_classloader_dir);
 
-#if defined(XENGINE_SHARED_LIB)
-    // 动态加载so，并获取核心接口
-    bool ret = false;
-
-#if defined(FORCE_USE_PUSH)
-    // 开启推库情况下，优先此逻辑
-    AISDK_LOG_TRACE("HandTracking: LoadDlsym from ext shared lib copy dir {:s}",
-                    mSharedLibCopyDir + "/" + netalgo_so_name);
-    if (false == ret && mSharedLibCopyDir.size()) {
-        ret = LoadDlsym(mSharedLibCopyDir + "/" + netalgo_so_name);
-    }
-#endif
-
-    // 若不推库的情况下，走native路径
-    if (false == ret) {
-        // case1：apk后台，尝试读取mNativeLibDir路径下
-        // case2：终端调试，尝试读取LD_LIBRARY_PATH环境变量路径下
-        AISDK_LOG_TRACE("HandTracking: LoadDlsym from default or classloader {:s}", netalgo_so_name);
-        ret = LoadDlsym(dlopen_with_classloader_dir + netalgo_so_name);
-    }
-
-    if (false == ret) {
-        // 尝试读取默认路径
-        AISDK_LOG_TRACE("HandTracking: dlopen default libdir");
-        bool ret1 = LoadDlsym(default_libdir + "/" + netalgo_so_name);
-        if (false == ret1) {
-            return false;
-        }
-    }
-#endif
-
-#if defined(XENGINE_STATIC_LIB)
     m_funcs = *aisdk::xengine::GetXengineCapiStaticSymbol();
     if (!(m_funcs.m_getplatform && m_funcs.m_createnetalgo && m_funcs.m_destorynetalgo && m_funcs.m_createanalysistar &&
           m_funcs.m_destoryanalysistar && m_funcs.m_syncdebugprofiling && m_funcs.m_gethalbackend)) {
         AISDK_LOG_ERROR("HandTracking: GetXengineCapiStaticSymbol error!");
         return false;
     }
-#endif
 
     return true;
 }
@@ -1542,9 +1478,6 @@ NRPluginResult Plugin::Release(NRPluginHandle handle) {
     }
 
     ins.ReleasePipeline();
-#if defined(XENGINE_SHARED_LIB)
-    ins.m_handtracking.UnLoadDlsym(false);
-#endif
     ins.m_picbuf = nullptr;
     ins.m_tmppicbuf = nullptr;
     AISDK_LOG_WARN("HandTracking: Released");
