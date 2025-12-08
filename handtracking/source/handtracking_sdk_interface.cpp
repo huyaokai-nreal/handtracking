@@ -34,8 +34,6 @@
 #include "framework/util/os_time.h"
 #include "handtracking/source/common/model_resource.h"
 #include "handtracking/source/task/hand_tracking_xgraph.h"
-#include "handtracking/source/task/next_host_xgraph.h"
-#include "handtracking/source/task/prior_glass_xgraph.h"
 
 #if defined(XENGINE_SHARED_LIB) && defined(FORCE_USE_PUSH)
 // 生产so库，手动强制推so库
@@ -295,12 +293,6 @@ NRPluginResult HandTracking::GetHandData(NRPluginHandle handle, uint64_t hmd_tim
         if (impl) {
             status = impl->PopResult(hmd_time_nanos, out_hand_num, out_hand_array);
         }
-    } else if ("handtracking_segment_next_host" == ins.pipeline_work_scene) {
-        std::shared_ptr<task::HandTrackingNextHostXGraph> impl =
-            std::dynamic_pointer_cast<task::HandTrackingNextHostXGraph>(pipeline.Impl());
-        if (impl) {
-            status = impl->PopResult(hmd_time_nanos, out_hand_num, out_hand_array);
-        }
     } else {
         AISDK_LOG_ERROR("ins.pipeline_work_scene is {}", ins.pipeline_work_scene);
         // do nothing
@@ -344,32 +336,6 @@ NRPluginResult HandTracking::GetHandData(NRPluginHandle handle, uint64_t hmd_tim
     *out_hand_num = 0;
     AISDK_LOG_TRACE("HandTracking: pop result failed!");
     return NR_PLUGIN_RESULT_FAILURE;
-}
-
-/// @brief 发送预测的数据信息
-void HandTracking::SendGlassPredictionData() {
-    //进行状态校验，必须是init成功之后的状态，才可以进行
-    auto& ins = Plugin::GetInstance();
-    if (!ins.isInit()) {
-        AISDK_LOG_WARN("HandTracking: SendGlassPredictionData failed. not Inited.");
-        return;
-    }
-
-    auto& pipeline = ins.GetPipeline();
-    aisdk::algorithm::Status status;
-    if (ins.pipeline_work_scene == "handtracking_segment_prior_glass") {
-        std::shared_ptr<task::HandTrackingPriorGlassXGraph> impl =
-            std::dynamic_pointer_cast<task::HandTrackingPriorGlassXGraph>(pipeline.Impl());
-
-        GlassHandPredictionData out_hand;
-        while (ins.exec_exit) {
-            status = impl->PopResult(&out_hand);
-            if (status == aisdk::algorithm::Status::SUCCESS) {
-                ins.m_message.m_interface->SendDeviceMessage(ins.GetHandle(), &out_hand,
-                                                             sizeof(GlassHandPredictionData));
-            }
-        }
-    }
 }
 
 /// @brief
@@ -891,53 +857,6 @@ void Hmd::GetCamerasInformation() {
     m_cam_param.m_nr_cameras = m_nr_cameras;
 }
 
-/// @brief
-/// @param handle 句柄信息
-/// @param data
-/// @param data_size
-/// @return
-NRPluginResult DeviceMessage::NotifyDeviceMessage(NRPluginHandle handle, const void* data, uint32_t data_size) {
-    NRPluginResult errorcode = NR_PLUGIN_RESULT_FAILURE;
-
-    //参数校验，不需要检测handle
-    if ((!data) || (sizeof(GlassHandPredictionData) != data_size)) {
-        AISDK_LOG_ERROR(
-            "HandTracking: NotifyDeviceMessage failed! param is illegal. data is nullptr or data_size:{} is not equal "
-            "to sizeof(GlassHandPredictionData):{}",
-            data_size, sizeof(GlassHandPredictionData));
-        return NR_PLUGIN_RESULT_INVALID_ARGUMENT;
-    }
-
-    /**
-     * 注意：Plugin::Stop中包含local资源的stop和pipeline资源的stop,图片处理逻辑包含local资源的使用和pipeline资源的使用.所以，Plugin::Stop函数是和图片处理逻辑整体互斥的，而不只是pipeline的部分互斥
-     */
-    //加锁，允许多线程处理图片数据，但是处理图片逻辑和Plugin::Stop逻辑整体互斥
-    std::shared_lock lck(m_mutex_processdata);
-    auto& ins = Plugin::GetInstance();
-    if (ins.isStart()) {
-        auto& pipeline = ins.GetPipeline();
-        if ("handtracking_segment_next_host" == ins.pipeline_work_scene) {
-            DevicePose headpose_proto;
-            auto prediction_data = (const GlassHandPredictionData*)data;
-            uint64_t nano_time_ = prediction_data->timestamp_nanos;
-            errorcode = ins.m_handtracking.m_interface->GetDevicePose(ins.GetHandle(), &headpose_proto, nano_time_);
-            NRTransform head_pose = headpose_proto.transform;
-
-            std::shared_ptr<task::HandTrackingNextHostXGraph> impl =
-                std::dynamic_pointer_cast<task::HandTrackingNextHostXGraph>(pipeline.Impl());
-            if (impl) {
-                impl->PushData(prediction_data, head_pose);
-            } else {
-                AISDK_LOG_ERROR("impl is nullptr in handtracking_segment_next_host work scene or impl is nullptr")
-            }
-
-            errorcode = NR_PLUGIN_RESULT_SUCCESS;
-        }
-    }
-
-    return errorcode;
-}
-
 /// @brief 处理所有相机结果数据
 /// @param data 相机结果数据
 /// @return
@@ -970,7 +889,7 @@ NRPluginResult HandTracking::ParseAllCameraData(const NRGrayscaleCameraFrameData
         if (!img_mem) {
             AISDK_LOG_ERROR("HandTracking::ParseAllCameraData RequestMemBlob error. cam_id[{}], width[{}], height[{}]",
                             cam_id, data->cameras[cam_id].width, data->cameras[cam_id].height);
-#if defined(ENABLE_ALGORITHM_DATA_RECORD) && !defined(ENABLE_SEGMENT_JOINT_INFERENCE_MODE)
+#if defined(ENABLE_ALGORITHM_DATA_RECORD)
             if (ins.pipeline_work_scene == "handtracking_std_all_host") {
                 std::shared_ptr<task::HandTrackingXGraph> impl =
                     std::dynamic_pointer_cast<task::HandTrackingXGraph>(pipeline.Impl());
@@ -1062,7 +981,7 @@ NRPluginResult HandTracking::ParseAllCameraData(const NRGrayscaleCameraFrameData
             impl->ResultCallback = &Plugin::GetInstance().m_handtracking.InnerResultCallback;
             auto push_ret = impl->PushData(nano_time_[0], images, head_pose);
 
-#if defined(ENABLE_ALGORITHM_DATA_RECORD) && !defined(ENABLE_SEGMENT_JOINT_INFERENCE_MODE)
+#if defined(ENABLE_ALGORITHM_DATA_RECORD)
             if (push_ret == aisdk::algorithm::Status::SUCCESS) {
                 impl->SetTrackFrameState(current_time_nanos, aisdk::task::FrameState::PUSH_XGRAPH_WAIT_RESULT);
             } else {
@@ -1071,15 +990,6 @@ NRPluginResult HandTracking::ParseAllCameraData(const NRGrayscaleCameraFrameData
 #endif
         } else {
             AISDK_LOG_ERROR("impl is nullptr in handtracking_std_all_host work scene or plugin is stop");
-        }
-    } else if ("handtracking_segment_prior_glass" == ins.pipeline_work_scene) {
-        std::shared_ptr<task::HandTrackingPriorGlassXGraph> impl =
-            std::dynamic_pointer_cast<task::HandTrackingPriorGlassXGraph>(pipeline.Impl());
-
-        if (impl && (Plugin::GetInstance().isStart())) {
-            impl->PushData(nano_time_[0], images);
-        } else {
-            AISDK_LOG_ERROR("impl is nullptr in handtracking_segment_prior_glass or plugin is stop");
         }
     } else {
         AISDK_LOG_WARN("pipeline_work_scene: {}, not process", ins.pipeline_work_scene);
@@ -1206,18 +1116,6 @@ bool Plugin::Init(NRPluginHandle handle, NRInterfaces* interfaces) {
     m_handtracking.m_interface->RegisterLifecycleProvider(Plugin::GetInstance().GetHandle(), "nr_handtracking_id",
                                                           "version1.0", &provider, sizeof(provider));
 
-    // 分段pipeline之间通信接口
-#if defined(PRIOR_GLASS_INFERENCE) || defined(NEXT_HOST_INFERENCE)
-    unsigned long long message_interface_size;
-    m_message.m_interface = interfaces->Get<DeviceMessageSendInterface>(&message_interface_size);
-    if (nullptr == m_message.m_interface) {
-        AISDK_LOG_ERROR("Plugin::Initialize Get<DeviceMessageSendInterface> error!!!");
-        return false;
-    }
-    DeviceMessageHandleProvider provider1 = {&DeviceMessage::NotifyDeviceMessage};
-    m_message.m_interface->RegisterProvider(handle, &provider1, sizeof(DeviceMessageHandleProvider));
-#endif
-
     // 申请空间，作为返回回调的数据缓存
     g_ret_hand_result_vec.resize(g_ret_hand_result_vec_limit);
 
@@ -1230,14 +1128,6 @@ task::Pipeline& Plugin::GetPipeline() {
     if (!m_pipeline) {
         m_pipeline = std::make_unique<task::Pipeline>();
         pipeline_work_scene = "handtracking_std_all_host";
-
-#ifdef PRIOR_GLASS_INFERENCE
-        pipeline_work_scene = "handtracking_segment_prior_glass";
-#endif
-
-#ifdef NEXT_HOST_INFERENCE
-        pipeline_work_scene = "handtracking_segment_next_host";
-#endif
     }
     return *m_pipeline;
 }
@@ -1258,24 +1148,10 @@ void Plugin::SetHandle(NRPluginHandle handle) {
 }
 
 /// @brief start函数
-void Plugin::Start() {
-    m_is_start = true;
-    if (pipeline_work_scene == "handtracking_segment_prior_glass") {
-        exec_exit = false;
-        m_exec_thread = std::move(std::thread(&HandTracking::SendGlassPredictionData));
-    }
-}
+void Plugin::Start() { m_is_start = true; }
 
 /// @brief stop函数
-void Plugin::Stop() {
-    m_is_start = false;
-    if (pipeline_work_scene == "handtracking_segment_prior_glass") {
-        exec_exit = true;
-        if (m_exec_thread.joinable()) {
-            m_exec_thread.join();
-        }
-    }
-}
+void Plugin::Stop() { m_is_start = false; }
 
 /// @brief 解析pipeline tar包，加载对应资源
 /// @return true/fasle
@@ -1531,12 +1407,6 @@ NRPluginResult Plugin::Initialize(NRPluginHandle handle) {
                         status = pipline.Init<task::HandTrackingXGraph>(
                             ins.m_handtracking.m_funcs, pipeline_configs[pipeline_index], ins.m_hmd.m_cam_param);
                         AISDK_LOG_TRACE("finish init hand track pipeline");
-                    } else if (ins.pipeline_work_scene == "handtracking_segment_prior_glass") {
-                        status = pipline.Init<task::HandTrackingPriorGlassXGraph>(
-                            ins.m_handtracking.m_funcs, pipeline_configs[pipeline_index], ins.m_hmd.m_cam_param);
-                    } else if (ins.pipeline_work_scene == "handtracking_segment_next_host") {
-                        status = pipline.Init<task::HandTrackingNextHostXGraph>(
-                            ins.m_handtracking.m_funcs, pipeline_configs[pipeline_index], ins.m_hmd.m_cam_param);
                     }
 
                     if (status == aisdk::algorithm::Status::SUCCESS) {

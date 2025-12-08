@@ -207,7 +207,7 @@ aisdk::algorithm::Status HandTrackingXGraph::Init(aisdk::xengine::DlSymFuncs& fu
     }
     post_filter_->init();
     precorder_ = aisdk::algorithm::GetSharedDataDebugRecord(std::string("calculator+task"));
-#if defined(ENABLE_ALGORITHM_DATA_RECORD) && !defined(ENABLE_SEGMENT_JOINT_INFERENCE_MODE)
+#if defined(ENABLE_ALGORITHM_DATA_RECORD)
     std::string new_graph_config;
     bool add_record = AddDataRecordCalculater(config, new_graph_config);
     if (add_record) {
@@ -216,7 +216,7 @@ aisdk::algorithm::Status HandTrackingXGraph::Init(aisdk::xengine::DlSymFuncs& fu
 #endif
     aisdk::algorithm::Status ret = BaseXGraph::Init(funcs, config, camera);
     if (ret == aisdk::algorithm::Status::SUCCESS) {
-#if defined(ENABLE_ALGORITHM_DATA_RECORD) && !defined(ENABLE_SEGMENT_JOINT_INFERENCE_MODE)
+#if defined(ENABLE_ALGORITHM_DATA_RECORD)
         if (add_record) {
             auto outnames = GetOutputStreamName();
             std::vector<uint64_t> order_sync_bitmaps(outnames.size());

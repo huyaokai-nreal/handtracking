@@ -73,7 +73,6 @@ class HandTracking {
     static NRPluginResult UpdateNRHandData();
     static NRPluginResult GetHandData(NRPluginHandle handle, uint64_t hmd_time_nanos, HandData* out_hand_array,
                                       uint32_t* out_hand_num);
-    static void SendGlassPredictionData();                                  
     static void NotifyData(NRPluginHandle handle, NRChannelDataType channel_data_type, const void* data,
                            uint32_t data_size);
     static NRPluginResult UpdatePluginHandle(NRPluginHandle handle);
@@ -127,8 +126,6 @@ class Generic {
 //设备信息接口类
 class DeviceMessage {
     public:
-    static NRPluginResult NotifyDeviceMessage(NRPluginHandle handle, const void* data,
-                           uint32_t data_size);
     DeviceMessageSendInterface*  m_interface = nullptr;
 };
 

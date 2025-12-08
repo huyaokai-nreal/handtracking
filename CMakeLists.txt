@@ -62,8 +62,6 @@ endif()
 ## 手势SDK构建模式选项
 # 构建标准业务的SDK
 option(BUILD_HANDTRACKING_STD_SDK "build lib for hand_tracking std sdk" ON)
-# 开启"Gina眼镜+手机的分段联合模式"，默认模式是全部业务都在手机上，注意这个和BUILD_HANDTRACKING_STD_SDK都要开启才有效
-option(ENABLE_SEGMENT_JOINT_INFERENCE_MODE "enable prior inference 'detect and key2d model' in glass" OFF)
 # 开启以OpenXR定义手势关键点的实现
 option(ENABLE_OPENXR_HANDJOINT_FORMAT "enable hand key_points in OpenXR format" ON)
 
@@ -168,14 +166,6 @@ endif()
 
 if(ENABLE_ALGORITHM_DATA_RECORD)
     add_definitions(-DENABLE_ALGORITHM_DATA_RECORD)
-endif()
-
-if(Xrlinux AND ENABLE_SEGMENT_JOINT_INFERENCE_MODE)
-    add_definitions(-DENABLE_SEGMENT_JOINT_INFERENCE_MODE)
-    add_definitions(-DPRIOR_GLASS_INFERENCE)
-elseif(ENABLE_SEGMENT_JOINT_INFERENCE_MODE)
-    add_definitions(-DENABLE_SEGMENT_JOINT_INFERENCE_MODE)
-    add_definitions(-DNEXT_HOST_INFERENCE)
 endif()
 
 if(ENABLE_OPENXR_HANDJOINT_FORMAT) 
