@@ -19,7 +19,7 @@
 #endif
 
 // sort from a-z
-#include <aibase/source/base/aibase_git_common.h>
+#include <aibase/source/base/aibase_common.h>
 #include <aibase/source/base/dlutil.h>
 #include <aibase/source/base/file.h>
 #include <aibase/source/base/log.h>
@@ -426,14 +426,13 @@ void HandTracking::UnLoadDlsym(bool need) {
     }
 }
 
-/// @brief 设置库路径
+/// @brief 设置SNPE库路径
 /// @param native_lib_path
 /// @param system_app_lib_path
 void SetAdspLibraryPath(const std::string& native_lib_path, const std::string& system_app_lib_path) {
     (void)native_lib_path;
     (void)system_app_lib_path;
-#if defined(HAVE_HAL_SNPE)
-    AISDK_LOG_INFO("SNPE_VERSION={:d}", SNPE_VERSION);
+
 #if (defined(ANDROID) || defined(__ANDROID__))
     std::stringstream path;
     // app自己的库提取路径，在system_app下，此路径可能无效
@@ -461,7 +460,6 @@ void SetAdspLibraryPath(const std::string& native_lib_path, const std::string& s
     }
 
     AISDK_LOG_TRACE("HandTracking: SetAdspLibraryPath ok");
-#endif
 #endif
 }
 
@@ -1521,6 +1519,10 @@ extern "C" void NRPluginCreate(NRPluginHandle handle, NRInterfaces* interfaces) 
         AISDK_LOG_WARN("SO PATH: {}", dl_info.dli_fname);
     }
 #endif
+
+    // 记录xengine底层库的版本信息
+    const std::string xengine_version = aisdk::base::GetXengineVersion();
+    AISDK_LOG_WARN("xengine_version={:s}", xengine_version.c_str());
 
     aisdk::interface::Plugin::GetInstance().Init(handle, interfaces);
     AISDK_LOG_WARN("HandTracking: NRPluginCreated");

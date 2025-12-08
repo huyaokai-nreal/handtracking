@@ -81,7 +81,7 @@ class HANDTRACKING(ConanFile):
         if self.settings.os in ["Linux", "Android"] and self.conf.get("user.os:distro") != "Xrlinux":
             self.requires("snpe/2.36.0", transitive_headers=False, transitive_libs=False)
         self.requires("camera_model/develop", transitive_libs=True)
-        self.requires(super().override_require("aibase/develop"))
+        self.requires(super().override_require("aibase/dev_ws"))
 
         # 框架依赖（根据平台选择不同版本）
         if self.settings.os == "Linux" and self.conf.get("user.os:distro") != "Xrlinux":

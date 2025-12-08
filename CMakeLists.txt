@@ -85,30 +85,6 @@ option(BUILD_TESTS "Build unit tests." ON)     # 构建tests目录（单元测�
 option(BUILD_APPS "Build offline demos." ON)   # 构建app目录（离线demo）
 option(BUILD_TOOL "Build tools."  OFF)         # 构建tool目录（默认不开启，无用代码）
 
-## 推理引擎配置选项
-option(ENABLE_XENGINE_MNN_NN "enable mnn nn."  ON)  # 启动mnn推理引擎
-
-## 平台专用推理引擎配置选项
-if(NOT Xrlinux AND (CMAKE_SYSTEM_NAME STREQUAL "Android" OR CMAKE_SYSTEM_NAME STREQUAL "Linux"))
-    # android和linux平台选项；启动snpe推理引擎
-    option(ENABLE_XENGINE_SNPE_NN "enable snpe nn."  ON)
-    set(SNPE_VERSION "snpe-2.36.0" CACHE STRING "set snpe version.")
-    message(STATUS "SNPE_VERSION=" ${SNPE_VERSION})
-    # 启动snpe的Debug
-    option(ENABLE_XENGINE_TRACE_SNPE_LOG "enable trace snpe log."  OFF)
-    option(ENABLE_XENGINE_TRACE_SNPE_PROFILER_DIAGLOG "enable trace snpe profiler diaglog."  OFF)
-    # 启动晓龙adsp/cdsp加速库
-    option(ENABLE_HEXAGON_DSP_OP "enable hexagon dsp op."  OFF)
-elseif(Xrlinux)
-    # xrlinux平台选项；启动artosyn npu推理引擎
-    option(ENABLE_XENGINE_ARTOSYN_NN "enable artosyn nn."  ON)
-    set(ARTOSYN_VERSION "ar9481_0.17.02-00" CACHE STRING "set artosyn sdk version.")
-    message(STATUS "ARTOSYN_VERSION=" ${ARTOSYN_VERSION})
-elseif(CMAKE_SYSTEM_NAME STREQUAL "Windows")
-    # window平台选项；启动tensorrt推理引擎
-    option(ENABLE_XENGINE_TENSORRT_NN "enable tensorrt nn."  ON)
-endif()
-
 ## 算法调试选项
 if(ENABLE_ALGORITHM_DATA_RECORD)
     # 启动数据录制的方式
@@ -135,26 +111,6 @@ endif()
 
 if(ENABLE_XGRAPH_PROFILER)
     add_definitions(-DENABLE_XGRAPH_PROFILER)
-endif()
-
-if(ENABLE_XENGINE_SNPE_NN)
-    add_definitions(-DHAVE_HAL_SNPE)
-
-    if(SNPE_VERSION STREQUAL "snpe-1.55.0")
-        add_definitions(-DSNPE_VERSION=1550)
-    endif()
-    if(SNPE_VERSION STREQUAL "snpe-1.61.0")
-        add_definitions(-DSNPE_VERSION=1610)
-    endif()
-    if(SNPE_VERSION STREQUAL "snpe-1.66.0")
-        add_definitions(-DSNPE_VERSION=1660)
-    endif()
-    if(SNPE_VERSION STREQUAL "snpe-2.17.0")
-        add_definitions(-DSNPE_VERSION=2170)
-    endif()
-    if(SNPE_VERSION STREQUAL "snpe-2.36.0")
-        add_definitions(-DSNPE_VERSION=2360)
-    endif()
 endif()
 
 if(ENABLE_ALGORITHM_DATA_RECORD)
