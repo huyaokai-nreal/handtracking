@@ -59,9 +59,6 @@ endif()
 # ================================================================
 # 项目功能选项层
 # ================================================================
-## 手势SDK构建模式选项
-# 构建标准业务的SDK
-option(BUILD_HANDTRACKING_STD_SDK "build lib for hand_tracking std sdk" ON)
 # 开启以OpenXR定义手势关键点的实现
 option(ENABLE_OPENXR_HANDJOINT_FORMAT "enable hand key_points in OpenXR format" ON)
 
