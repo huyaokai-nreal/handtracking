@@ -266,8 +266,13 @@ Vec3f_t KFPredictor::track_only_pred(double target_ts, bool with_smooth, bool up
 /// @param target_ts 需要预测的时间戳
 /// @return 返回一个经过调整的时间戳
 double KFPredictor::get_valid_predict_time_length(double target_ts) {
+#if defined(AISDK_PLATFORM_XRLINUX)
+    // xrlinux版本，如果是来进行获取，不针对结果进行预测
+    std::array<double, 3> predict_time_interval_vec = {0.0, 0.0, 0.0};
+#else
     //设置时间间隔预设值，0.1表示手完全静止；0.08表示手几乎静止；0.03表示手在运动中
     std::array<double, 3> predict_time_interval_vec = {0.1, 0.08, 0.03};  // 100ms, 80ms, 30ms
+#endif
 
     //定义速度阈值，判断手是否静止
     constexpr float static_hand_th_1 = 0.1;
