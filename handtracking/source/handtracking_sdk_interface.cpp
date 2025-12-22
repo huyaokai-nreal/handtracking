@@ -1089,7 +1089,8 @@ void Plugin::SetHandle(NRPluginHandle handle) {
 /// @brief start函数
 void Plugin::Start() {
 #if defined(ENABLE_125FPS_RESULT_CALLBACK)
-    // 启动轮询线程
+    // 启动结果轮询线程
+    m_result_schedule.start_schedule();
     m_check_result_thread = std::thread([] { Plugin::GetInstance().m_result_schedule.schedule(); });
 #endif
 
@@ -1099,7 +1100,8 @@ void Plugin::Start() {
 /// @brief stop函数
 void Plugin::Stop() {
 #if defined(ENABLE_125FPS_RESULT_CALLBACK)
-    // 退出轮询线程（需要等待这组数据发送完成）
+    // 退出结果轮询线程
+    m_result_schedule.stop_schedule();
     if (m_check_result_thread.joinable()) {
         m_check_result_thread.join();
     }

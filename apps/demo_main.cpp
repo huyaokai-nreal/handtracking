@@ -157,7 +157,7 @@ int process_bino_camera_data(std::map<std::string, std::string> &l_file_map,
             if (ret == 0) {
                 break;
             }
-            std::this_thread::sleep_for(std::chrono::milliseconds(5));
+            std::this_thread::sleep_for(std::chrono::milliseconds(30));
         }
 
         loop++;

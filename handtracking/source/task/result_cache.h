@@ -1,11 +1,7 @@
 #pragma once
 
-#include <aibase/source/base/log.h>
-#include <aibase/source/xengine/nr_model_mgr.h>
-#include <aibase/source/xengine/nrcore_define.h>
-#include <aibase/source/xengine/nrhal_capi_symbol.h>
-
 #include <iostream>
+#include <memory>
 #include <mutex>
 #include <queue>
 
@@ -15,10 +11,10 @@ namespace aisdk::task {
 
 // 手势预测数据结构
 struct HandResult {
-    std::shared_ptr<std::vector<HandData>> hand_data;
-    int hand_num;
-    uint64_t time_stamp;  // 这条结果对应的时间戳
-    int result_index;     // 属于第几帧的预测结果
+    std::shared_ptr<std::vector<HandData>> hand_data = nullptr;
+    int hand_num = -1;
+    uint64_t time_stamp = 0;  // 这条结果对应的时间戳
+    int result_index = -1;    // 属于第几帧的预测结果
 };
 
 // 线程安全的队列
@@ -35,8 +31,7 @@ class ResultCache {
     ResultCache& operator=(const ResultCache&) = delete;
 
     void push_batch(const std::vector<HandResult>& batch);
-    bool peek(HandResult& out_result);
-    void pop();
+    bool front(HandResult& out_result);
     bool empty();
 
    private:
