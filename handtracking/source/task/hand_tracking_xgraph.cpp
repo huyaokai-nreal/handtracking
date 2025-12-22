@@ -29,6 +29,7 @@
 #include "handtracking/source/func/hand_rotation.h"
 #include "handtracking/source/func/hand_rotation_v2.h"
 #include "handtracking/source/func/netalgo_utils.h"
+#include "handtracking/source/task/result_cache.h"
 #include "handtracking/source/task/xgraph.h"
 #include "thirdparty/MANO_IK-main/mano/AIK.h"
 
@@ -448,17 +449,40 @@ aisdk::algorithm::Status HandTrackingXGraph::GetResultByTimeStamp(std::shared_pt
 }
 
 void HandTrackingXGraph::GetResultAndCallback(std::shared_ptr<StreamCache> stream) {
-    if (ResultCallback) {
 #if defined(ENABLE_OFFLINE_TEST)
-        uint64_t cur_time = stream->raw_timestamp + 100 * 1000 * 1000;  // 这个时间是为了离线测试写定的时间
+    uint64_t cur_time = stream->raw_timestamp + 100 * 1000 * 1000;  // 这个时间是为了离线测试写定的时间
 #else
-        uint64_t cur_time = framework::util::FMonotonicGetNs();
+    uint64_t cur_time = framework::util::FMonotonicGetNs();
 #endif
+
+#if defined(ENABLE_125FPS_RESULT_CALLBACK)
+    // 为了满足125fps的要求，这里同时预测五组数据，每组间隔8ms，都发送出去，由外部进行缓存并控制最终输出
+    std::vector<HandResult> result_batch;
+    for (int i = 0; i < 5; i++) {
+        auto hand_data = std::make_shared<std::vector<HandData>>(2);
+        uint32_t hand_num = 0;
+        GetResultByTimeStamp(stream, cur_time, hand_data->data(), &hand_num);
+
+        // 封装结果
+        HandResult result = {.hand_data = hand_data, .hand_num = hand_num, .time_stamp = cur_time, .result_index = i};
+
+        result_batch.push_back(result);
+
+        // 下一个预测结果和当前预测结果间隔8ms
+        cur_time += 8 * 1000 * 1000;
+    }
+
+    // 将结果批量缓存到result_cache_中
+    ResultCache::GetInstance().push_batch(result_batch);
+#else
+    // 单次预测结果直接回调
+    if (ResultCallback) {
         auto hand_data = std::make_shared<std::vector<HandData>>(2);
         uint32_t hand_num = 0;
         GetResultByTimeStamp(stream, cur_time, hand_data->data(), &hand_num);
         ResultCallback(cur_time, hand_data, hand_num);
     }
+#endif
 }
 
 aisdk::algorithm::Status HandTrackingXGraph::PushData(uint64_t timestamp,

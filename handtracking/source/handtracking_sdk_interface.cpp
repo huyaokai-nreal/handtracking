@@ -912,7 +912,12 @@ NRPluginResult HandTracking::ParseAllCameraData(const NRGrayscaleCameraFrameData
             std::dynamic_pointer_cast<task::HandTrackingXGraph>(pipeline.Impl());
 
         if (impl && (Plugin::GetInstance().isStart())) {
+#if defined(ENABLE_125FPS_RESULT_CALLBACK)
+            Plugin::GetInstance().m_result_schedule.ResultCallback125Fps =
+                &Plugin::GetInstance().m_handtracking.InnerResultCallback;
+#else
             impl->ResultCallback = &Plugin::GetInstance().m_handtracking.InnerResultCallback;
+#endif
             auto push_ret = impl->PushData(nano_time_[0], images, head_pose);
 
 #if defined(ENABLE_ALGORITHM_DATA_RECORD)
@@ -1082,10 +1087,26 @@ void Plugin::SetHandle(NRPluginHandle handle) {
 }
 
 /// @brief start函数
-void Plugin::Start() { m_is_start = true; }
+void Plugin::Start() {
+#if defined(ENABLE_125FPS_RESULT_CALLBACK)
+    // 启动轮询线程
+    m_check_result_thread = std::thread([] { Plugin::GetInstance().m_result_schedule.schedule(); });
+#endif
+
+    m_is_start = true;
+}
 
 /// @brief stop函数
-void Plugin::Stop() { m_is_start = false; }
+void Plugin::Stop() {
+#if defined(ENABLE_125FPS_RESULT_CALLBACK)
+    // 退出轮询线程（需要等待这组数据发送完成）
+    if (m_check_result_thread.joinable()) {
+        m_check_result_thread.join();
+    }
+#endif
+
+    m_is_start = false;
+}
 
 /// @brief 解析pipeline tar包，加载对应资源
 /// @return true/fasle

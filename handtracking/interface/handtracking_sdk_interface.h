@@ -13,6 +13,7 @@
 
 #include <aibase/source/base/mem_buffer.h>
 #include "handtracking/source/task/nrcore_pipeline.h"
+#include "handtracking/source/task/result_schedule.h"
 
 #include <mutex>
 #include <shared_mutex>
@@ -197,6 +198,11 @@ public:
 
     bool exec_exit = false;
     std::thread m_exec_thread;
+
+#if defined(ENABLE_125FPS_RESULT_CALLBACK)  
+    std::thread m_check_result_thread;
+    task::ResultSchedule m_result_schedule;
+#endif
 };
 
 }  // namespace aisdk::interface
