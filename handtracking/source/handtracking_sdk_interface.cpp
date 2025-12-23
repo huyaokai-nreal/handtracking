@@ -34,6 +34,7 @@
 #include "framework/util/os_time.h"
 #include "handtracking/source/common/model_resource.h"
 #include "handtracking/source/task/hand_tracking_xgraph.h"
+#include "handtracking/source/task/result_cache.h"
 
 // trace log打印，增加记录aisdk模块向外部输出的手势数据（和外部对接排查问题经常使用）。一般状态下置为0。
 #define ENABLE_LOG_RECORD_OUTPUT_HAND_INFO 0
@@ -1089,6 +1090,9 @@ void Plugin::SetHandle(NRPluginHandle handle) {
 /// @brief start函数
 void Plugin::Start() {
 #if defined(ENABLE_125FPS_RESULT_CALLBACK)
+    // 重置result cache的状态和数据（注意，这个得在轮询线程启动之前进行）
+    task::ResultCache::GetInstance().start();
+
     // 启动结果轮询线程
     m_result_schedule.start_schedule();
     m_check_result_thread = std::thread([] { Plugin::GetInstance().m_result_schedule.schedule(); });
@@ -1105,6 +1109,9 @@ void Plugin::Stop() {
     if (m_check_result_thread.joinable()) {
         m_check_result_thread.join();
     }
+
+    // 重置result cache的状态和数据（注意，这个得在轮询线程退出之后进行）
+    task::ResultCache::GetInstance().stop();
 #endif
 
     m_is_start = false;

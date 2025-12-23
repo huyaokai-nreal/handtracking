@@ -220,7 +220,7 @@ int process_mono_camera_data(std::map<std::string, std::string> &l_file_map, int
             }
         } else {
             HandTrackingSdk::GetHandTrackingInstance().SendStream(testdata);
-            std::this_thread::sleep_for(std::chrono::milliseconds(33));
+            std::this_thread::sleep_for(std::chrono::milliseconds(33));  // 这里sleep 33ms模拟30fps的处理
         }
 
 #if !defined(AISDK_PLATFORM_XRLINUX)
@@ -233,9 +233,6 @@ int process_mono_camera_data(std::map<std::string, std::string> &l_file_map, int
             }
             std::this_thread::sleep_for(std::chrono::milliseconds(5));
         }
-#else
-        // 2. xrlinux版本，回调函数会把结果返回，这里直接按照30fps进行sleep，不用自己获取结果
-        std::this_thread::sleep_for(std::chrono::milliseconds(33));
 #endif
 
         loop++;

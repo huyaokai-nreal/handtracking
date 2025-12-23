@@ -31,14 +31,18 @@ class ResultCache {
     ResultCache& operator=(const ResultCache&) = delete;
 
     void push_batch(const std::vector<HandResult>& batch);
-    bool front(HandResult& out_result);
+    bool try_pop(HandResult& out_result);
     bool empty();
+
+    void start();
+    void stop();
 
    private:
     // 私有构造函数，禁止外部 new
     ResultCache() = default;
 
     std::queue<HandResult> queue_;
+    bool m_keep_running;
     std::mutex mutex_;
 };
 }  // namespace aisdk::task

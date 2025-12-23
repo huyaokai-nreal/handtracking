@@ -869,6 +869,7 @@ int HandTrackingSdk::SendStream(std::shared_ptr<StreamData> &data) {
                           sizeof(NRGrayscaleCameraFrameData));
     // std::cout << "SendStream frame_id=" << data->frame_id << "sending over!!" << std::endl;
 
+#if !defined(AISDK_PLATFORM_XRLINUX)
     // 60帧延时释放
     m_wait_free_datas[data->frame_id] = data;
     for (auto iter = m_wait_free_datas.begin(); iter != m_wait_free_datas.end();) {
@@ -878,6 +879,7 @@ int HandTrackingSdk::SendStream(std::shared_ptr<StreamData> &data) {
             break;
         }
     }
+#endif
 
     return 0;
 }

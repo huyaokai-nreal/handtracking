@@ -61,7 +61,6 @@ endif()
 # ================================================================
 # 开启以OpenXR定义手势关键点的实现
 option(ENABLE_OPENXR_HANDJOINT_FORMAT "enable hand key_points in OpenXR format" ON)
-
 # 切换手势回调策略的选项。默认是OFF，如果是OFF，则表示xrlinux下按照30fp回调结果；如果是ON，则表示xrlinux下按照125fps回调结果。
 option(ENABLE_125FPS_RESULT_CALLBACK "enable 125fps result callback" ON)
 
